@@ -11,13 +11,13 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     />
-    <link rel="stylesheet" href="/static/css/auth/popup.css?v=9cce345a79" />
+    <link rel="stylesheet" href="/static/css/auth/popup.css?v=rejection-details-2" />
     <link
       rel="stylesheet"
-      href="/static/css/staff/room-detail.css?v=report-modes-3"
+      href="/static/css/staff/room-detail.css?v=report-toolbar-4"
     />
     <link rel="stylesheet" href="/static/css/shared/ui.css?v=3a6450f69d" />
-    <link rel="stylesheet" href="/static/css/shared/theme.css?v=d09f9b8cb7" />
+    <link rel="stylesheet" href="/static/css/shared/theme.css?v=compact-popups-1" />
   </head>
   <body>
     <header>
@@ -152,7 +152,7 @@
           <div class="room-detail-info">
             <div class="room-detail-item">
               <div class="room-detail-item-logo">
-                <i class="fa-solid fa-microchip"></i>
+                <i class="fa-solid fa-building"></i>
               </div>
               <div class="room-detail-item-info">
                 <span>Tên phòng</span>
@@ -164,7 +164,7 @@
           <div class="room-detail-info">
             <div class="room-detail-item">
               <div class="room-detail-item-logo">
-                <i class="fa-solid fa-memory"></i>
+                <i class="fa-solid fa-microchip"></i>
               </div>
               <div class="room-detail-item-info">
                 <span class="room-add-title"> Cấu hình chung </span>
@@ -179,7 +179,7 @@
           <div class="room-detail-info">
             <div class="room-detail-item">
               <div class="room-detail-item-logo">
-                <i class="fa-solid fa-memory"></i>
+                <i class="fa-solid fa-circle-check"></i>
               </div>
               <div class="room-detail-item-info">
                 <span class="room-add-title"> Tình trạng phòng </span>
@@ -198,6 +198,22 @@
 
       <!-- computer list -->
       <div class="room-detail-computer">
+        <div class="staff-computer-toolbar">
+        <!-- search -->
+        <form method="get" action="/staff/room/{{ room[0] }}">
+          <div class="room-detail-search-box">
+            <input
+              type="text"
+              name="keyword"
+              id=""
+              placeholder="Tìm kiếm mã máy tính..."
+              value="{{ keyword or '' }}"
+            />
+            <button type="submit" class="submit-room-detail-search">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+          </div>
+        </form>
         <div class="staff-report-toolbar">
           <button
             type="button"
@@ -215,22 +231,9 @@
             Báo cáo tình trạng
           </button>
         </div>
-        <!-- search -->
-        <form method="get" action="/staff/room/{{ room[0] }}">
-          <div class="room-detail-search-box">
-            <input
-              type="text"
-              name="keyword"
-              id=""
-              placeholder="Tìm kiếm mã máy tính..."
-              value="{{ keyword or '' }}"
-            />
-            <button type="submit" class="submit-room-detail-search">
-              <i class="fa-solid fa-magnifying-glass"></i>
-            </button>
-          </div>
-        </form>
 
+
+        </div>
         <!-- computer room table -->
         <div class="computer-room-table">
           <table>
@@ -525,7 +528,7 @@
     </script>
     {% endif %}
     <script src="/static/js/staff/room-detail.js?v=report-modes-3"></script>
-    <script src="/static/js/auth/navbar.js"></script>
+    <script src="/static/js/auth/navbar.js?v=outside-close-2"></script>
     <script src="/static/js/auth/ui.js"></script>
   </body>
 </html>

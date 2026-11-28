@@ -19,6 +19,43 @@
 #report-description {
   white-space: pre-wrap;
 }
+.report-detail-modal .computer-report-item {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border: 1px solid #d8e3f0;
+  border-radius: 9px;
+  background: #f4f7fb;
+}
+.report-detail-modal .computer-report-item-title {
+  flex-basis: auto;
+  color: #073b70;
+  font-size: 13px;
+  font-weight: 700;
+}
+.report-detail-modal .computer-report-item-value {
+  color: #152e49;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.report-detail-modal .computer-report-item:has(#report-description) {
+  border-left: 3px solid #1762b2;
+  background: #eaf2fc;
+}
+.report-detail-modal #report-description {
+  font-weight: 500;
+  line-height: 1.75;
+}
+.report-detail-modal #close-report {
+  border-color: #1762b2;
+  background: var(--primary);
+  color: #fff;
+}
 /* NOTE: Giữ ẩn mã máy của báo cáo phòng, kể cả khi CSS popup đặt display:flex. */
 #report-computer-item[hidden] {
   display: none;
@@ -31,3 +68,7 @@
   gap: 20px;
   margin-bottom: 13px;
 }
+
+.report-all-dates { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 14px; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+.report-all-dates[aria-current="true"] { background: var(--primary-soft); border-color: #bfd5ea; font-weight: 600; }
+#date-search-report input[type="date"] { flex: 0 1 240px; width: 240px; }

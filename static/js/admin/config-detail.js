@@ -79,15 +79,64 @@ if (successMessage) {
   }, 300);
 }
 
-// ADD PROGRAM DETAIL
+// Software selection and search.
 const addProgramBtn = document.getElementById("config-detail-add-act");
-const saveProgramBtn = document.getElementById("config-detail-save-act");
 const programFormContainer = document.getElementById("program-form-container");
-
-addProgramBtn.addEventListener("click", function () {
-  programFormContainer.classList.add("show");
-  addProgramBtn.style.display = "none";
-  saveProgramBtn.style.display = "inline-flex";
+const programForm = document.getElementById("program-form");
+programForm.addEventListener("click", event => {
+  if (event.target.closest("input, label, button, a, select, textarea")) return;
+  const row = event.target.closest(".config-program-option");
+  const checkbox = row?.querySelector('input[name="program_ids"]');
+  if (checkbox && !checkbox.disabled) checkbox.click();
+});
+const programToolbar = document.getElementById("config-program-toolbar");
+const programList = document.getElementById("config-program-list");
+const programPagination = document.getElementById("config-program-pagination");
+const programSearchForm = document.getElementById("config-program-search-form");
+const programSearchButton = document.getElementById("config-program-search-btn");
+const programSearchStatus = document.getElementById("config-program-search-status");
+let programSearchVersion = 0;
+function setProgramEditing(editing) {
+  programFormContainer.classList.toggle("show", editing);
+  programToolbar.hidden = editing;
+  programList.hidden = editing;
+  programPagination.hidden = editing;
+}
+addProgramBtn.addEventListener("click", () => setProgramEditing(true));
+document.getElementById("config-program-cancel").addEventListener("click", () => {
+  programForm.reset();
+  programSearchForm.reset();
+  programSearchVersion++;
+  programSearchButton.disabled = false;
+  programSearchStatus.hidden = true;
+  document.querySelectorAll(".config-program-option").forEach(row => { row.hidden = false; });
+  setProgramEditing(false);
+});
+programSearchForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  const version = ++programSearchVersion;
+  const url = new URL(programSearchForm.action, window.location.href);
+  url.searchParams.set("keyword", document.getElementById("config-program-search").value.trim());
+  programSearchButton.disabled = true;
+  programSearchStatus.hidden = false;
+  programSearchStatus.textContent = "Đang tìm kiếm phần mềm...";
+  try {
+    const response = await fetch(url, { headers: { Accept: "application/json" } });
+    if (!response.ok) throw new Error("Không thể tìm kiếm phần mềm. Vui lòng thử lại.");
+    const result = await response.json();
+    if (version !== programSearchVersion) return;
+    const matches = new Set(result.programIds.map(String));
+    let count = 0;
+    document.querySelectorAll(".config-program-option").forEach(row => {
+      row.hidden = !matches.has(row.querySelector('input[name="program_ids"]').value);
+      if (!row.hidden) count++;
+    });
+    programSearchStatus.textContent = count ? "Tìm thấy " + count + " phần mềm." : "Không tìm thấy phần mềm phù hợp.";
+  } catch (error) {
+    if (version === programSearchVersion) programSearchStatus.textContent = error.message || "Không thể tìm kiếm phần mềm.";
+  } finally {
+    if (version === programSearchVersion) programSearchButton.disabled = false;
+  }
 });
 
 // CONFIRM DELETE PROGRAM POPUP

@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/static/css/shared/base.css?v=e6c30cd4a4" />
+    <title>Quản trị viên</title>
+    <link rel="stylesheet" href="/static/css/auth/header.css?v=24e4f1185f" />
+    <link rel="stylesheet" href="/static/css/auth/navbar.css?v=e940af40ee" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="/static/css/auth/popup.css?v=rejection-details-2" />
+    <link rel="stylesheet" href="/static/css/admin/course.css?v=a681b0661e" />
+    <link rel="stylesheet" href="/static/css/shared/ui.css?v=3a6450f69d" />
+    <link rel="stylesheet" href="/static/css/shared/theme.css?v=compact-popups-1" />
+  </head>
+  <body>
+    <header>
+      <div class="header-left">
+        <a
+          class="header-left-logo"
+          href="/admin/index.html"
+          aria-label="Edu-LIMS — Trang chủ"
+        >
+          <div class="header-left-icon">
+            <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+          </div>
+          <div class="header-left-title">Edu-LIMS</div>
+        </a>
+        <div class="header-left-describe">
+          Hệ thống công tác thực hành tin học
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="header-user" id="headerUser">
+          <div class="header-avt">
+            <img src="{{avt}}" alt="" />
+          </div>
+          <div class="navbar-arrow">
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+        </div>
+      </div>
+    </header>
+    <!-- navbar -->
+    <div class="navbar-container" id="navbarContainer">
+      <div class="navbar-user-container">
+        <a href="">
+          <div class="navbar-user-avt">
+            <img src="{{avt}}" alt="" />
+          </div>
+          <div class="navbar-user-name">
+            <p>{{ user[1] }}</p>
+            <p>{% include "partials/role-label.html" %}</p>
+          </div>
+        </a>
+      </div>
+      <div class="navbar-item">
+        <a href="/admin/config">
+          <div class="navbar-item-name">
+            <div class="navbar-item-icon">
+              <i class="fa-solid fa-microchip"></i>
+            </div>
+            <div class="navbar-item-title">Cấu hình máy</div>
+          </div>
+          <div class="navbar-item-arrow">
+            <i class="fa-solid fa-chevron-right"></i>
+          </div>
+        </a>
+      </div>
+      <div class="navbar-box">
+        <div class="navbar-item">
+          <a href="/admin/program">
+            <div class="navbar-item-name">
+              <div class="navbar-item-icon">
+                <i class="fa-solid fa-cubes"></i>
+              </div>
+              <div class="navbar-item-title">Phần mềm</div>
+            </div>
+            <div class="navbar-item-arrow">
+              <i class="fa-solid fa-chevron-right"></i>
+            </div>
+          </a>
+        </div>
+
+        <div class="navbar-item">
+          <a href="/admin/room">
+            <div class="navbar-item-name">
+              <div class="navbar-item-icon">
+                <i class="fa-solid fa-building"></i>
+              </div>
+              <div class="navbar-item-title">Phòng thực hành</div>
+            </div>
+            <div class="navbar-item-arrow">
+              <i class="fa-solid fa-chevron-right"></i>
+            </div>
+          </a>
+        </div>
+        <div class="navbar-item">
+          <a href="/admin/account">
+            <div class="navbar-item-name">
+              <div class="navbar-item-icon">
+                <i class="fa-solid fa-users-gear"></i>
+              </div>
+              <div class="navbar-item-title">Tài khoản quản trị</div>
+            </div>
+            <div class="navbar-item-arrow">
+              <i class="fa-solid fa-chevron-right"></i>
+            </div>
+          </a>
+        </div>
+        <div class="navbar-item">
+          <a href="/admin/report">
+            <div class="navbar-item-name">
+              <div class="navbar-item-icon">
+                <i class="fa-solid fa-clipboard-list"></i>
+              </div>
+              <div class="navbar-item-title">Báo cáo tình trạng</div>
+            </div>
+            <div class="navbar-item-arrow">
+              <i class="fa-solid fa-chevron-right"></i>
+            </div>
+            {% if has_unread_reports %}
+            <span
+              class="notification-dot"
+              aria-label="Báo cáo mới chưa xem"
+            ></span>
+            {% endif %}
+          </a>
+        </div>
+        <div class="navbar-item">
+          <a href="/admin/accept">
+            <div class="navbar-item-name">
+              <div class="navbar-item-icon">
+                <i class="fa-solid fa-clipboard-check"></i>
+              </div>
+              <div class="navbar-item-title">Duyệt yêu cầu</div>
+            </div>
+            <div class="navbar-item-arrow">
+              <i class="fa-solid fa-chevron-right"></i>
+            </div>
+            {% if has_unread_requests %}
+            <span
+              class="notification-dot"
+              aria-label="Yêu cầu mới chưa xem"
+            ></span>
+            {% endif %}
+          </a>
+        </div>
+        <div class="navbar-item">
+          <a href="/admin/calendar">
+            <div class="navbar-item-name">
+              <div class="navbar-item-icon">
+                <i class="fa-solid fa-calendar-days"></i>
+              </div>
+              <div class="navbar-item-title">Xếp lịch thực hành</div>
+            </div>
+            <div class="navbar-item-arrow">
+              <i class="fa-solid fa-chevron-right"></i>
+            </div>
+          </a>
+        </div>
+        <div class="navbar-item">
+          <a href="/admin/staff">
+            <div class="navbar-item-name">
+              <div class="navbar-item-icon">
+                <i class="fa-solid fa-user-clock"></i>
+              </div>
+              <div class="navbar-item-title">Xếp lịch cán bộ</div>
+            </div>
+            <div class="navbar-item-arrow">
+              <i class="fa-solid fa-chevron-right"></i>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="navbar-item">
+        <a href="admin/profile">
+          <div class="navbar-item-name">
+            <div class="navbar-item-icon">
+              <i class="fa-solid fa-user"></i>
+            </div>
+            <div class="navbar-item-title">Hồ sơ cá nhân</div>
+          </div>
+          <div class="navbar-item-arrow">
+            <i class="fa-solid fa-chevron-right"></i>
+          </div>
+        </a>
+      </div>
+      <div class="navbar-logout">
+        <a href="/logout">
+          <div class="navbar-logout-icon">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </div>
+          <div class="navbar-logout-title">Đăng xuất</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- body -->
+
+    <div class="course-container container-web">
+      <div class="direction">
+        <a href="/admin">Trang chủ</a>
+        <i class="fa-solid fa-angle-right"></i>
+        <a href="/admin/course">Học phần</a>
+      </div>
+
+      <!-- search -->
+      <form method="get" action="/admin/course">
+        <div class="course-search-box">
+          <input
+            type="text"
+            name="keyword"
+            id=""
+            placeholder="Tìm kiếm theo tên học phần, mã học phần..."
+            value="{{ keyword or '' }}"
+          />
+          <button type="submit" class="submit-course-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </div>
+      </form>
+      <div class="course-add-act" id="course-add-act">
+        <i class="fa-solid fa-plus"></i>
+        Thêm học phần
+      </div>
+
+      <!-- add course -->
+      <div
+        class="course-add-container config-add-container"
+        id="course-add-container"
+      >
+        <form
+          action="/admin/course"
+          method="post"
+          id="course-add-form"
+          class="modal-panel"
+        >
+          <h3 class="modal-heading">Thêm học phần</h3>
+          <div class="modal-body">
+            <div class="course-add-item config-add-item">
+              <span class="course-add-title config-add-title">
+                Mã học phần
+              </span>
+              <input
+                type="text"
+                name="course_code"
+                maxlength="50"
+                id=""
+                placeholder="Nhập mã học phần..."
+              />
+            </div>
+            <div class="course-add-item config-add-item">
+              <span class="course-add-title config-add-title">
+                Tên học phần
+              </span>
+              <input
+                type="text"
+                name="course_name"
+                maxlength="100"
+                id=""
+                placeholder="Nhập tên học phần..."
+              />
+            </div>
+            <div class="add-course-btn">
+              <div class="cancel-add-course-btn" id="cancel-add-course-btn">
+                Hủy
+              </div>
+              <button
+                type="submit"
+                class="submit-add-course-btn"
+                id="submit-add-course-btn"
+              >
+                Thêm
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- course-list -->
+      <div class="course-table">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Mã học phần</th>
+              <th>Tên học phần</th>
+              <th colspan="2">Thao tác</th>
+            </tr>
+          </thead>
+
+          {% if courses %}
+          <tbody>
+            {% set start_index = (page - 1) * per_page %} {%for course in
+            courses%}
+            <tr>
+              <td>{{ start_index + loop.index }}</td>
+              <td>{{ course[0] }}</td>
+              <td>{{ course[1] }}</td>
+              <td>
+                <a href="/admin/course/{{ course[0] }}" class="see-detail-act">
+                  <i class="fa-solid fa-eye"></i>
+                  Xem chi tiết
+                </a>
+              </td>
+              <td>
+                <button
+                  type="button"
+                  class="delete-detail-act"
+                  data-id="{{ course[0] }}"
+                >
+                  <i class="fa-solid fa-trash-can"></i>
+                  Xóa
+                </button>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+
+          {% else %}
+          <tbody>
+            <td colspan="8" class="empty-course-message">
+              <i class="fa-solid fa-door-open"></i>
+              Không tìm thấy học phần nào.
+            </td>
+          </tbody>
+          {% endif %}
+        </table>
+      </div>
+
+      <!-- course-page -->
+      <div class="course-page">
+        {% set page_number = (page - 1) * per_page %}
+        <span
+          >Hiển thị {{ page_number + 1 }} - {% if page_number + per_page >
+          amount %} {{ amount }} {% else %} {{ page_number + per_page }} {%
+          endif %}của tổng {{ amount }} học phần</span
+        >
+        <div class="pagination">
+          <div class="course-previous-page">
+            {% if (page - 1) > 0 %}
+            <a
+              aria-label="Trang trước"
+              href="/admin/course?page={{ page - 1 }}&keyword={{ keyword }}"
+              ><i class="fa-solid fa-chevron-left"></i
+            ></a>
+            {% else %}
+            <span role="link" aria-disabled="true" aria-label="Trang trước"
+              ><i class="fa-solid fa-chevron-left"></i
+            ></span>
+            {% endif %}
+          </div>
+          <div class="course-number-page">{{ page }}</div>
+          <div class="course-next-page">
+            {% if amount > (page * per_page) %}
+            <a
+              aria-label="Trang sau"
+              href="/admin/course?page={{ page + 1 }}&keyword={{ keyword }}"
+              ><i class="fa-solid fa-chevron-right"></i
+            ></a>
+            {% else %}
+            <span role="link" aria-disabled="true" aria-label="Trang sau"
+              ><i class="fa-solid fa-chevron-right"></i
+            ></span>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="popup-error" id="popup-error">
+      <div class="popup">
+        <div class="popup-icon">
+          <i class="fa-solid fa-circle-exclamation"></i>
+        </div>
+        <div class="popup-error-message" id="popup-error-message">
+          Vui lòng nhập đầy đủ thông tin!
+        </div>
+        <button type="button" id="popup-error-close">Đóng</button>
+      </div>
+    </div>
+
+    <div class="popup-success" id="popup-success">
+      <div class="popup">
+        <div class="popup-icon">
+          <i class="fa-solid fa-circle-exclamation"></i>
+        </div>
+        <div class="popup-success-message" id="popup-success-message">
+          {{ success }}
+        </div>
+        <div
+          id="course-page"
+          data-success="{{ success or '' }}"
+          data-error="{{ error or '' }}"
+        ></div>
+      </div>
+    </div>
+
+    <div class="popup-confirm confirmation-popup" id="popup-delete-course">
+      <div class="popup popup-delete-course-content modal-panel">
+        <h3 class="modal-heading">Xác nhận xóa</h3>
+        <div class="modal-body">
+          <div class="popup-icon">
+            <i class="fa-solid fa-circle-question"></i>
+          </div>
+
+          <p>Bạn có chắc chắn muốn xóa học phần này?</p>
+          <div class="popup-actions">
+            <button type="button" id="delete-course-cancel">Hủy</button>
+
+            <form id="delete-course-form" method="post" action="">
+              <button type="submit" id="delete-course-confirm">
+                Xác nhận xóa
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="/static/js/admin/course.js?v=course-management-1"></script>
+    <script src="/static/js/auth/navbar.js?v=outside-close-2"></script>
+    <script src="/static/js/auth/ui.js"></script>
+  </body>
+</html>

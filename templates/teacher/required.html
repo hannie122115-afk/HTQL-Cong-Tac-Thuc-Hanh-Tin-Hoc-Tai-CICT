@@ -11,7 +11,7 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     />
-    <link rel="stylesheet" href="/static/css/auth/popup.css?v=9cce345a79" />
+    <link rel="stylesheet" href="/static/css/auth/popup.css?v=rejection-details-2" />
     <link
       rel="stylesheet"
       href="/static/css/teacher/required.css?v=4cd5d641bc"
@@ -21,7 +21,7 @@
       rel="stylesheet"
       href="/static/css/shared/date-picker.css?v=ae5bdbe927"
     />
-    <link rel="stylesheet" href="/static/css/shared/theme.css?v=d09f9b8cb7" />
+    <link rel="stylesheet" href="/static/css/shared/theme.css?v=compact-popups-1" />
   </head>
   <body>
     <header>
@@ -214,7 +214,7 @@
               {% for item in semesters %}
               <option
                 value="{{ item[0] }}"
-                {% if item[0] == selected_semester_id %}
+                  {% if item[0] == "selected_semester_id"%}
                 selected
                 {% endif %}
               >
@@ -234,7 +234,9 @@
               id="required_course_name"
               placeholder="Chọn học kỳ trước..."
               autocomplete="off"
-              {% if not semesters %} disabled {% endif %}
+              {% if not semesters %}
+              disabled
+              {% endif %}
             />
             <input
               type="hidden"
@@ -248,11 +250,7 @@
             <label class="required-add-title" for="required_group_id">
               Nhóm học phần
             </label>
-            <select
-              name="required_group_id"
-              id="required_group_id"
-              disabled
-            >
+            <select name="required_group_id" id="required_group_id" disabled>
               <option value="">Chọn học phần trước</option>
             </select>
           </div>
@@ -514,10 +512,11 @@
                   data-ngay-th="{{ re.NgayThucHanh or '' }}"
                   data-note="{{ re.GhiChu or '' }}"
                   data-status="{{ re.TrangThai }}"
+                  data-reason="{{ re.LyDo or '' }}"
                   data-teacher="{{ re.TenGiangVien }}"
                   data-date="{{ re.NgayYeuCau }}"
-                  data-group="{{ re.SiSo }}"
-                  data-number="{{ re.TenNhom }}"
+                  data-group="{{ re.TenNhom or '' }}"
+                  data-number="{{ re.SiSo or '' }}"
                 >
                   <i class="fa-regular fa-eye"></i>
                   Xem chi tiết
@@ -558,6 +557,10 @@
           <h3 class="modal-heading">Chi tiết yêu cầu</h3>
           <div class="modal-body">
             <div class="required-detail-status" id="detail-status"></div>
+            <div class="request-rejection" id="detail-rejection" hidden>
+              <strong>Lý do từ chối</strong>
+              <p id="detail-rejection-reason"></p>
+            </div>
 
             <div class="required-detail-info-item">
               <div class="required-detail-info-title">Mã yêu cầu</div>
@@ -762,8 +765,8 @@
       </div>
     </div>
 
-    <script src="/static/js/teacher/required.js"></script>
-    <script src="/static/js/auth/navbar.js"></script>
+    <script src="/static/js/teacher/required.js?v=rejection-details-2"></script>
+    <script src="/static/js/auth/navbar.js?v=outside-close-2"></script>
     <script src="/static/js/auth/ui.js"></script>
     <script src="/static/js/auth/date-picker.js?v=a511fb0b5f"></script>
   </body>

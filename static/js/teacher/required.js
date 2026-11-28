@@ -518,6 +518,9 @@ document.querySelectorAll(".see-detail-act").forEach(function (button) {
     };
     const detailStatus = document.getElementById("detail-status");
     detailStatus.innerHTML = statuses[data.status] || "";
+    document.getElementById("detail-rejection").hidden = String(data.status) !== "3";
+    document.getElementById("detail-rejection-reason").textContent =
+      data.reason || "Chưa có nội dung lý do từ chối.";
     detailStatus.className = `required-detail-status status-${
       { 0: "warning", 1: "info", 2: "success", 3: "danger" }[data.status] ||
       "muted"

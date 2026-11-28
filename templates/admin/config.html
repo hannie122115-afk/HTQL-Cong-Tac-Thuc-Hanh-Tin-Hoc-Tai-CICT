@@ -11,15 +11,19 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     />
-    <link rel="stylesheet" href="/static/css/auth/popup.css?v=9cce345a79" />
+    <link rel="stylesheet" href="/static/css/auth/popup.css?v=rejection-details-2" />
     <link rel="stylesheet" href="/static/css/admin/config.css?v=a681b0661e" />
     <link rel="stylesheet" href="/static/css/shared/ui.css?v=3a6450f69d" />
-    <link rel="stylesheet" href="/static/css/shared/theme.css?v=d09f9b8cb7" />
+    <link rel="stylesheet" href="/static/css/shared/theme.css?v=compact-popups-1" />
   </head>
   <body>
     <header>
       <div class="header-left">
-        <a class="header-left-logo" href="/admin/index.html" aria-label="Edu-LIMS — Trang chủ">
+        <a
+          class="header-left-logo"
+          href="/admin/index.html"
+          aria-label="Edu-LIMS — Trang chủ"
+        >
           <div class="header-left-icon">
             <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
           </div>
@@ -58,7 +62,7 @@
         <a href="/admin/config">
           <div class="navbar-item-name">
             <div class="navbar-item-icon">
-              <i class="fa-solid fa-display"></i>
+              <i class="fa-solid fa-microchip"></i>
             </div>
             <div class="navbar-item-title">Cấu hình máy</div>
           </div>
@@ -72,12 +76,12 @@
           <a href="/admin/program">
             <div class="navbar-item-name">
               <div class="navbar-item-icon">
-                <i class="fa-solid fa-display"></i>
+                <i class="fa-solid fa-cubes"></i>
               </div>
               <div class="navbar-item-title">Phần mềm</div>
             </div>
             <div class="navbar-item-arrow">
-              <i class="fa-solid fa-download"></i>
+              <i class="fa-solid fa-chevron-right"></i>
             </div>
           </a>
         </div>
@@ -86,7 +90,7 @@
           <a href="/admin/room">
             <div class="navbar-item-name">
               <div class="navbar-item-icon">
-                <i class="fa-solid fa-user-gear"></i>
+                <i class="fa-solid fa-building"></i>
               </div>
               <div class="navbar-item-title">Phòng thực hành</div>
             </div>
@@ -99,7 +103,7 @@
           <a href="/admin/account">
             <div class="navbar-item-name">
               <div class="navbar-item-icon">
-                <i class="fa-solid fa-users"></i>
+                <i class="fa-solid fa-users-gear"></i>
               </div>
               <div class="navbar-item-title">Tài khoản quản trị</div>
             </div>
@@ -112,12 +116,12 @@
           <a href="/admin/report">
             <div class="navbar-item-name">
               <div class="navbar-item-icon">
-                <i class="fa-solid fa-chalkboard-user"></i>
+                <i class="fa-solid fa-clipboard-list"></i>
               </div>
               <div class="navbar-item-title">Báo cáo tình trạng</div>
             </div>
             <div class="navbar-item-arrow">
-              <i class="fa-solid fa-circle-check"></i>
+              <i class="fa-solid fa-chevron-right"></i>
             </div>
             {% if has_unread_reports %}
             <span
@@ -131,12 +135,12 @@
           <a href="/admin/accept">
             <div class="navbar-item-name">
               <div class="navbar-item-icon">
-                <i class="fa-solid fa-chalkboard-user"></i>
+                <i class="fa-solid fa-clipboard-check"></i>
               </div>
               <div class="navbar-item-title">Duyệt yêu cầu</div>
             </div>
             <div class="navbar-item-arrow">
-              <i class="fa-solid fa-circle-check"></i>
+              <i class="fa-solid fa-chevron-right"></i>
             </div>
             {% if has_unread_requests %}
             <span
@@ -150,7 +154,7 @@
           <a href="/admin/calendar">
             <div class="navbar-item-name">
               <div class="navbar-item-icon">
-                <i class="fa-solid fa-file-lines"></i>
+                <i class="fa-solid fa-calendar-days"></i>
               </div>
               <div class="navbar-item-title">Xếp lịch thực hành</div>
             </div>
@@ -163,7 +167,7 @@
           <a href="/admin/staff">
             <div class="navbar-item-name">
               <div class="navbar-item-icon">
-                <i class="fa-regular fa-calendar-days"></i>
+                <i class="fa-solid fa-user-clock"></i>
               </div>
               <div class="navbar-item-title">Xếp lịch cán bộ</div>
             </div>
@@ -227,41 +231,51 @@
 
       <!-- add config -->
       <div class="config-add-container" id="config-add-container">
-        <form action="/admin/config" method="post" id="config-add-form" class="modal-panel">
+        <form
+          action="/admin/config"
+          method="post"
+          id="config-add-form"
+          class="modal-panel"
+        >
           <h3 class="modal-heading">Thêm cấu hình máy</h3>
           <div class="modal-body">
-          <div class="config-add-item">
-            <span class="config-add-title"> CPU </span>
-            <input type="text" name="cpu" id="" placeholder="Nhập tên CPU..." />
-          </div>
-          <div class="config-add-item">
-            <span class="config-add-title"> RAM </span>
-            <input
-              type="text"
-              name="ram"
-              id=""
-              placeholder="Nhập dung lượng RAM..."
-            />
-          </div>
-          <div class="config-add-item">
-            <span class="config-add-title"> Ổ cứng </span>
-            <input
-              type="text"
-              name="hard_drive"
-              id=""
-              placeholder="Nhập dung lượng ổ cứng..."
-            />
-          </div>
-          <div class="config-add-item">
-            <span class="config-add-title"> Card màn hình </span>
-            <input
-              type="text"
-              name="screen_card"
-              id=""
-              placeholder="Nhập tên card màn hình..."
-            />
-          </div>
-          <div class="config-add-item" id="config-room">
+            <div class="config-add-item">
+              <span class="config-add-title"> CPU </span>
+              <input
+                type="text"
+                name="cpu"
+                id=""
+                placeholder="Nhập tên CPU..."
+              />
+            </div>
+            <div class="config-add-item">
+              <span class="config-add-title"> RAM </span>
+              <input
+                type="text"
+                name="ram"
+                id=""
+                placeholder="Nhập dung lượng RAM..."
+              />
+            </div>
+            <div class="config-add-item">
+              <span class="config-add-title"> Ổ cứng </span>
+              <input
+                type="text"
+                name="hard_drive"
+                id=""
+                placeholder="Nhập dung lượng ổ cứng..."
+              />
+            </div>
+            <div class="config-add-item">
+              <span class="config-add-title"> Card màn hình </span>
+              <input
+                type="text"
+                name="screen_card"
+                id=""
+                placeholder="Nhập tên card màn hình..."
+              />
+            </div>
+            <!-- <div class="config-add-item" id="config-room">
             <span class="config-add-title" id="config-room-title"
               >Phòng sử dụng
               <span><i class="fa-solid fa-chevron-down"></i></span>
@@ -279,20 +293,19 @@
               </label>
               {% endif %} {% endfor %}
             </div>
-          </div>
-          <div class="add-config-btn">
-            <div class="cancel-add-config-btn" id="cancel-add-config-btn">
-              Hủy
+          </div> -->
+            <div class="add-config-btn">
+              <div class="cancel-add-config-btn" id="cancel-add-config-btn">
+                Hủy
+              </div>
+              <button
+                type="submit"
+                class="submit-add-config-btn"
+                id="submit-add-config-btn"
+              >
+                Thêm
+              </button>
             </div>
-            <button
-              type="submit"
-              class="submit-add-config-btn"
-              id="submit-add-config-btn"
-            >
-              Thêm
-            </button>
-          </div>
-
           </div>
         </form>
       </div>
@@ -365,21 +378,29 @@
         <div class="pagination">
           <div class="config-previous-page">
             {% if (page - 1) > 0 %}
-            <a aria-label="Trang trước" href="/admin/config?page={{ page - 1 }}&keyword={{ keyword }}"
+            <a
+              aria-label="Trang trước"
+              href="/admin/config?page={{ page - 1 }}&keyword={{ keyword }}"
               ><i class="fa-solid fa-chevron-left"></i
             ></a>
             {% else %}
-            <span role="link" aria-disabled="true" aria-label="Trang trước"><i class="fa-solid fa-chevron-left"></i></span>
+            <span role="link" aria-disabled="true" aria-label="Trang trước"
+              ><i class="fa-solid fa-chevron-left"></i
+            ></span>
             {% endif %}
           </div>
           <div class="config-number-page">{{ page }}</div>
           <div class="config-next-page">
-          {% if amount > (page * per_page) %}
-            <a aria-label="Trang sau" href="/admin/config?page={{ page + 1 }}&keyword={{ keyword }}"
+            {% if amount > (page * per_page) %}
+            <a
+              aria-label="Trang sau"
+              href="/admin/config?page={{ page + 1 }}&keyword={{ keyword }}"
               ><i class="fa-solid fa-chevron-right"></i
             ></a>
             {% else %}
-            <span role="link" aria-disabled="true" aria-label="Trang sau"><i class="fa-solid fa-chevron-right"></i></span>
+            <span role="link" aria-disabled="true" aria-label="Trang sau"
+              ><i class="fa-solid fa-chevron-right"></i
+            ></span>
             {% endif %}
           </div>
         </div>
@@ -406,7 +427,11 @@
         <div class="popup-success-message" id="popup-success-message">
           {{ success }}
         </div>
-        <div id="config-page" data-success="{{ success or '' }}"></div>
+        <div
+          id="config-page"
+          data-success="{{ success or '' }}"
+          data-error="{{ error or '' }}"
+        ></div>
       </div>
     </div>
 
@@ -414,27 +439,26 @@
       <div class="popup popup-delete-config-content modal-panel">
         <h3 class="modal-heading">Xác nhận xóa cấu hình</h3>
         <div class="modal-body">
-        <div class="popup-icon">
-          <i class="fa-solid fa-circle-question"></i>
-        </div>
+          <div class="popup-icon">
+            <i class="fa-solid fa-circle-question"></i>
+          </div>
 
+          <p>Bạn chắc chắn muốn xóa cấu hình này?</p>
 
+          <div class="popup-actions">
+            <button type="button" id="delete-config-cancel">Hủy</button>
 
-        <div class="popup-actions">
-          <button type="button" id="delete-config-cancel">Hủy</button>
-
-          <form id="delete-config-form" method="post" action="">
-            <button type="submit" id="delete-config-confirm">
-              Xác nhận xóa
-            </button>
-          </form>
-        </div>
-
+            <form id="delete-config-form" method="post" action="">
+              <button type="submit" id="delete-config-confirm">
+                Xác nhận xóa
+              </button>
+            </form>
+          </div>
         </div>
       </div>
     </div>
-    <script src="/static/js/admin/config.js"></script>
-    <script src="/static/js/auth/navbar.js"></script>
+    <script src="/static/js/admin/config.js?v=popups-2"></script>
+    <script src="/static/js/auth/navbar.js?v=outside-close-2"></script>
     <script src="/static/js/auth/ui.js"></script>
   </body>
 </html>

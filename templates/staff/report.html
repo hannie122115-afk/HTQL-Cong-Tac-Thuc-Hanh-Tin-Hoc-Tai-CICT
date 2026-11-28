@@ -11,12 +11,12 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     />
-    <link rel="stylesheet" href="/static/css/auth/popup.css?v=9cce345a79" />
+    <link rel="stylesheet" href="/static/css/auth/popup.css?v=rejection-details-2" />
     <!-- NOTE: Dùng chung CSS báo cáo để hiển thị giống trang admin. -->
-    <link rel="stylesheet" href="/static/css/admin/report.css?v=report-detail-3" />
+    <link rel="stylesheet" href="/static/css/admin/report.css?v=report-contrast-5" />
     <link rel="stylesheet" href="/static/css/shared/date-picker.css?v=ae5bdbe927" />
     <link rel="stylesheet" href="/static/css/shared/ui.css?v=3a6450f69d" />
-    <link rel="stylesheet" href="/static/css/shared/theme.css?v=d09f9b8cb7" />
+    <link rel="stylesheet" href="/static/css/shared/theme.css?v=compact-popups-1" />
   </head>
   <body>
     <header>
@@ -148,10 +148,11 @@
           type="date"
           id="report-created-date"
           name="created_date"
-          value="{{ created_date.isoformat() }}"
-          onchange="this.form.submit()"
+          value="{{ created_date.isoformat() if created_date else '' }}"
+          onchange="if (!this.value) this.disabled = true; this.form.submit()"
           title="Lọc theo ngày gửi"
         />
+        <a class="report-all-dates" href="/staff/report" {% if not created_date %}aria-current="true"{% endif %}>Tất cả các ngày</a>
       </form>
 
       <!-- report-list -->
@@ -201,8 +202,7 @@
             <tr>
               <td colspan="7" class="empty-room-message">
                 <i class="fa-solid fa-door-open"></i>
-                Không có báo cáo nào vào ngày {{
-                created_date.strftime("%d/%m/%Y") }}.
+                {% if created_date %}Không có báo cáo nào vào ngày {{ created_date.strftime("%d/%m/%Y") }}.{% else %}Bạn chưa có báo cáo nào.{% endif %}
               </td>
             </tr>
             {% endif %}
@@ -211,7 +211,7 @@
       </div>
     </div>
 
-    <div class="computer-report" id="computer-report" aria-hidden="true">
+    <div class="computer-report report-detail-modal" id="computer-report" aria-hidden="true">
       <div class="computer-report-panel modal-panel">
         <div class="computer-report-title modal-heading" id="report-title">
           Báo cáo tình trạng
@@ -264,7 +264,7 @@
     </div>
 
     <script src="/static/js/staff/report.js?v=own-reports-2"></script>
-    <script src="/static/js/auth/navbar.js"></script>
+    <script src="/static/js/auth/navbar.js?v=outside-close-2"></script>
     <script src="/static/js/auth/ui.js"></script>
     <script src="/static/js/auth/date-picker.js?v=a511fb0b5f"></script>
   </body>

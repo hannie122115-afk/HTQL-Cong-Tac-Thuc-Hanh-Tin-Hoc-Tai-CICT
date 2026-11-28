@@ -1,0 +1,75 @@
+/* Course information and required software. */
+@import url("../shared/detail.css");
+.course-detail-info-container {
+  padding: 28px;
+  margin-bottom: 28px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+#course-edit-form {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(0, 2fr);
+  gap: 20px;
+}
+.course-detail-info-title { grid-column: 1 / -1; padding-bottom: 4px; }
+.course-detail-info-title h2 { margin: 0 0 5px; font-size: 21px; color: #17324d; }
+.course-detail-info-title p { margin: 0; font-size: 13px; color: var(--muted); }
+.course-detail-info { min-width: 0; }
+.course-detail-item {
+  display: flex; align-items: flex-start; gap: 14px; height: 100%;
+  padding: 20px 0; border-top: 1px solid #edf1f6; background: #fff;
+}
+.course-detail-item-logo {
+  display: grid; place-items: center; flex-shrink: 0;
+  width: 44px; height: 44px; border-radius: 12px;
+  background: #e8f1fa; color: var(--primary); font-size: 19px;
+}
+.course-detail-item-info { display: flex; flex: 1; flex-direction: column; gap: 8px; min-width: 0; }
+.course-detail-item-info > span:first-child, .course-detail-item-info > label { color: var(--muted); font-size: 12px; font-weight: 500; }
+.course-value { color: #17324d; font-size: 17px; font-weight: 650; overflow-wrap: anywhere; }
+.course-code-value { font-size: 16px; letter-spacing: .5px; }
+#course-name { width: 100%; }
+.course-detail-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 22px; }
+#course-edit-btn { border-color: var(--primary); background: var(--primary); color: #fff; }
+.course-detail-program { min-width: 0; }
+.course-detail-program > form { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 20px; }
+.course-detail-search-box, .course-program-search-box {
+  display: flex; flex: 1 1 480px; flex-wrap: nowrap; align-items: stretch;
+  gap: 10px; min-width: 0; margin: 0;
+}
+.course-detail-search-box input[type="text"], .course-program-search-box input[type="search"] {
+  flex: 1 1 0; width: 100%; min-width: 0; min-height: 46px; background: #fff;
+}
+.course-detail-search-box button, .course-program-search-box button { flex: 0 0 auto; min-height: 46px; white-space: nowrap; }
+#course-program-edit { min-height: 46px; border-color: var(--primary); background: var(--brand-gradient); color: #fff; }
+.course-add-program { padding: 24px; margin-bottom: 24px; border: 1px solid #d4e2f3; border-radius: 14px; background: #f4f8fd; }
+.course-add-program h3 { margin: 0 0 18px; color: #17324d; font-size: 17px; }
+.course-program-search-box { width: 100%; margin-bottom: 18px; }
+#course-program-search-status { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
+.program-course-table table, .course-add-program table { min-width: 760px; }
+.program-course-table { border-radius: 16px; }
+.program-course-table th { padding: 18px 20px; }
+.program-course-table td { padding: 18px 20px; }
+.program-course-table td img { width: 48px; height: 48px; }
+.course-add-program .program-table { max-height: min(420px, 55vh); overflow: auto; }
+.course-add-program .program-table thead th { position: sticky; top: 0; z-index: 1; }
+.course-program-option { cursor: pointer; }
+.course-program-option:has(input[name="program_ids"]:checked) { background: var(--primary-soft); }
+#course-program-pagination { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-top: 24px; color: var(--muted); font-size: 13px; }
+#course-program-pagination .pagination > div { min-width: 40px; min-height: 40px; }
+#course-program-pagination .pagination a, #course-program-pagination .pagination > div > span { width: 40px; height: 40px; }
+#course-program-pagination .course-number-page { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; }
+@media (max-width: 680px) {
+  .course-detail-info-container, .course-add-program { padding: 18px; }
+  #course-edit-form { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .course-detail-item { padding: 16px; }
+  .course-detail-search-box, .course-program-search-box { flex-basis: 100%; }
+  #course-program-edit { width: 100%; }
+}
+@media (max-width: 420px) {
+  .course-detail-search-box, .course-program-search-box { flex-wrap: wrap; }
+  .course-detail-search-box input[type="text"], .course-program-search-box input[type="search"] { flex-basis: 100%; }
+  .course-detail-search-box button, .course-program-search-box button { width: 100%; }
+}

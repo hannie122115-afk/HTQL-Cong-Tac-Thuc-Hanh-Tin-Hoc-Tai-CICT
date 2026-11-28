@@ -21,15 +21,15 @@
   background: #FFFFFF; color: #17324D; box-shadow: 0 24px 70px rgb(7 59 112 / 22%);
   animation: popup-appear .16s ease-out;
 }
-.popup { max-width: 440px; text-align: center; }
-.popup-confirm > .popup-message { max-width: 440px; padding: 28px; border-radius: 18px; background: #FFFFFF; }
-.popup-icon { display: grid; place-items: center; width: 58px; height: 58px; margin: 0 auto 18px; border-radius: 50%; background: #E8F1FA; color: #1762B2; font-size: 26px; }
+.popup { max-width: 400px; padding: 22px; text-align: center; font-size: 14px; }
+.popup-confirm > .popup-message { max-width: 400px; padding: 22px; border-radius: 14px; background: #FFFFFF; }
+.popup-icon { display: grid; place-items: center; width: 46px; height: 46px; margin: 0 auto 14px; border-radius: 50%; background: #E8F1FA; color: #1762B2; font-size: 22px; }
 .popup-error .popup-icon, .popup-confirm-error .popup-icon { background: #fef2f2; color: #dc2626; }
 .popup-success .popup-icon, .popup-success-account .popup-icon { background: #EAF5EC; color: #337247; }
 .popup-confirm .popup-icon { background: #FFF5DC; color: #d97706; }
-[class^="popup-"][class$="-message"], .popup-message { margin-bottom: 20px; line-height: 1.7; overflow-wrap: anywhere; }
-.popup > button { margin-top: 18px; }
-.popup h3, .account-popup-content h3, .computer-report-title, .room-detail-update-computer h3 { margin: 0 0 22px; color: #17324D; font-size: 20px; font-weight: 700; }
+[class^="popup-"][class$="-message"], .popup-message { margin-bottom: 14px; font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
+.popup > button { margin-top: 12px; }
+.popup h3, .account-popup-content h3, .computer-report-title, .room-detail-update-computer h3 { margin: 0 0 16px; color: #17324D; font-size: 17px; font-weight: 700; }
 .popup-actions, .computer-report-actions, .btn-box, [class^="add-"][class$="-btn"] {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px;
   margin-top: 24px; padding-top: 18px; border-top: 1px solid #DCE5EE;
@@ -37,6 +37,7 @@
 .popup-actions form { margin: 0; }
 .popup:not(.modal-panel) > div:last-child:has(> button) { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
 .popup-actions button, .popup button { white-space: normal; }
+.popup button, .popup-actions button { min-height: 38px; padding: 8px 14px; font-size: 13px; }
 :is(.account-add-item, .config-add-item, .program-add-item, .room-add-item, .computer-report-item) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 18px; }
 :is(.account-add-title, .config-add-title, .program-add-title, .room-add-title, .computer-report-item-title) { display: block; flex-basis: 100%; color: #35516B; font-weight: 600; }
 :is(.account-add-item, .config-add-item, .program-add-item, .room-add-item) > :is(input:not([type="radio"]):not([type="checkbox"]), select) { width: 100%; }
@@ -68,3 +69,6 @@
   .required-detail-info-title, .required-detail-send-title { flex-basis: auto; }
   .required-detail-info-describe, .required-detail-send-describe { text-align: left; }
 }
+
+.request-rejection { margin: 0 0 16px; padding: 12px 14px; border: 1px solid #fecaca; border-radius: 8px; background: #fff5f5; color: #991b1b; font-size: 14px; }
+.request-rejection p { margin: 6px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }

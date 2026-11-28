@@ -17,7 +17,7 @@ cancelConfigBtn.addEventListener("click", function () {
 const roomConfigTitle = document.getElementById("config-room-title");
 const configRoomBox = document.getElementById("config-room-box");
 
-roomConfigTitle.addEventListener("click", function (e) {
+roomConfigTitle?.addEventListener("click", function (e) {
   e.stopPropagation();
   configRoomBox.classList.toggle("show");
 });
@@ -51,12 +51,15 @@ popupErrorClose.addEventListener("click", function () {
 const popupSuccess = document.getElementById("popup-success");
 const configPage = document.getElementById("config-page");
 const success = configPage.dataset.success;
+const error = configPage.dataset.error;
+if (error) {
+  document.getElementById("popup-error-message").textContent = error;
+  popupError.classList.add("show");
+}
 
 if (success) {
   popupSuccess.classList.add("show");
-  setTimeout(() => {
-    window.location.reload();
-  }, 300);
+  setTimeout(() => popupSuccess.classList.remove("show"), 2000);
 }
 
 // popup delete

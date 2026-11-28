@@ -26,11 +26,22 @@ class StaffReportsTests(unittest.TestCase):
         user.assert_called_once_with(100)
         query, params = self.cursor.execute.call_args.args
         self.assertIn('bc.MaNguoiDung = %s', query)
-        self.assertEqual(params, (date(2026, 11, 14), 10))
+        self.assertEqual(params, (date(2026, 11, 14), date(2026, 11, 14), 10))
         context = template.call_args.kwargs['context']
         self.assertEqual(context['reports'][0][5], 'Issue')
         self.assertEqual(context['user'], (10, 'Staff A'))
         self.conn.close.assert_called_once()
+
+    def test_no_date_lists_all_dates_but_only_current_staff_reports(self):
+        with patch('routers.staff.has_permission', return_value=True), \
+             patch('routers.staff.get_user_by_id', return_value=(10, 'Staff A')), \
+             patch('routers.staff.get_connection', return_value=self.conn), \
+             patch('routers.staff.templates.TemplateResponse') as template:
+            show_staff_reports(self.request, None)
+        query, params = self.cursor.execute.call_args.args
+        self.assertIn('%s::date IS NULL', query)
+        self.assertEqual(params, (None, None, 10))
+        self.assertIsNone(template.call_args.kwargs['context']['created_date'])
 
     def test_missing_staff_redirects_without_loading_reports(self):
         with patch('routers.staff.has_permission', return_value=True), \

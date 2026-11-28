@@ -53,3 +53,19 @@
     grid-column: auto;
   }
 }
+
+/* The picker scrolls vertically; saved software uses pagination. */
+.config-add-program .program-table { max-height: min(420px, 55vh); overflow: auto; }
+.config-add-program .program-table thead th { position: sticky; top: 0; z-index: 1; }
+.config-program-option { cursor: pointer; }
+.config-program-option:has(input[name="program_ids"]:checked) { background: var(--primary-soft); }
+.config-detail-search-box, .config-program-search-box { display: flex; flex: 1 1 480px; flex-wrap: nowrap; align-items: stretch; gap: 10px; min-width: 0; }
+.config-detail-search-box input[type="text"], .config-program-search-box input[type="search"] { flex: 1 1 0; width: 100%; min-width: 0; min-height: 46px; }
+.config-detail-search-box button, .config-program-search-box button { flex-shrink: 0; min-height: 46px; white-space: nowrap; }
+.config-add-program h3 { margin: 0 0 18px; font-size: 17px; }
+#config-program-search-status { color: var(--muted); font-size: 13px; }
+#config-program-pagination { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 20px; color: var(--muted); font-size: 13px; }
+@media (max-width: 480px) {
+  .config-detail-search-box, .config-program-search-box { flex-wrap: wrap; }
+  .config-detail-search-box input[type="text"], .config-program-search-box input[type="search"] { flex-basis: 100%; }
+}

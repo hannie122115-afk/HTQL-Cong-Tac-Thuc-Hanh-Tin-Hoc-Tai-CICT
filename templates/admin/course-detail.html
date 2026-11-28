@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/static/css/shared/base.css?v=e6c30cd4a4" />
+    <title>Quản trị viên</title>
+    <link rel="stylesheet" href="/static/css/auth/navbar.css?v=e940af40ee" />
+    <link rel="stylesheet" href="/static/css/auth/header.css?v=24e4f1185f" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="/static/css/auth/popup.css?v=rejection-details-2" />
+    <link
+      rel="stylesheet"
+      href="/static/css/admin/course-detail.css?v=row-selection-5"
+    />
+    <link rel="stylesheet" href="/static/css/shared/ui.css?v=3a6450f69d" />
+    <link rel="stylesheet" href="/static/css/shared/theme.css?v=compact-popups-1" />
+  </head>
+  <body>
+    <header>
+      <div class="header-left">
+        <a
+          class="header-left-logo"
+          href="/admin/index.html"
+          aria-label="Edu-LIMS — Trang chủ"
+        >
+          <div class="header-left-icon">
+            <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+          </div>
+          <div class="header-left-title">Edu-LIMS</div>
+        </a>
+        <div class="header-left-describe">
+          Hệ thống công tác thực hành tin học
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="header-user" id="headerUser">
+          <div class="header-avt">
+            <img src="{{avt}}" alt="" />
+          </div>
+          <div class="navbar-arrow">
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+        </div>
+      </div>
+    </header>
+    <!-- navbar -->
+    <div class="navbar-container" id="navbarContainer">
+      <div class="navbar-user-container">
+        <a href="">
+          <div class="navbar-user-avt">
+            <img src="{{avt}}" alt="" />
+          </div>
+          <div class="navbar-user-name">
+            <p>{{ user[1] }}</p>
+            <p>{% include "partials/role-label.html" %}</p>
+          </div>
+        </a>
+      </div>
+      <div class="navbar-item">
+        <a href="/admin/config">
+          <div class="navbar-item-name">
+            <div class="navbar-item-icon">
+              <i class="fa-solid fa-microchip"></i>
+            </div>
+            <div class="navbar-item-title">Cấu hình máy</div>
+          </div>
+          <div class="navbar-item-arrow">
+            <i class="fa-solid fa-chevron-right"></i>
+          </div>
+        </a>
+      </div>
+      <div class="navbar-box">
+        <div class="navbar-item">
+          <a href="/admin/program">
+            <div class="navbar-item-name">
+              <div class="navbar-item-icon">
+                <i class="fa-solid fa-cubes"></i>
+              </div>
+              <div class="navbar-item-title">Phần mềm</div>
+            </div>
+            <div class="navbar-item-arrow">
+              <i class="fa-solid fa-chevron-right"></i>
+            </div>
+          </a>
+        </div>
+
+        <div class="navbar-item">
+          <a href="/admin/room">
+            <div class="navbar-item-name">
+              <div class="navbar-item-icon">
+                <i class="fa-solid fa-building"></i>
+              </div>
+              <div class="navbar-item-title">Phòng thực hành</div>
+            </div>
+            <div class="navbar-item-arrow">
+              <i class="fa-solid fa-chevron-right"></i>
+            </div>
+          </a>
+        </div>
+        <div class="navbar-item">
+          <a href="/admin/account">
+            <div class="navbar-item-name">
+              <div class="navbar-item-icon">
+                <i class="fa-solid fa-users-gear"></i>
+              </div>
+              <div class="navbar-item-title">Tài khoản quản trị</div>
+            </div>
+            <div class="navbar-item-arrow">
+              <i class="fa-solid fa-chevron-right"></i>
+            </div>
+          </a>
+        </div>
+        <div class="navbar-item">
+          <a href="/admin/report">
+            <div class="navbar-item-name">
+              <div class="navbar-item-icon">
+                <i class="fa-solid fa-clipboard-list"></i>
+              </div>
+              <div class="navbar-item-title">Báo cáo tình trạng</div>
+            </div>
+            <div class="navbar-item-arrow">
+              <i class="fa-solid fa-chevron-right"></i>
+            </div>
+            {% if has_unread_reports %}
+            <span
+              class="notification-dot"
+              aria-label="Báo cáo mới chưa xem"
+            ></span>
+            {% endif %}
+          </a>
+        </div>
+        <div class="navbar-item">
+          <a href="/admin/accept">
+            <div class="navbar-item-name">
+              <div class="navbar-item-icon">
+                <i class="fa-solid fa-clipboard-check"></i>
+              </div>
+              <div class="navbar-item-title">Duyệt yêu cầu</div>
+            </div>
+            <div class="navbar-item-arrow">
+              <i class="fa-solid fa-chevron-right"></i>
+            </div>
+            {% if has_unread_requests %}
+            <span
+              class="notification-dot"
+              aria-label="Yêu cầu mới chưa xem"
+            ></span>
+            {% endif %}
+          </a>
+        </div>
+        <div class="navbar-item">
+          <a href="/admin/calendar">
+            <div class="navbar-item-name">
+              <div class="navbar-item-icon">
+                <i class="fa-solid fa-calendar-days"></i>
+              </div>
+              <div class="navbar-item-title">Xếp lịch thực hành</div>
+            </div>
+            <div class="navbar-item-arrow">
+              <i class="fa-solid fa-chevron-right"></i>
+            </div>
+          </a>
+        </div>
+        <div class="navbar-item">
+          <a href="/admin/staff">
+            <div class="navbar-item-name">
+              <div class="navbar-item-icon">
+                <i class="fa-solid fa-user-clock"></i>
+              </div>
+              <div class="navbar-item-title">Xếp lịch cán bộ</div>
+            </div>
+            <div class="navbar-item-arrow">
+              <i class="fa-solid fa-chevron-right"></i>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="navbar-item">
+        <a href="admin/profile">
+          <div class="navbar-item-name">
+            <div class="navbar-item-icon">
+              <i class="fa-solid fa-user"></i>
+            </div>
+            <div class="navbar-item-title">Hồ sơ cá nhân</div>
+          </div>
+          <div class="navbar-item-arrow">
+            <i class="fa-solid fa-chevron-right"></i>
+          </div>
+        </a>
+      </div>
+      <div class="navbar-logout">
+        <a href="/logout">
+          <div class="navbar-logout-icon">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </div>
+          <div class="navbar-logout-title">Đăng xuất</div>
+        </a>
+      </div>
+    </div>
+
+    <div class="course-detail-container container-web">
+      <div class="direction">
+        <a href="/admin">Trang chủ</a><i class="fa-solid fa-angle-right"></i
+        ><a href="/admin/course">Học phần</a
+        ><i class="fa-solid fa-angle-right"></i><span>{{ course[0] }}</span>
+      </div>
+      <div class="course-detail-info-container">
+        <form
+          id="course-edit-form"
+          action="/admin/course/{{ course[0] }}"
+          method="post"
+        >
+          <div class="course-detail-info-title">
+            <h2>Thông tin học phần</h2>
+            <p>Quản lý thông tin và phần mềm phục vụ thực hành.</p>
+          </div>
+          <div class="course-detail-info">
+            <div class="course-detail-item">
+              <div class="course-detail-item-logo">
+                <i class="fa-solid fa-book"></i>
+              </div>
+              <div class="course-detail-item-info">
+                <span>Mã học phần</span
+                ><span class="course-value course-code-value">{{ course[0] }}</span>
+              </div>
+            </div>
+          </div>
+          <div class="course-detail-info">
+            <div class="course-detail-item">
+              <div class="course-detail-item-logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+              </div>
+              <div class="course-detail-item-info">
+                <label for="course-name">Tên học phần</label
+                ><span id="course-name-value" class="course-value"
+                  >{{ course[1] }}</span
+                ><input
+                  id="course-name"
+                  name="course_name"
+                  value="{{ course[1] }}"
+                  maxlength="100"
+                  hidden
+                />
+              </div>
+            </div>
+          </div>
+        </form>
+        <div class="course-detail-actions">
+          <button type="button" id="course-edit-btn"><i class="fa-solid fa-pen" aria-hidden="true"></i> Chỉnh sửa</button
+          ><button type="button" id="course-cancel-btn" hidden>Hủy</button
+          ><button
+            type="submit"
+            id="course-save-btn"
+            form="course-edit-form"
+            hidden
+          >
+            Lưu
+          </button>
+        </div>
+      </div>
+      <div class="course-detail-program">
+        <form id="course-program-toolbar" method="get" action="/admin/course/{{ course[0] }}">
+          <div class="course-detail-search-box">
+            <input
+              type="text"
+              name="keyword"
+              value="{{ keyword or '' }}"
+              placeholder="Tìm phần mềm cần cho học phần..."
+            /><button type="submit" aria-label="Tìm kiếm">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Tìm kiếm
+            </button>
+          </div>
+          <button type="button" id="course-program-edit">
+            <i class="fa-solid fa-plus" aria-hidden="true"></i> Cập nhật phần mềm
+          </button>
+        </form>
+        <div class="course-add-program" id="course-program-picker" hidden>
+          <h3>Chọn phần mềm cần cho học phần</h3>
+          <form id="course-program-search-form" class="course-program-search-box"
+            action="/admin/course/{{ course[0] }}/program/search" method="get">
+            <input id="course-program-search" name="keyword" type="search"
+              placeholder="Tìm phần mềm theo mã, tên, phiên bản, nhà phát hành..."
+              aria-label="Tìm kiếm phần mềm" />
+            <button type="submit" id="course-program-search-btn">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Tìm kiếm
+            </button>
+          </form>
+          <p id="course-program-search-status" role="status" aria-live="polite" hidden></p>
+          <form
+            id="course-program-form"
+            method="post"
+            action="/admin/course/{{ course[0] }}/program/save"
+          >
+            <div class="program-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Chọn</th>
+                    <th>Mã phần mềm</th>
+                    <th>Tên phần mềm</th>
+                    <th>Phiên bản</th>
+                    <th>Nhà phát hành</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for program in programs %}
+                  <tr class="course-program-option">
+                    <td>
+                      <input
+                        type="checkbox"
+                        name="program_ids"
+                        value="{{ program[0] }}"
+                        aria-label="Chọn {{ program[1] }}"
+                        {%
+                        if
+                        program[0]
+                        in
+                        selected_program_ids
+                        %}checked{%
+                        endif
+                        %}
+                      />
+                    </td>
+                    <td>PM{{ program[0] }}</td>
+                    <td>{{ program[1] }}</td>
+                    <td>{{ program[2] or '' }}</td>
+                    <td>{{ program[3] or '' }}</td>
+                  </tr>
+                  {% else %}
+                  <tr>
+                    <td colspan="5">Chưa có phần mềm.</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+            <div class="course-detail-actions">
+              <button type="button" id="course-program-cancel">Hủy</button
+              ><button type="submit">Lưu phần mềm</button>
+            </div>
+          </form>
+        </div>
+        <div class="program-course-table" id="course-program-list">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Mã phần mềm</th>
+                <th>Ảnh</th>
+                <th>Tên phần mềm</th>
+                <th>Phiên bản</th>
+                <th>Nhà phát hành</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for program in course_programs %}
+              <tr>
+                <td>{{ (page - 1) * per_page + loop.index }}</td>
+                <td>PM{{ program[0] }}</td>
+                <td><img src="{{ program[4] or '' }}" alt="" /></td>
+                <td>{{ program[1] }}</td>
+                <td>{{ program[2] or '' }}</td>
+                <td>{{ program[3] or '' }}</td>
+              </tr>
+              {% else %}
+              <tr>
+                <td colspan="6" class="empty-computer-message">
+                  Chưa có phần mềm cần cho học phần.
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <div class="course-page" id="course-program-pagination">
+          <span>Hiển thị {{ (page - 1) * per_page + 1 if amount else 0 }} - {{ [page * per_page, amount] | min }} của tổng {{ amount }} phần mềm</span>
+          <div class="pagination">
+            <div class="course-previous-page">
+            {% if page > 1 %}<a
+              href="/admin/course/{{ course[0] }}?page={{ page - 1 }}&keyword={{ keyword | urlencode }}"
+              aria-label="Trang trước"
+              ><i class="fa-solid fa-chevron-left"></i></a
+            >{% else %}<span role="link" aria-disabled="true" aria-label="Trang trước"><i class="fa-solid fa-chevron-left"></i></span>{% endif %}
+            </div>
+            <div class="course-number-page" aria-current="page">{{ page }}</div>
+            <div class="course-next-page">
+            {% if page * per_page < amount
+            %}<a
+              href="/admin/course/{{ course[0] }}?page={{ page + 1 }}&keyword={{ keyword | urlencode }}"
+              aria-label="Trang sau"
+              ><i class="fa-solid fa-chevron-right"></i></a
+            >{% else %}<span role="link" aria-disabled="true" aria-label="Trang sau"><i class="fa-solid fa-chevron-right"></i></span>{% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      id="course-detail-page"
+      data-success="{{ success or '' }}"
+      data-error="{{ error or '' }}"
+    ></div>
+    <div class="popup-error" id="popup-error">
+      <div class="popup">
+        <div class="popup-icon">
+          <i class="fa-solid fa-circle-exclamation"></i>
+        </div>
+        <div class="popup-error-message" id="popup-error-message"></div>
+        <button type="button" id="popup-error-close">Đóng</button>
+      </div>
+    </div>
+    <div class="popup-success" id="popup-success">
+      <div class="popup">
+        <div class="popup-icon"><i class="fa-solid fa-circle-check"></i></div>
+        <div class="popup-success-message">{{ success or '' }}</div>
+      </div>
+    </div>
+    <script src="/static/js/admin/course-detail.js?v=row-selection-5"></script>
+    <script src="/static/js/auth/navbar.js?v=outside-close-2"></script>
+    <script src="/static/js/auth/ui.js"></script>
+  </body>
+</html>

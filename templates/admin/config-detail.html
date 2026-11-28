@@ -11,10 +11,10 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     />
-    <link rel="stylesheet" href="/static/css/auth/popup.css?v=9cce345a79" />
-    <link rel="stylesheet" href="/static/css/admin/config-detail.css?v=c12002ff05" />
+    <link rel="stylesheet" href="/static/css/auth/popup.css?v=rejection-details-2" />
+    <link rel="stylesheet" href="/static/css/admin/config-detail.css?v=row-selection-5" />
     <link rel="stylesheet" href="/static/css/shared/ui.css?v=3a6450f69d" />
-    <link rel="stylesheet" href="/static/css/shared/theme.css?v=d09f9b8cb7" />
+    <link rel="stylesheet" href="/static/css/shared/theme.css?v=compact-popups-1" />
   </head>
   <body>
     <header>
@@ -58,7 +58,7 @@
         <a href="/admin/config">
           <div class="navbar-item-name">
             <div class="navbar-item-icon">
-              <i class="fa-solid fa-display"></i>
+              <i class="fa-solid fa-microchip"></i>
             </div>
             <div class="navbar-item-title">Cấu hình máy</div>
           </div>
@@ -72,12 +72,12 @@
           <a href="/admin/program">
             <div class="navbar-item-name">
               <div class="navbar-item-icon">
-                <i class="fa-solid fa-display"></i>
+                <i class="fa-solid fa-cubes"></i>
               </div>
               <div class="navbar-item-title">Phần mềm</div>
             </div>
             <div class="navbar-item-arrow">
-              <i class="fa-solid fa-download"></i>
+              <i class="fa-solid fa-chevron-right"></i>
             </div>
           </a>
         </div>
@@ -86,7 +86,7 @@
           <a href="/admin/room">
             <div class="navbar-item-name">
               <div class="navbar-item-icon">
-                <i class="fa-solid fa-user-gear"></i>
+                <i class="fa-solid fa-building"></i>
               </div>
               <div class="navbar-item-title">Phòng thực hành</div>
             </div>
@@ -99,7 +99,7 @@
           <a href="/admin/account">
             <div class="navbar-item-name">
               <div class="navbar-item-icon">
-                <i class="fa-solid fa-users"></i>
+                <i class="fa-solid fa-users-gear"></i>
               </div>
               <div class="navbar-item-title">Tài khoản quản trị</div>
             </div>
@@ -112,12 +112,12 @@
           <a href="/admin/report">
             <div class="navbar-item-name">
               <div class="navbar-item-icon">
-                <i class="fa-solid fa-chalkboard-user"></i>
+                <i class="fa-solid fa-clipboard-list"></i>
               </div>
               <div class="navbar-item-title">Báo cáo tình trạng</div>
             </div>
             <div class="navbar-item-arrow">
-              <i class="fa-solid fa-circle-check"></i>
+              <i class="fa-solid fa-chevron-right"></i>
             </div>
             {% if has_unread_reports %}
             <span
@@ -131,12 +131,12 @@
           <a href="/admin/accept">
             <div class="navbar-item-name">
               <div class="navbar-item-icon">
-                <i class="fa-solid fa-chalkboard-user"></i>
+                <i class="fa-solid fa-clipboard-check"></i>
               </div>
               <div class="navbar-item-title">Duyệt yêu cầu</div>
             </div>
             <div class="navbar-item-arrow">
-              <i class="fa-solid fa-circle-check"></i>
+              <i class="fa-solid fa-chevron-right"></i>
             </div>
             {% if has_unread_requests %}
             <span
@@ -150,7 +150,7 @@
           <a href="/admin/calendar">
             <div class="navbar-item-name">
               <div class="navbar-item-icon">
-                <i class="fa-solid fa-file-lines"></i>
+                <i class="fa-solid fa-calendar-days"></i>
               </div>
               <div class="navbar-item-title">Xếp lịch thực hành</div>
             </div>
@@ -163,7 +163,7 @@
           <a href="/admin/staff">
             <div class="navbar-item-name">
               <div class="navbar-item-icon">
-                <i class="fa-regular fa-calendar-days"></i>
+                <i class="fa-solid fa-user-clock"></i>
               </div>
               <div class="navbar-item-title">Xếp lịch cán bộ</div>
             </div>
@@ -351,7 +351,7 @@
       <!-- program list -->
       <div class="config-detail-program">
         <!-- search -->
-        <form method="get" action="/admin/config/{{ config[0] }}">
+        <form id="config-program-toolbar" method="get" action="/admin/config/{{ config[0] }}">
           <div class="config-detail-search-box">
             <input
               type="text"
@@ -368,33 +368,18 @@
             <i class="fa-solid fa-plus"></i>
             Cập nhật phần mềm tương thích
           </div>
-          <button
-            type="submit"
-            form="program-form"
-            class="config-detail-save-act"
-            id="config-detail-save-act"
-          >
-            <i class="fa-solid fa-floppy-disk"></i>
-            Lưu
-          </button>
+
         </form>
         <!-- add program -->
         <div class="config-add-program" id="program-form-container">
-          <!-- search program -->
-          <form method="get" action="/admin/config/{{ config[0] }}">
+          <h3>Chọn phần mềm tương thích</h3>
+          <form id="config-program-search-form" action="/admin/config/{{ config[0] }}/program/search" method="get">
             <div class="config-program-search-box">
-              <input
-                type="text"
-                name="keyword"
-                id=""
-                placeholder="Tìm kiếm phần mềm ..."
-                value="{{ keyword or '' }}"
-              />
-              <button type="submit" class="submit-config-prgram-search">
-                <i class="fa-solid fa-magnifying-glass"></i>
-              </button>
+              <input type="search" id="config-program-search" name="keyword" placeholder="Tìm phần mềm theo mã, tên, phiên bản, nhà phát hành..." aria-label="Tìm kiếm phần mềm" />
+              <button type="submit" id="config-program-search-btn"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Tìm kiếm</button>
             </div>
           </form>
+          <p id="config-program-search-status" role="status" aria-live="polite" hidden></p>
 
           <!-- program full list -->
           <form
@@ -418,7 +403,7 @@
 
                 <tbody>
                   {% for program in programs %}
-                  <tr>
+                  <tr class="config-program-option">
                     <td>{{ loop.index }}</td>
                     <td>PM{{ program[0] }}</td>
                     <td><img src="{{ program[4] }}" alt="" /></td>
@@ -452,11 +437,15 @@
                 </tbody>
               </table>
             </div>
+            <div class="config-detail-actions">
+              <button type="button" id="config-program-cancel">Hủy</button>
+              <button type="submit" id="config-detail-save-act"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Lưu phần mềm</button>
+            </div>
           </form>
         </div>
 
         <!-- program config table -->
-        <div class="program-config-table">
+        <div class="program-config-table" id="config-program-list">
           <table>
             <thead>
               <tr>
@@ -503,7 +492,7 @@
             </tbody>
           </table>
         </div>
-        <div class="config-page">
+        <div class="config-page" id="config-program-pagination">
           {% set page_number = (page - 1) * per_page %}
           <span
             >Hiển thị {{ page_number + 1 }} - {% if page_number + per_page >
@@ -513,7 +502,7 @@
           <div class="pagination">
             <div class="config-previous-page">
               {% if (page - 1) > 0 %}
-              <a aria-label="Trang trước" href="/admin/config?page={{ page - 1 }}&keyword={{ keyword }}"
+              <a aria-label="Trang trước" href="/admin/config/{{ config[0] }}?page={{ page - 1 }}&keyword={{ keyword | urlencode }}"
                 ><i class="fa-solid fa-chevron-left"></i
               ></a>
               {% else %}
@@ -523,7 +512,7 @@
             <div class="config-number-page">{{ page }}</div>
             <div class="config-next-page">
             {% if amount > (page * per_page) %}
-              <a aria-label="Trang sau" href="/admin/config?page={{ page + 1 }}&keyword={{ keyword }}"
+              <a aria-label="Trang sau" href="/admin/config/{{ config[0] }}?page={{ page + 1 }}&keyword={{ keyword | urlencode }}"
                 ><i class="fa-solid fa-chevron-right"></i
               ></a>
               {% else %}
@@ -589,8 +578,8 @@
       </div>
     </div>
 
-    <script src="/static/js/admin/config-detail.js"></script>
-    <script src="/static/js/auth/navbar.js"></script>
+    <script src="/static/js/admin/config-detail.js?v=row-selection-5"></script>
+    <script src="/static/js/auth/navbar.js?v=outside-close-2"></script>
     <script src="/static/js/auth/ui.js"></script>
   </body>
 </html>

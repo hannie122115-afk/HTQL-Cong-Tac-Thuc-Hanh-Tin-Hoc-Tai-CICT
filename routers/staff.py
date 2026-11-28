@@ -550,7 +550,7 @@ def show_staff_reports(
     if not user:
         return RedirectResponse(url="/login", status_code=303)
 
-    selected_date = created_date or date.today()
+    selected_date = created_date
     conn = get_connection()
     try:
         cursor = conn.cursor()
@@ -569,11 +569,12 @@ def show_staff_reports(
                 FROM Bao_cao_tinh_trang bc
                 JOIN PHONG p ON p.MaPhong = bc.MaPhong
                 JOIN NGUOI_DUNG nd ON nd.MaNguoiDung = bc.MaNguoiDung
-                WHERE bc.NgayGui = %s
+                WHERE (%s::date IS NULL OR bc.NgayGui = %s::date)
                 AND bc.MaNguoiDung = %s
                 ORDER BY bc.MaBaoCao DESC
             """,
             (
+                selected_date,
                 selected_date,
                 user[0],
             ),

@@ -11,10 +11,16 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     />
-    <link rel="stylesheet" href="/static/css/auth/popup.css?v=9cce345a79" />
+    <link
+      rel="stylesheet"
+      href="/static/css/auth/popup.css?v=rejection-details-2"
+    />
     <link rel="stylesheet" href="/static/css/admin/index.css?v=faa76516de" />
     <link rel="stylesheet" href="/static/css/shared/ui.css?v=3a6450f69d" />
-    <link rel="stylesheet" href="/static/css/shared/theme.css?v=d09f9b8cb7" />
+    <link
+      rel="stylesheet"
+      href="/static/css/shared/theme.css?v=compact-popups-1"
+    />
   </head>
   <body>
     <header>
@@ -59,10 +65,23 @@
         </a>
       </div>
       <div class="navbar-item">
+        <a href="/admin/course">
+          <div class="navbar-item-name">
+            <div class="navbar-item-icon">
+              <i class="fa-solid fa-book"></i>
+            </div>
+            <div class="navbar-item-title">Học phần</div>
+          </div>
+          <div class="navbar-item-arrow">
+            <i class="fa-solid fa-chevron-right"></i>
+          </div>
+        </a>
+      </div>
+      <div class="navbar-item">
         <a href="/admin/config">
           <div class="navbar-item-name">
             <div class="navbar-item-icon">
-              <i class="fa-solid fa-display"></i>
+              <i class="fa-solid fa-microchip"></i>
             </div>
             <div class="navbar-item-title">Cấu hình máy</div>
           </div>
@@ -76,12 +95,12 @@
           <a href="/admin/program">
             <div class="navbar-item-name">
               <div class="navbar-item-icon">
-                <i class="fa-solid fa-display"></i>
+                <i class="fa-solid fa-cubes"></i>
               </div>
               <div class="navbar-item-title">Phần mềm</div>
             </div>
             <div class="navbar-item-arrow">
-              <i class="fa-solid fa-download"></i>
+              <i class="fa-solid fa-chevron-right"></i>
             </div>
           </a>
         </div>
@@ -90,7 +109,7 @@
           <a href="/admin/room">
             <div class="navbar-item-name">
               <div class="navbar-item-icon">
-                <i class="fa-solid fa-user-gear"></i>
+                <i class="fa-solid fa-building"></i>
               </div>
               <div class="navbar-item-title">Phòng thực hành</div>
             </div>
@@ -103,9 +122,9 @@
           <a href="/admin/account">
             <div class="navbar-item-name">
               <div class="navbar-item-icon">
-                <i class="fa-solid fa-users"></i>
+                <i class="fa-solid fa-users-gear"></i>
               </div>
-              <div class="navbar-item-title">Tài khoản quản trị</div>
+              <div class="navbar-item-title">Quản lý tài khoản</div>
             </div>
             <div class="navbar-item-arrow">
               <i class="fa-solid fa-chevron-right"></i>
@@ -116,12 +135,12 @@
           <a href="/admin/report">
             <div class="navbar-item-name">
               <div class="navbar-item-icon">
-                <i class="fa-solid fa-chalkboard-user"></i>
+                <i class="fa-solid fa-clipboard-list"></i>
               </div>
               <div class="navbar-item-title">Báo cáo tình trạng</div>
             </div>
             <div class="navbar-item-arrow">
-              <i class="fa-solid fa-circle-check"></i>
+              <i class="fa-solid fa-chevron-right"></i>
             </div>
             {% if has_unread_reports %}
             <span
@@ -135,12 +154,12 @@
           <a href="/admin/accept">
             <div class="navbar-item-name">
               <div class="navbar-item-icon">
-                <i class="fa-solid fa-chalkboard-user"></i>
+                <i class="fa-solid fa-clipboard-check"></i>
               </div>
               <div class="navbar-item-title">Duyệt yêu cầu</div>
             </div>
             <div class="navbar-item-arrow">
-              <i class="fa-solid fa-circle-check"></i>
+              <i class="fa-solid fa-chevron-right"></i>
             </div>
             {% if has_unread_requests %}
             <span
@@ -154,7 +173,7 @@
           <a href="/admin/calendar">
             <div class="navbar-item-name">
               <div class="navbar-item-icon">
-                <i class="fa-solid fa-file-lines"></i>
+                <i class="fa-solid fa-calendar-days"></i>
               </div>
               <div class="navbar-item-title">Xếp lịch thực hành</div>
             </div>
@@ -167,9 +186,9 @@
           <a href="/admin/staff">
             <div class="navbar-item-name">
               <div class="navbar-item-icon">
-                <i class="fa-regular fa-calendar-days"></i>
+                <i class="fa-solid fa-user-clock"></i>
               </div>
-              <div class="navbar-item-title">Xếp lịch cán bộ</div>
+              <div class="navbar-item-title">Phân công cán bộ</div>
             </div>
             <div class="navbar-item-arrow">
               <i class="fa-solid fa-chevron-right"></i>
@@ -203,33 +222,39 @@
     <!-- body -->
 
     <div class="grid-dashboard">
+      <a href="/admin/course">
+        <div class="dashboard-item-icon">
+          <i class="fa-solid fa-book"></i>
+        </div>
+        <div class="dashboard-item-title">Học phần</div>
+      </a>
       <a href="/admin/config">
         <div class="dashboard-item-icon">
-          <i class="fa-solid fa-display"></i>
+          <i class="fa-solid fa-microchip"></i>
         </div>
         <div class="dashboard-item-title">Cấu hình máy</div>
       </a>
       <a href="/admin/program">
         <div class="dashboard-item-icon">
-          <i class="fa-solid fa-display"></i>
+          <i class="fa-solid fa-cubes"></i>
         </div>
         <div class="dashboard-item-title">Phần mềm</div>
       </a>
       <a href="/admin/room">
         <div class="dashboard-item-icon">
-          <i class="fa-solid fa-user-gear"></i>
+          <i class="fa-solid fa-building"></i>
         </div>
         <div class="dashboard-item-title">Phòng thực hành</div>
       </a>
       <a href="/admin/account">
         <div class="dashboard-item-icon">
-          <i class="fa-solid fa-user-gear"></i>
+          <i class="fa-solid fa-users-gear"></i>
         </div>
-        <div class="dashboard-item-title">Tài khoản quản trị</div>
+        <div class="dashboard-item-title">Quản lý tài khoản</div>
       </a>
       <a href="/admin/report">
         <div class="dashboard-item-icon">
-          <i class="fa-solid fa-file-lines"></i>
+          <i class="fa-solid fa-clipboard-list"></i>
         </div>
         <div class="dashboard-item-title">Báo cáo tình trạng</div>
         {% if has_unread_reports %}
@@ -238,7 +263,7 @@
       </a>
       <a href="/admin/accept">
         <div class="dashboard-item-icon">
-          <i class="fa-solid fa-file-lines"></i>
+          <i class="fa-solid fa-clipboard-check"></i>
         </div>
         <div class="dashboard-item-title">Duyệt yêu cầu</div>
         {% if has_unread_requests %}
@@ -247,30 +272,30 @@
       </a>
       <a href="/admin/calendar">
         <div class="dashboard-item-icon">
-          <i class="fa-solid fa-user-gear"></i>
+          <i class="fa-solid fa-calendar-days"></i>
         </div>
         <div class="dashboard-item-title">Xếp lịch thực hành</div>
       </a>
       <a href="/admin/staff">
         <div class="dashboard-item-icon">
-          <i class="fa-solid fa-user-gear"></i>
+          <i class="fa-solid fa-user-clock"></i>
         </div>
-        <div class="dashboard-item-title">Xếp lịch cán bộ</div>
+        <div class="dashboard-item-title">Phân công cán bộ</div>
       </a>
       <a href="/admin/profile">
         <div class="dashboard-item-icon">
-          <i class="fa-solid fa-user-gear"></i>
+          <i class="fa-solid fa-user"></i>
         </div>
         <div class="dashboard-item-title">Hồ sơ cá nhân</div>
       </a>
       <a href="/logout">
         <div class="dashboard-item-icon">
-          <i class="fa-solid fa-chalkboard-user"></i>
+          <i class="fa-solid fa-right-from-bracket"></i>
         </div>
         <div class="dashboard-item-title">Đăng xuất</div>
       </a>
     </div>
-    <script src="/static/js/auth/navbar.js"></script>
+    <script src="/static/js/auth/navbar.js?v=outside-close-2"></script>
     <script src="/static/js/auth/ui.js"></script>
   </body>
 </html>

@@ -90,6 +90,7 @@ def get_required(per_page, offset, keyword, teacherId, created_date, status):
                     lth.MaThu,
                     lth.MaTuanHoc,
                     lth.GhiChu,
+                    lth.LyDo,
                     lhp.MaHocPhan,
                     lhp.MaHocKy,
                     lhp.MaGiangVien,
@@ -119,6 +120,8 @@ def get_required(per_page, offset, keyword, teacherId, created_date, status):
             grouped_requests AS (
                 SELECT
                     MIN(MaLichThucHanh) AS MaYeuCau,
+                    MAX(LyDo) AS LyDo,
+                    MAX(TenNhom) AS TenNhom,
                     MaLopHocPhan,
                     MaHocPhan,
                     MaHocKy,
@@ -167,6 +170,9 @@ def get_required(per_page, offset, keyword, teacherId, created_date, status):
             SELECT
                 gr.MaYeuCau AS "MaYeuCau",
                 gr.MaHocPhan AS "MaHocPhan",
+                gr.LyDo AS "LyDo",
+                gr.TenNhom AS "TenNhom",
+                gr.SiSo AS "SiSo",
                 gr.TenHocPhan AS "TenHocPhan",
                 (
                     SELECT STRING_AGG(pm.TenPhanMem, ', ' ORDER BY pm.TenPhanMem)
@@ -404,11 +410,11 @@ def search_courses(
             """
                 SELECT MaHocPhan, TenHocPhan
                 FROM HOC_PHAN 
-                WHERE TenHocPhan ILIKE %s
+                WHERE TenHocPhan ILIKE %s OR MaHocPhan::text ILIKE %s
                 ORDER BY TenHocPhan
                 LIMIT 10
             """,
-            (f"%{keyword}%",),
+            (f"%{keyword}%", f"%{keyword}%"),
         )
         rows = cur.fetchall()
 
@@ -446,7 +452,7 @@ def get_course_groups(
 @router.get("/api/course-software")
 def get_course_software(
     request: Request,
-    course_id: int,
+    course_id: str,
 ):
     if not has_permission(request, "gui_yeu_cau_xep_lich"):
         raise HTTPException(
@@ -523,7 +529,7 @@ def search_weeks(
 @router.post("/teacher/required")
 def add_required(
     request: Request,
-    required_course_id: int = Form(""),
+    required_course_id: str = Form(""),
     required_semester_id: int = Form(""),
     required_group_id: int = Form(""),
     required_lesson: int = Form(""),

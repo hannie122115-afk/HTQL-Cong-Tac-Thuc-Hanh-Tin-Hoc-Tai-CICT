@@ -1,0 +1,14 @@
+/* admin/config.css */
+@import url("../shared/detail.css");
+.course-table table {
+  min-width: 850px;
+}
+.course-add-container > form {
+  max-width: 620px;
+}
+.course-add-container .course-room-box {
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.course-add-act { cursor: pointer; }

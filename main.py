@@ -30,19 +30,63 @@ def home(request: Request):
 # ================ LICH TOAN BO ===========
 
 
+def get_public_scheduled_requests(conn, semester_id):
+    cursor = conn.cursor(cursor_factory=RealDictCursor)
+    try:
+        cursor.execute(
+            """
+                SELECT
+                    lth.MaLichThucHanh AS "MaYeuCau",
+                    lth.MaPhong AS "MaPhong",
+                    lth.MaTuanHoc AS "MaTuanHoc",
+                    lth.MaThu AS "Thu",
+                    lth.MaBuoi AS "BuoiThucHanh",
+                    lth.NgayThucHanh AS "NgayThucHanh",
+                    hp.TenHocPhan AS "TenHocPhan",
+                    n.TenNhom AS "NhomHocPhan",
+                    nd.TenNguoiDung AS "TenGiangVien"
+                FROM LICH_THUC_HANH lth
+                JOIN LOP_HOC_PHAN lhp ON lhp.MaLopHocPhan = lth.MaLopHocPhan
+                JOIN HOC_PHAN hp ON hp.MaHocPhan = lhp.MaHocPhan
+                JOIN NHOM n ON n.MaNhom = lhp.MaNhom
+                JOIN NGUOI_DUNG nd ON nd.MaNguoiDung = lhp.MaGiangVien
+                JOIN TUAN_HOC th ON th.MaTuanHoc = lth.MaTuanHoc
+                WHERE lhp.MaHocKy = %s
+                  AND th.MaHocKy = lhp.MaHocKy
+                  AND lth.MaTrangThai = 2
+                  AND lth.MaPhong IS NOT NULL
+                ORDER BY th.NgayBatDau, lth.MaThu, lth.MaBuoi, lth.MaLichThucHanh
+            """,
+            (semester_id,),
+        )
+        schedules = cursor.fetchall()
+        for schedule in schedules:
+            practice_date = schedule.pop("NgayThucHanh")
+            weekday = schedule.pop("Thu")
+            # The public calendar still consumes these occurrence fields.
+            schedule["LaLichDinhKy"] = practice_date is None
+            schedule["MaTuanBatDau"] = schedule["MaTuanHoc"]
+            schedule["MaTuanKetThuc"] = schedule["MaTuanHoc"]
+            schedule["DanhSachThu"] = str(weekday) if weekday is not None else ""
+            schedule["DanhSachNgay"] = (
+                practice_date.isoformat() if practice_date else ""
+            )
+        return schedules
+    finally:
+        cursor.close()
+
+
 @app.get("/calendar")
 def show_public_calendar(request: Request):
     conn = get_connection()
     cursor = conn.cursor()
 
-    cursor.execute(
-        """
+    cursor.execute("""
             SELECT MaHocKy, TenHocKy, NamHoc
             FROM HOC_KY
             WHERE CURRENT_DATE BETWEEN NgayBatDau AND NgayKetThuc
             LIMIT 1
-        """
-    )
+        """)
     semester = cursor.fetchone()
 
     weeks = []
@@ -67,76 +111,7 @@ def show_public_calendar(request: Request):
             for week in cursor.fetchall()
         ]
 
-        schedule_cursor = conn.cursor(cursor_factory=RealDictCursor)
-        schedule_cursor.execute(
-            """
-                SELECT
-                    yc.MaYeuCau AS "MaYeuCau",
-                    yct.MaPhong AS "MaPhong",
-                    yct.MaTuanHoc AS "MaTuanHoc",
-                    yc.BuoiThucHanh AS "BuoiThucHanh",
-                    (yc.NgayThucHanh IS NULL) AS "LaLichDinhKy",
-                    yc.MaTuanBatDau AS "MaTuanBatDau",
-                    yc.MaTuanKetThuc AS "MaTuanKetThuc",
-                    hp.TenHocPhan AS "TenHocPhan",
-                    yc.NhomHocPhan AS "NhomHocPhan",
-                    gv.TenGiangVien AS "TenGiangVien",
-                    STRING_AGG(
-                        DISTINCT yct.thu::text,
-                        ',' ORDER BY yct.thu::text
-                    ) FILTER (
-                        WHERE yct.NgayThucHanh IS NULL
-                          AND yct.MaPhong IS NOT NULL
-                    ) AS "DanhSachThu",
-                    STRING_AGG(
-                        DISTINCT TO_CHAR(yct.NgayThucHanh, 'YYYY-MM-DD'),
-                        ',' ORDER BY TO_CHAR(yct.NgayThucHanh, 'YYYY-MM-DD')
-                    ) FILTER (
-                        WHERE yct.NgayThucHanh BETWEEN hk.NgayBatDau AND hk.NgayKetThuc
-                          AND yct.MaPhong IS NOT NULL
-                    ) AS "DanhSachNgay"
-                FROM YEU_CAU_XEP_LICH yc
-                JOIN HOC_PHAN hp ON hp.MaHocPhan = yc.MaHocPhan
-                JOIN GIANG_VIEN gv ON gv.MaGiangVien = yc.MaGiangVien
-                JOIN YEU_CAU_THU yct ON yct.MaYeuCau = yc.MaYeuCau
-                LEFT JOIN TUAN_HOC tbd ON tbd.MaTuanHoc = yc.MaTuanBatDau
-                LEFT JOIN TUAN_HOC tkt ON tkt.MaTuanHoc = yc.MaTuanKetThuc
-                JOIN HOC_KY hk ON hk.MaHocKy = %s
-                WHERE yc.TrangThai = 2
-                  AND yct.MaPhong IS NOT NULL
-                  AND (
-                        (
-                            yc.NgayThucHanh IS NULL
-                            AND tbd.NgayBatDau <= hk.NgayKetThuc
-                            AND tkt.NgayKetThuc >= hk.NgayBatDau
-                        )
-                        OR yc.NgayThucHanh BETWEEN hk.NgayBatDau AND hk.NgayKetThuc
-                        OR EXISTS (
-                            SELECT 1
-                            FROM YEU_CAU_THU yct_date
-                            WHERE yct_date.MaYeuCau = yc.MaYeuCau
-                              AND yct_date.MaPhong IS NOT NULL
-                              AND yct_date.NgayThucHanh
-                                  BETWEEN hk.NgayBatDau AND hk.NgayKetThuc
-                        )
-                  )
-                GROUP BY
-                    yc.MaYeuCau,
-                    yct.MaPhong,
-                    yct.MaTuanHoc,
-                    yc.BuoiThucHanh,
-                    (yc.NgayThucHanh IS NULL),
-                    yc.MaTuanBatDau,
-                    yc.MaTuanKetThuc,
-                    yc.NhomHocPhan,
-                    gv.TenGiangVien,
-                    hp.TenHocPhan
-                ORDER BY yc.MaYeuCau
-            """,
-            (semester[0],),
-        )
-        scheduled = schedule_cursor.fetchall()
-        schedule_cursor.close()
+        scheduled = get_public_scheduled_requests(conn, semester[0])
 
     cursor.execute("SELECT MaPhong, TenPhong FROM PHONG ORDER BY TenPhong")
     rooms = cursor.fetchall()

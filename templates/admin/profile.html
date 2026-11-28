@@ -11,14 +11,14 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     />
-    <link rel="stylesheet" href="/static/css/auth/popup.css?v=9cce345a79" />
+    <link rel="stylesheet" href="/static/css/auth/popup.css?v=rejection-details-2" />
     <link rel="stylesheet" href="/static/css/admin/accept.css?v=2d721af3ef" />
     <link rel="stylesheet" href="/static/css/shared/ui.css?v=3a6450f69d" />
     <link
       rel="stylesheet"
       href="/static/css/shared/date-picker.css?v=ae5bdbe927"
     />
-    <link rel="stylesheet" href="/static/css/shared/theme.css?v=d09f9b8cb7" />
+    <link rel="stylesheet" href="/static/css/shared/theme.css?v=compact-popups-1" />
     <link rel="stylesheet" href="/static/css/admin/profile.css?v=prefill-3" />
   </head>
   <body>
@@ -75,7 +75,7 @@
         <a href="/admin/config">
           <div class="navbar-item-name">
             <div class="navbar-item-icon">
-              <i class="fa-solid fa-display"></i>
+              <i class="fa-solid fa-microchip"></i>
             </div>
             <div class="navbar-item-title">Cấu hình máy</div>
           </div>
@@ -89,12 +89,12 @@
           <a href="/admin/program">
             <div class="navbar-item-name">
               <div class="navbar-item-icon">
-                <i class="fa-solid fa-display"></i>
+                <i class="fa-solid fa-cubes"></i>
               </div>
               <div class="navbar-item-title">Phần mềm</div>
             </div>
             <div class="navbar-item-arrow">
-              <i class="fa-solid fa-download"></i>
+              <i class="fa-solid fa-chevron-right"></i>
             </div>
           </a>
         </div>
@@ -103,7 +103,7 @@
           <a href="/admin/room">
             <div class="navbar-item-name">
               <div class="navbar-item-icon">
-                <i class="fa-solid fa-user-gear"></i>
+                <i class="fa-solid fa-building"></i>
               </div>
               <div class="navbar-item-title">Phòng thực hành</div>
             </div>
@@ -116,7 +116,7 @@
           <a href="/admin/account">
             <div class="navbar-item-name">
               <div class="navbar-item-icon">
-                <i class="fa-solid fa-users"></i>
+                <i class="fa-solid fa-users-gear"></i>
               </div>
               <div class="navbar-item-title">Tài khoản quản trị</div>
             </div>
@@ -129,12 +129,12 @@
           <a href="/admin/report">
             <div class="navbar-item-name">
               <div class="navbar-item-icon">
-                <i class="fa-solid fa-chalkboard-user"></i>
+                <i class="fa-solid fa-clipboard-list"></i>
               </div>
               <div class="navbar-item-title">Báo cáo tình trạng</div>
             </div>
             <div class="navbar-item-arrow">
-              <i class="fa-solid fa-circle-check"></i>
+              <i class="fa-solid fa-chevron-right"></i>
             </div>
             {% if has_unread_reports %}
             <span
@@ -148,12 +148,12 @@
           <a href="/admin/accept">
             <div class="navbar-item-name">
               <div class="navbar-item-icon">
-                <i class="fa-solid fa-chalkboard-user"></i>
+                <i class="fa-solid fa-clipboard-check"></i>
               </div>
               <div class="navbar-item-title">Duyệt yêu cầu</div>
             </div>
             <div class="navbar-item-arrow">
-              <i class="fa-solid fa-circle-check"></i>
+              <i class="fa-solid fa-chevron-right"></i>
             </div>
             {% if has_unread_requests %}
             <span
@@ -167,7 +167,7 @@
           <a href="/admin/calendar">
             <div class="navbar-item-name">
               <div class="navbar-item-icon">
-                <i class="fa-solid fa-file-lines"></i>
+                <i class="fa-solid fa-calendar-days"></i>
               </div>
               <div class="navbar-item-title">Xếp lịch thực hành</div>
             </div>
@@ -444,7 +444,7 @@
     </div>
 
     <script src="/static/js/admin/profile.js?v=admin-profile-fix-6"></script>
-    <script src="/static/js/auth/navbar.js"></script>
+    <script src="/static/js/auth/navbar.js?v=outside-close-2"></script>
     <script src="/static/js/auth/ui.js"></script>
     <script src="/static/js/auth/date-picker.js?v=a511fb0b5f"></script>
   </body>

@@ -6,7 +6,9 @@ from typing import List, Optional
 from datetime import date
 from datetime import datetime, timedelta
 from psycopg2.extras import RealDictCursor
-from psycopg2.errors import ForeignKeyViolation
+from psycopg2 import Error as DatabaseError
+from psycopg2.errors import ForeignKeyViolation, UniqueViolation
+from urllib.parse import quote
 import re, secrets, string, hashlib, os, hmac
 from datetime import datetime, date, timedelta
 
@@ -38,7 +40,8 @@ def get_user_by_id(accountId):
 
     cursor.execute(
         """
-            SELECT *
+            SELECT MaNguoiDung, TenNguoiDung, SoDienThoai, Email,
+                   GioiTinh, NgaySinh, MaTaiKhoan, MaVaiTro
             FROM NGUOI_DUNG
             WHERE MaTaiKhoan = %s
                 AND MaVaiTro = 2
@@ -93,6 +96,7 @@ def get_config(per_page, offset, keyword):
                 Cpu ILIKE %s
                 OR Ram ILIKE %s
                 OR OCung ILIKE %s
+            ORDER BY MaCauHinh DESC
             LIMIT %s OFFSET %s
         """,
         (
@@ -170,8 +174,8 @@ def show_admin_config(
 
     user = get_user_by_id(request.session.get("accountId"))
     avt = request.session.get("avt")
-    rooms = get_all_room()
     success = request.session.pop("success", None)
+    error = request.session.pop("error", None)
 
     per_page = 10  # moi bang hien 10 dong
     offset = (page - 1) * per_page
@@ -189,8 +193,8 @@ def show_admin_config(
             "amount": amount,
             "per_page": per_page,
             "keyword": keyword,
-            "rooms": rooms,
             "success": success,
+            "error": error,
         },
     )
 
@@ -202,55 +206,32 @@ def add_config(
     ram: str = Form(""),
     hard_drive: str = Form(""),
     screen_card: str = Form(""),
-    rooms: List[int] = Form([]),
-    success: int = 1,
 ):
     if not has_permission(request, "quan_ly_cau_hinh"):
         return RedirectResponse(url="/login", status_code=303)
+    values = tuple(value.strip() for value in (cpu, ram, hard_drive, screen_card))
+    if not all(values):
+        request.session["error"] = "Vui lòng nhập đầy đủ thông tin cấu hình!"
+        return RedirectResponse(url="/admin/config", status_code=303)
+    if any(len(value) > limit for value, limit in zip(values, (100, 50, 100, 100))):
+        request.session["error"] = "Thông tin cấu hình vượt quá độ dài cho phép."
+        return RedirectResponse(url="/admin/config", status_code=303)
     conn = get_connection()
     cursor = conn.cursor()
-
-    cursor.execute(
-        """
-            INSERT INTO CAU_HINH
-            (Cpu, Ram, OCung, CardManHinh)
-            VALUES (%s, %s, %s, %s)
-            RETURNING MaCauHinh
-        """,
-        (
-            cpu,
-            ram,
-            hard_drive,
-            screen_card,
-        ),
-    )
-
-    configId = cursor.fetchone()[0]
-
-    if rooms:
-        for room in rooms:
-            cursor.execute(
-                """
-                    UPDATE PHONG
-                    SET MaCauHinh = %s
-                    WHERE MaPhong = %s
-                """,
-                (
-                    configId,
-                    room,
-                ),
-            )
-
-    conn.commit()
-    cursor.close()
-    conn.close()
-
-    request.session["success"] = "Thêm cấu hình thành công!"
-
-    return RedirectResponse(
-        url="config",
-        status_code=303,
-    )
+    try:
+        cursor.execute(
+            "INSERT INTO CAU_HINH (Cpu, Ram, OCung, CardManHinh) VALUES (%s, %s, %s, %s)",
+            values,
+        )
+        conn.commit()
+        request.session["success"] = "Thêm cấu hình thành công!"
+    except DatabaseError:
+        conn.rollback()
+        request.session["error"] = "Không thể thêm cấu hình. Vui lòng thử lại."
+    finally:
+        cursor.close()
+        conn.close()
+    return RedirectResponse(url="/admin/config", status_code=303)
 
 
 @router.post("/admin/config/{config_id}/delete")
@@ -315,6 +296,7 @@ def get_program(keyword):
             WHERE 
                 TenPhanMem ILIKE %s
                 OR NhaPhatHanh ILIKE %s
+            ORDER BY MaPhanMem DESC
         """,
         (
             f"%{keyword}%",
@@ -381,7 +363,7 @@ def get_config_program(
                 pm.TenPhanMem ILIKE %s
                 OR pm.NhaPhatHanh ILIKE %s
             )
-            ORDER BY pm.MaPhanMem
+            ORDER BY pm.MaPhanMem DESC
             LIMIT %s OFFSET %s
         """,
         (
@@ -453,7 +435,7 @@ def show_admin_config_detail(
     per_page = 5  # moi bang hien 5 dong
     offset = (page - 1) * per_page
     # table program full
-    programs = get_program(keyword)
+    programs = get_program("")
     # table config program
     config_programs = get_config_program(
         config_id,
@@ -465,7 +447,11 @@ def show_admin_config_detail(
         config_id,
         keyword,
     )
-    selected_program_ids = [program[0] for program in config_programs]
+    cursor.execute(
+        "SELECT MaPhanMem FROM CAU_HINH_PHAN_MEM WHERE MaCauHinh = %s",
+        (config_id,),
+    )
+    selected_program_ids = [row[0] for row in cursor.fetchall()]
 
     cursor.close()
     conn.close()
@@ -594,6 +580,28 @@ def delete_program_from_config(
     )
 
 
+@router.get("/admin/config/{config_id}/program/search")
+def search_config_programs(request: Request, config_id: int, keyword: str = ""):
+    if not has_permission(request, "quan_ly_cau_hinh"):
+        raise HTTPException(
+            status_code=403, detail="Bạn không có quyền quản lý cấu hình."
+        )
+    conn = get_connection()
+    cursor = conn.cursor()
+    try:
+        term = f"%{keyword.strip()}%"
+        cursor.execute(
+            "SELECT MaPhanMem FROM PHAN_MEM WHERE TenPhanMem ILIKE %s "
+            "OR PhienBan ILIKE %s OR NhaPhatHanh ILIKE %s "
+            "OR ('PM' || MaPhanMem::text) ILIKE %s ORDER BY MaPhanMem DESC",
+            (term, term, term, term),
+        )
+        return {"programIds": [row[0] for row in cursor.fetchall()]}
+    finally:
+        cursor.close()
+        conn.close()
+
+
 @router.post("/admin/config/{config_id}/program/save")
 def save_config_program(
     request: Request,
@@ -649,6 +657,7 @@ def get_programs(per_page, offset, keyword):
             WHERE 
                 TenPhanMem ILIKE %s
                 OR NhaPhatHanh ILIKE %s
+            ORDER BY MaPhanMem DESC
             LIMIT %s OFFSET %s
         """,
         (
@@ -909,6 +918,315 @@ def edit_config(
         url=f"/admin/program",
         status_code=303,
     )
+
+
+# ====================================Hoc phan========================
+
+
+def normalize_course_code(code):
+    return code.strip().upper()
+
+
+def course_detail_url(course_id):
+    return "/admin/course/" + quote(course_id, safe="")
+
+
+@router.get("/admin/course")
+def show_admin_course(request: Request, page: int = 1, keyword: str = ""):
+    if not has_permission(request, "quan_ly_hoc_phan"):
+        return RedirectResponse(url="/login", status_code=303)
+    page = max(page, 1)
+    per_page = 10
+    conn = get_connection()
+    cursor = conn.cursor()
+    try:
+        params = (f"%{keyword}%", f"%{keyword}%")
+        cursor.execute(
+            "SELECT COUNT(*) FROM HOC_PHAN WHERE MaHocPhan ILIKE %s OR TenHocPhan ILIKE %s",
+            params,
+        )
+        amount = cursor.fetchone()[0]
+        cursor.execute(
+            """
+            SELECT MaHocPhan, TenHocPhan 
+            FROM HOC_PHAN 
+            WHERE MaHocPhan ILIKE %s 
+                OR TenHocPhan ILIKE %s 
+            ORDER BY ThuTuTao DESC, MaHocPhan   
+            LIMIT %s OFFSET %s
+            """,
+            (*params, per_page, (page - 1) * per_page),
+        )
+        courses = cursor.fetchall()
+    finally:
+        cursor.close()
+        conn.close()
+    return templates.TemplateResponse(
+        request=request,
+        name="admin/course.html",
+        context={
+            "courses": courses,
+            "page": page,
+            "per_page": per_page,
+            "amount": amount,
+            "keyword": keyword,
+            "user": get_user_by_id(request.session.get("accountId")),
+            "avt": request.session.get("avt"),
+            "success": request.session.pop("success", None),
+            "error": request.session.pop("error", None),
+        },
+    )
+
+
+@router.post("/admin/course")
+def add_course(
+    request: Request, course_code: str = Form(""), course_name: str = Form("")
+):
+    if not has_permission(request, "quan_ly_hoc_phan"):
+        return RedirectResponse(url="/login", status_code=303)
+    code = normalize_course_code(course_code)
+    name = course_name.strip()
+    if (
+        not re.fullmatch(r"[A-Z0-9][A-Z0-9_-]{0,49}", code)
+        or not name
+        or len(name) > 100
+    ):
+        request.session["error"] = (
+            "Vui lòng nhập mã học phần hợp lệ (tối đa 50 ký tự: chữ, số, - hoặc _) và tên học phần (tối đa 100 ký tự)."
+        )
+        return RedirectResponse(url="/admin/course", status_code=303)
+    conn = get_connection()
+    cursor = conn.cursor()
+    try:
+        cursor.execute(
+            "SELECT 1 FROM HOC_PHAN WHERE UPPER(BTRIM(MaHocPhan)) = %s", (code,)
+        )
+        if cursor.fetchone():
+            request.session["error"] = f"Mã học phần {code} đã tồn tại. Không thể thêm."
+            conn.rollback()
+        else:
+            cursor.execute(
+                "INSERT INTO HOC_PHAN (MaHocPhan, TenHocPhan) VALUES (%s, %s)",
+                (code, name),
+            )
+            conn.commit()
+            request.session["success"] = "Thêm học phần thành công!"
+    except UniqueViolation:
+        conn.rollback()
+        request.session["error"] = f"Mã học phần {code} đã tồn tại. Không thể thêm."
+    except DatabaseError:
+        conn.rollback()
+        request.session["error"] = "Không thể thêm học phần. Vui lòng thử lại."
+    finally:
+        cursor.close()
+        conn.close()
+    return RedirectResponse(url="/admin/course", status_code=303)
+
+
+@router.post("/admin/course/{course_id}/delete")
+def delete_course(request: Request, course_id: str):
+    if not has_permission(request, "quan_ly_hoc_phan"):
+        return RedirectResponse(url="/login", status_code=303)
+    code = normalize_course_code(course_id)
+    conn = get_connection()
+    cursor = conn.cursor()
+    try:
+        cursor.execute(
+            "SELECT 1 FROM HOC_PHAN WHERE MaHocPhan = %s FOR UPDATE", (code,)
+        )
+        if not cursor.fetchone():
+            request.session["error"] = "Học phần không tồn tại."
+            conn.rollback()
+        else:
+            cursor.execute(
+                "SELECT 1 FROM LOP_HOC_PHAN WHERE MaHocPhan = %s LIMIT 1", (code,)
+            )
+            if cursor.fetchone():
+                request.session["error"] = (
+                    "Học phần hiện đã được đăng ký thực hành, không thể xóa."
+                )
+                conn.rollback()
+            else:
+                cursor.execute(
+                    "DELETE FROM HOC_PHAN_PHAN_MEM WHERE MaHocPhan = %s", (code,)
+                )
+                cursor.execute("DELETE FROM HOC_PHAN WHERE MaHocPhan = %s", (code,))
+                conn.commit()
+                request.session["success"] = "Xóa học phần thành công!"
+    except ForeignKeyViolation:
+        conn.rollback()
+        request.session["error"] = (
+            "Học phần hiện đã được đăng ký thực hành, không thể xóa."
+        )
+    except DatabaseError:
+        conn.rollback()
+        request.session["error"] = "Không thể xóa học phần. Vui lòng thử lại."
+    finally:
+        cursor.close()
+        conn.close()
+    return RedirectResponse(url="/admin/course", status_code=303)
+
+
+@router.get("/admin/course/{course_id}")
+def show_admin_course_detail(
+    request: Request, course_id: str, keyword: str = "", page: int = 1
+):
+    if not has_permission(request, "quan_ly_hoc_phan"):
+        return RedirectResponse(url="/login", status_code=303)
+    page = max(page, 1)
+    per_page = 5
+    code = normalize_course_code(course_id)
+    conn = get_connection()
+    cursor = conn.cursor()
+    try:
+        cursor.execute(
+            "SELECT MaHocPhan, TenHocPhan FROM HOC_PHAN WHERE MaHocPhan = %s", (code,)
+        )
+        course = cursor.fetchone()
+        if not course:
+            raise HTTPException(status_code=404, detail="Không tìm thấy học phần.")
+
+        cursor.execute(
+            "SELECT MaPhanMem FROM HOC_PHAN_PHAN_MEM WHERE MaHocPhan = %s", (code,)
+        )
+        selected_program_ids = [row[0] for row in cursor.fetchall()]
+        cursor.execute("SELECT * FROM PHAN_MEM ORDER BY MaPhanMem DESC")
+        programs = cursor.fetchall()
+        cursor.execute(
+            """
+            SELECT pm.* 
+            FROM HOC_PHAN_PHAN_MEM hp 
+            JOIN PHAN_MEM pm ON pm.MaPhanMem = hp.MaPhanMem 
+            WHERE 
+                hp.MaHocPhan = %s 
+                AND (pm.TenPhanMem ILIKE %s 
+                    OR pm.NhaPhatHanh ILIKE %s) 
+            ORDER BY pm.MaPhanMem DESC""",
+            (code, f"%{keyword}%", f"%{keyword}%"),
+        )
+        matching = cursor.fetchall()
+    finally:
+        cursor.close()
+        conn.close()
+    return templates.TemplateResponse(
+        request=request,
+        name="admin/course-detail.html",
+        context={
+            "course": course,
+            "programs": programs,
+            "selected_program_ids": selected_program_ids,
+            "course_programs": matching[(page - 1) * per_page : page * per_page],
+            "amount": len(matching),
+            "per_page": per_page,
+            "page": page,
+            "keyword": keyword,
+            "user": get_user_by_id(request.session.get("accountId")),
+            "avt": request.session.get("avt"),
+            "success": request.session.pop("success", None),
+            "error": request.session.pop("error", None),
+        },
+    )
+
+
+@router.post("/admin/course/{course_id}")
+def update_course(request: Request, course_id: str, course_name: str = Form("")):
+    if not has_permission(request, "quan_ly_hoc_phan"):
+        return RedirectResponse(url="/login", status_code=303)
+    code = normalize_course_code(course_id)
+    name = course_name.strip()
+    if not name or len(name) > 100:
+        request.session["error"] = "Vui lòng nhập tên học phần (tối đa 100 ký tự)."
+        return RedirectResponse(url=course_detail_url(code), status_code=303)
+    conn = get_connection()
+    cursor = conn.cursor()
+    try:
+        cursor.execute(
+            "UPDATE HOC_PHAN SET TenHocPhan = %s WHERE MaHocPhan = %s", (name, code)
+        )
+        if cursor.rowcount:
+            conn.commit()
+            request.session["success"] = "Cập nhật học phần thành công!"
+        else:
+            conn.rollback()
+            request.session["error"] = "Học phần không tồn tại."
+    except DatabaseError:
+        conn.rollback()
+        request.session["error"] = "Không thể cập nhật học phần. Vui lòng thử lại."
+    finally:
+        cursor.close()
+        conn.close()
+    return RedirectResponse(url=course_detail_url(code), status_code=303)
+
+
+@router.get("/admin/course/{course_id}/program/search")
+def search_course_programs(request: Request, course_id: str, keyword: str = ""):
+    if not has_permission(request, "quan_ly_hoc_phan"):
+        raise HTTPException(
+            status_code=403, detail="Bạn không có quyền quản lý học phần."
+        )
+    conn = get_connection()
+    cursor = conn.cursor()
+    try:
+        term = f"%{keyword.strip()}%"
+        cursor.execute(
+            "SELECT MaPhanMem FROM PHAN_MEM WHERE TenPhanMem ILIKE %s "
+            "OR PhienBan ILIKE %s OR NhaPhatHanh ILIKE %s "
+            "OR ('PM' || MaPhanMem::text) ILIKE %s ORDER BY MaPhanMem DESC",
+            (term, term, term, term),
+        )
+        return {"programIds": [row[0] for row in cursor.fetchall()]}
+    finally:
+        cursor.close()
+        conn.close()
+
+
+@router.post("/admin/course/{course_id}/program/save")
+def save_course_program(
+    request: Request, course_id: str, program_ids: List[int] = Form([])
+):
+    if not has_permission(request, "quan_ly_hoc_phan"):
+        return RedirectResponse(url="/login", status_code=303)
+    code = normalize_course_code(course_id)
+    ids = sorted(set(program_ids))
+    conn = get_connection()
+    cursor = conn.cursor()
+    try:
+        cursor.execute(
+            "SELECT 1 FROM HOC_PHAN WHERE MaHocPhan = %s FOR UPDATE", (code,)
+        )
+        if not cursor.fetchone():
+            conn.rollback()
+            request.session["error"] = "Học phần không tồn tại."
+        else:
+            if ids:
+                cursor.execute(
+                    "SELECT MaPhanMem FROM PHAN_MEM WHERE MaPhanMem = ANY(%s)", (ids,)
+                )
+                if {row[0] for row in cursor.fetchall()} != set(ids):
+                    conn.rollback()
+                    request.session["error"] = (
+                        "Có phần mềm không còn tồn tại. Vui lòng tải lại trang."
+                    )
+                    return RedirectResponse(
+                        url=course_detail_url(code), status_code=303
+                    )
+            cursor.execute(
+                "DELETE FROM HOC_PHAN_PHAN_MEM WHERE MaHocPhan = %s", (code,)
+            )
+            for program_id in ids:
+                cursor.execute(
+                    "INSERT INTO HOC_PHAN_PHAN_MEM (MaHocPhan, MaPhanMem) VALUES (%s, %s)",
+                    (code, program_id),
+                )
+            conn.commit()
+            request.session["success"] = "Cập nhật phần mềm thành công!"
+    except DatabaseError:
+        conn.rollback()
+        request.session["error"] = "Không thể cập nhật phần mềm. Vui lòng thử lại."
+    finally:
+        cursor.close()
+        conn.close()
+    return RedirectResponse(url=course_detail_url(code), status_code=303)
 
 
 # ====================================Phong thuc hanh========================

@@ -76,38 +76,39 @@ button.ui-option:is(:hover, :focus), button.ui-option[aria-selected="true"] { ba
   max-height: calc(100dvh - 48px); border-color: #DCE5EE;
 }
 .modal-panel > .modal-heading {
-  flex: 0 0 auto; margin: 0; padding: 21px 26px; border-bottom: 1px solid #DCE5EE;
+  flex: 0 0 auto; margin: 0; padding: 16px 20px; border-bottom: 1px solid #DCE5EE;
   background: linear-gradient(105deg, #E8F1FA, #FFFFFF 85%); color: #073B70;
-  font-size: 19px; font-weight: 700; line-height: 1.45; text-align: left;
+  font-size: 17px; font-weight: 700; line-height: 1.45; text-align: left;
 }
 .modal-panel > .modal-body {
   flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
-  padding: 24px 26px; scrollbar-gutter: stable; background: #FFFFFF;
+  padding: 20px; scrollbar-gutter: stable; background: #FFFFFF;
 }
 .modal-body > form { margin: 0; }
 .modal-body .popup-actions { margin-bottom: 0; }
 .modal-body .computer-report-title { color: #073B70; }
 .modal-panel .required-detail-status { margin-top: 0; }
 /* Popup xác nhận: tiêu đề nhẹ, biểu tượng và hàng nút đều căn giữa. */
-.confirmation-popup > .modal-panel { max-width: 560px; }
-.confirmation-popup > .modal-panel > .modal-heading { padding: 24px 32px; font-size: 22px; }
-.confirmation-popup .modal-body { text-align: center; padding-top: 26px; padding-bottom: 26px; scrollbar-gutter: stable both-edges; }
-.confirmation-popup .popup-icon { background: #FFF2F2; color: #DC2626; width: 68px; height: 68px; margin: 0 auto 24px; font-size: 29px; }
-.confirmation-popup .popup-icon i::before { content: "?"; display: inline-grid; place-items: center; width: 31px; height: 31px; border-radius: 50%; background: #DC2626; color: #FFFFFF; font: 800 22px/1 "Segoe UI", Arial, sans-serif; }
-.confirmation-popup .modal-body > p, .confirmation-popup .popup-message, .confirmation-popup .popup-error-message { color: #17324D; font-size: 16px; line-height: 1.8; }
+.confirmation-popup > .modal-panel { max-width: 440px; }
+.confirmation-popup > .modal-panel > .modal-heading { padding: 16px 20px; font-size: 17px; }
+.confirmation-popup .modal-body { text-align: center; padding: 20px; scrollbar-gutter: stable both-edges; font-size: 14px; line-height: 1.6; }
+.confirmation-popup .popup-icon { background: #FFF2F2; color: #DC2626; width: 48px; height: 48px; margin: 0 auto 14px; font-size: 22px; }
+.confirmation-popup .popup-icon i::before { content: "?"; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #DC2626; color: #FFFFFF; font: 700 17px/1 "Segoe UI", Arial, sans-serif; }
+.confirmation-popup .modal-body > p, .confirmation-popup .popup-message, .confirmation-popup .popup-error-message { color: #17324D; font-size: 14px; line-height: 1.6; }
 .confirmation-popup .popup-actions, .confirmation-popup .modal-body > div:has(> button) {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
-  gap: 8px; margin-top: 24px; padding-top: 0; border-top: 0;
+  gap: 8px; margin-top: 18px; padding-top: 0; border-top: 0;
 }
 .confirmation-popup .popup-actions > form { display: flex; margin: 0; }
-.confirmation-popup .modal-body button { min-height: 48px; padding: 12px 20px; font-size: 15px; font-weight: 600; }
+.confirmation-popup .modal-body button { min-height: 38px; padding: 8px 14px; font-size: 13px; font-weight: 600; }
 .confirmation-popup button[type="button"]:not([id^="popup-delete-"]) { border-color: #D7E3EF; background: #F5F7FA; color: #35516B; }
 .confirmation-popup button[type="button"]:not([id^="popup-delete-"]):hover { background: #E8F1FA; border-color: #BFD5EA; }
 @media (max-width: 600px) {
   .modal-panel.modal-panel { max-height: calc(100dvh - 24px); }
   .modal-panel > .modal-heading { padding: 17px 18px; font-size: 17px; }
   .modal-panel > .modal-body { padding: 18px; }
-  .confirmation-popup > .modal-panel > .modal-heading { padding: 20px 22px; font-size: 20px; }
+  .confirmation-popup > .modal-panel > .modal-heading { padding: 15px 18px; font-size: 16px; }
+  .confirmation-popup .modal-body { padding: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
   button, a, [class$="-add-act"] { transition: none !important; }
