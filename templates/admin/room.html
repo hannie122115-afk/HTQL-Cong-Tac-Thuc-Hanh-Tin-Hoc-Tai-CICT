@@ -44,7 +44,7 @@
     <!-- navbar -->
     <div class="navbar-container" id="navbarContainer">
       <div class="navbar-user-container">
-        <a href="">
+        <a href="/admin/profile" class="navbar-user">
           <div class="navbar-user-avt">
             <img src="{{avt}}" alt="" />
           </div>
@@ -119,12 +119,6 @@
             <div class="navbar-item-arrow">
               <i class="fa-solid fa-chevron-right"></i>
             </div>
-            {% if has_unread_reports %}
-            <span
-              class="notification-dot"
-              aria-label="Báo cáo mới chưa xem"
-            ></span>
-            {% endif %}
           </a>
         </div>
         <div class="navbar-item">
@@ -138,12 +132,6 @@
             <div class="navbar-item-arrow">
               <i class="fa-solid fa-chevron-right"></i>
             </div>
-            {% if has_unread_requests %}
-            <span
-              class="notification-dot"
-              aria-label="Yêu cầu mới chưa xem"
-            ></span>
-            {% endif %}
           </a>
         </div>
         <div class="navbar-item">
@@ -259,7 +247,7 @@
             <select name="staff_id" id="staff-id">
               <option value="">-- Chọn cán bộ --</option>
               {% for staff in staffs %}
-              <option value="{{ staff[0] }}">{{ staff[1] }}</option>
+              <option value="{{ staff[0] }}">{{ staff[3] }}</option>
               {% endfor %}
             </select>
           </div>
@@ -271,8 +259,7 @@
               type="number"
               name="machine_count"
               id="machine-count"
-              min="1"
-              max="59"
+              
               value="1"
             />
           </div>
@@ -282,7 +269,7 @@
             <button
               type="button"
               class="cancel-add-config-btn"
-              id="cancel-add-config-btn"
+              id="cancel-add-config-btn" data-confirm-discard data-discard-form="#room-add-form"
             >
               Hủy
             </button>
@@ -436,7 +423,8 @@
         </div>
       </div>
     </div>
-    <script src="/static/js/admin/room.js?v=2a36720160"></script>
+    <script src="/static/js/auth/confirm-discard.js?v=discard-1"></script>
+    <script src="/static/js/admin/room.js?v=duplicate-room-2"></script>
     <script src="/static/js/auth/navbar.js?v=outside-close-2"></script>
     <script src="/static/js/auth/ui.js"></script>
   </body>

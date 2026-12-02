@@ -79,6 +79,11 @@ function renderCalendarWeek() {
 }
 
 function renderScheduledRequests() {
+  const roomRows = document.querySelectorAll("#calendar-body > tr[data-room]");
+  const emptyRow = document.getElementById("calendar-empty-row");
+  const visibleRooms = new Set();
+  roomRows.forEach((row) => { row.hidden = true; });
+  if (emptyRow) emptyRow.hidden = false;
   document.querySelectorAll(".schedule-cell").forEach((cell) => {
     cell.replaceChildren();
     cell.dataset.session = currentSession;
@@ -89,7 +94,7 @@ function renderScheduledRequests() {
   const week = weeks[currentIndex];
   scheduledRequests.forEach((schedule) => {
     const session = Number(schedule.BuoiThucHanh);
-    if (session < 1 || session > 3) return;
+    if (session !== Number(currentSession)) return;
 
     getOccurrences(schedule, week).forEach((day) => {
       const cell = document.querySelector(
@@ -114,8 +119,13 @@ function renderScheduledRequests() {
 
       card.title = `Mã yêu cầu: ${schedule.MaYeuCau}`;
       cell.appendChild(card);
+      visibleRooms.add(String(schedule.MaPhong));
     });
   });
+  roomRows.forEach((row) => {
+    row.hidden = !visibleRooms.has(row.dataset.room);
+  });
+  if (emptyRow) emptyRow.hidden = visibleRooms.size > 0;
 }
 
 function findCurrentWeek() {

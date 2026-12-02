@@ -44,7 +44,7 @@
     <!-- navbar -->
     <div class="navbar-container" id="navbarContainer">
       <div class="navbar-user-container">
-        <a href="">
+        <a href="/teacher/profile" class="navbar-user">
           <div class="navbar-user-avt">
             <img src="{{ user[7] }}" alt="Ảnh đại diện" />
           </div>
@@ -66,12 +66,6 @@
             <div class="navbar-item-arrow">
               <i class="fa-solid fa-chevron-right"></i>
             </div>
-            {% if has_unread_schedule %}
-            <span
-              class="notification-dot"
-              aria-label="Lịch vừa được cập nhật"
-            ></span>
-            {% endif %}
           </a>
         </div>
 
@@ -207,13 +201,12 @@
                 ></td>
                 {% endfor %}
               </tr>
-              {% else %}
-              <tr>
+              {% endfor %}
+              <tr id="calendar-empty-row" hidden>
                 <td class="calendar-empty" colspan="8">
-                  Chưa có phòng thực hành.
+                  Chưa có lịch thực hành trong buổi và tuần này.
                 </td>
               </tr>
-              {% endfor %}
             </tbody>
           </table>
         </div>
@@ -281,7 +274,7 @@
     <script id="scheduled-data" type="application/json">
       {{ all_scheduled | tojson }}
     </script>
-    <script src="/static/js/teacher/calendar.js"></script>
+    <script src="/static/js/teacher/calendar.js?v=session-rooms-2"></script>
     <script src="/static/js/auth/navbar.js?v=outside-close-2"></script>
     <script src="/static/js/auth/ui.js"></script>
   </body>

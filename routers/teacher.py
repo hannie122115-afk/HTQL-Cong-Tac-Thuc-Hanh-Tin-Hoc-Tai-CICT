@@ -7,6 +7,8 @@ from routers.authorization import has_permission
 from password_service import password_hash, verify_password, valid_new_password
 from notification_service import (
     NOTIFICATION_TYPE_SCHEDULE,
+    NOTIFICATION_TYPE_SCHEDULE_REQUEST,
+    insert_notification,
     get_unread_notification_types,
     mark_notifications_read,
 )
@@ -299,7 +301,8 @@ def get_all_semesters():
         cursor.execute("""
                 SELECT MaHocKy, TenHocKy, NamHoc, NgayBatDau, NgayKetThuc
                 FROM HOC_KY
-                ORDER BY NgayBatDau DESC
+                WHERE NgayKetThuc >= CURRENT_DATE
+                ORDER BY NgayBatDau 
             """)
         return cursor.fetchall()
     finally:
@@ -704,6 +707,17 @@ def add_required(
             """,
             schedule_rows,
         )
+        cursor.execute(
+            "SELECT MIN(MaLichThucHanh) FROM LICH_THUC_HANH WHERE MaLopHocPhan = %s",
+            (required_class_id,),
+        )
+        notification_request_id = cursor.fetchone()[0]
+        cursor.execute("SELECT DISTINCT MaTaiKhoan FROM NGUOI_DUNG WHERE MaVaiTro = 2")
+        for (admin_account_id,) in cursor.fetchall():
+            insert_notification(
+                cursor, admin_account_id, NOTIFICATION_TYPE_SCHEDULE_REQUEST,
+                notification_request_id,
+            )
         conn.commit()
         request.session["success"] = "Thêm yêu cầu thành công!"
     except Exception:
@@ -769,16 +783,22 @@ def delete_program(
                       t.LoaiYeuCau = 'thuc_hanh'
                       OR lth.NgayThucHanh IS NOT DISTINCT FROM t.NgayThucHanh
                   )
+                RETURNING lth.MaLichThucHanh
             """,
             (required_id, user[0]),
         )
 
-        if cursor.rowcount == 0:
+        deleted_ids = [row[0] for row in cursor.fetchall()]
+        if not deleted_ids:
             conn.rollback()
             request.session["error"] = (
                 "Không tìm thấy yêu cầu đang chờ duyệt hoặc bạn không có quyền xóa."
             )
         else:
+            cursor.execute(
+                "DELETE FROM THONG_BAO WHERE LoaiThongBao = %s AND MaDoiTuong = ANY(%s)",
+                (NOTIFICATION_TYPE_SCHEDULE_REQUEST, deleted_ids),
+            )
             conn.commit()
             request.session["success"] = "Xóa yêu cầu thành công!"
 

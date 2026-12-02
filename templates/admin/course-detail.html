@@ -51,7 +51,7 @@
     <!-- navbar -->
     <div class="navbar-container" id="navbarContainer">
       <div class="navbar-user-container">
-        <a href="">
+        <a href="/admin/profile" class="navbar-user">
           <div class="navbar-user-avt">
             <img src="{{avt}}" alt="" />
           </div>
@@ -126,12 +126,6 @@
             <div class="navbar-item-arrow">
               <i class="fa-solid fa-chevron-right"></i>
             </div>
-            {% if has_unread_reports %}
-            <span
-              class="notification-dot"
-              aria-label="Báo cáo mới chưa xem"
-            ></span>
-            {% endif %}
           </a>
         </div>
         <div class="navbar-item">
@@ -145,12 +139,6 @@
             <div class="navbar-item-arrow">
               <i class="fa-solid fa-chevron-right"></i>
             </div>
-            {% if has_unread_requests %}
-            <span
-              class="notification-dot"
-              aria-label="Yêu cầu mới chưa xem"
-            ></span>
-            {% endif %}
           </a>
         </div>
         <div class="navbar-item">
@@ -252,7 +240,7 @@
         </form>
         <div class="course-detail-actions">
           <button type="button" id="course-edit-btn"><i class="fa-solid fa-pen" aria-hidden="true"></i> Chỉnh sửa</button
-          ><button type="button" id="course-cancel-btn" hidden>Hủy</button
+          ><button type="button" id="course-cancel-btn" data-confirm-discard data-discard-form="#course-edit-form" hidden>Hủy</button
           ><button
             type="submit"
             id="course-save-btn"
@@ -340,7 +328,7 @@
               </table>
             </div>
             <div class="course-detail-actions">
-              <button type="button" id="course-program-cancel">Hủy</button
+              <button type="button" id="course-program-cancel" data-confirm-discard data-discard-form="#course-program-form, #course-program-search-form">Hủy</button
               ><button type="submit">Lưu phần mềm</button>
             </div>
           </form>
@@ -420,6 +408,7 @@
         <div class="popup-success-message">{{ success or '' }}</div>
       </div>
     </div>
+    <script src="/static/js/auth/confirm-discard.js?v=discard-1"></script>
     <script src="/static/js/admin/course-detail.js?v=row-selection-5"></script>
     <script src="/static/js/auth/navbar.js?v=outside-close-2"></script>
     <script src="/static/js/auth/ui.js"></script>

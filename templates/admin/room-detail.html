@@ -44,7 +44,7 @@
     <!-- navbar -->
     <div class="navbar-container" id="navbarContainer">
       <div class="navbar-user-container">
-        <a href="">
+        <a href="/admin/profile" class="navbar-user">
           <div class="navbar-user-avt">
             <img src="{{avt}}" alt="" />
           </div>
@@ -119,12 +119,6 @@
             <div class="navbar-item-arrow">
               <i class="fa-solid fa-chevron-right"></i>
             </div>
-            {% if has_unread_reports %}
-            <span
-              class="notification-dot"
-              aria-label="Báo cáo mới chưa xem"
-            ></span>
-            {% endif %}
           </a>
         </div>
         <div class="navbar-item">
@@ -138,12 +132,6 @@
             <div class="navbar-item-arrow">
               <i class="fa-solid fa-chevron-right"></i>
             </div>
-            {% if has_unread_requests %}
-            <span
-              class="notification-dot"
-              aria-label="Yêu cầu mới chưa xem"
-            ></span>
-            {% endif %}
           </a>
         </div>
         <div class="navbar-item">
@@ -366,7 +354,7 @@
               max="59"
               required
             />
-            <button type="button" id="cancel-add-computer">Hủy</button>
+            <button type="button" id="cancel-add-computer" data-confirm-discard data-discard-form="#add-computer-form">Hủy</button>
             <button type="submit">Thêm</button>
           </form>
         </div>
@@ -448,7 +436,7 @@
             </select>
 
             <div class="popup-actions">
-              <button type="button" id="cancel-computer-status">Hủy</button>
+              <button type="button" id="cancel-computer-status" data-confirm-discard data-discard-form="#computer-status-form">Hủy</button>
               <button type="submit">Lưu thay đổi</button>
             </div>
 
@@ -553,6 +541,7 @@
       </div>
     </div>
 
+    <script src="/static/js/auth/confirm-discard.js?v=discard-1"></script>
     <script src="/static/js/admin/room-detail.js"></script>
     <script src="/static/js/auth/navbar.js?v=outside-close-2"></script>
     <script src="/static/js/auth/ui.js"></script>

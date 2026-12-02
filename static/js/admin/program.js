@@ -41,12 +41,7 @@ programForm.addEventListener("submit", function (e) {
 });
 
 cancelProgramBtn.addEventListener("click", function () {
-  if (isEditing) {
-    popupConfirm.classList.add("show");
-  } else {
-    programFormBox.classList.remove("show");
-    programForm.reset();
-  }
+  popupConfirm.classList.add("show");
 });
 
 popupErrorClose.addEventListener("click", function () {
@@ -77,7 +72,7 @@ document.querySelectorAll(".edit-detail-act").forEach(function (button) {
 
 cancelNoBtn.addEventListener("click", function () {
   popupConfirm.classList.remove("show");
-  programTable.classList.remove("hidden");
+
 });
 
 // cancel confrim: cancel

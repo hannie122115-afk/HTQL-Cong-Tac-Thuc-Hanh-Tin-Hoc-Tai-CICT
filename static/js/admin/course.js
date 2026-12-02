@@ -6,7 +6,7 @@
     document.getElementById("popup-error-message").textContent = message;
     errorPopup.classList.add("show");
   };
-  document.getElementById("course-add-act").addEventListener("click", () => addBox.classList.toggle("show"));
+  document.getElementById("course-add-act").addEventListener("click", () => addBox.classList.add("show"));
   document.getElementById("cancel-add-course-btn").addEventListener("click", () => addBox.classList.remove("show"));
   document.getElementById("popup-error-close").addEventListener("click", () => errorPopup.classList.remove("show"));
   const code = form.elements.course_code;

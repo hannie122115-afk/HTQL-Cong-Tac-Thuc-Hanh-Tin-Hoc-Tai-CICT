@@ -48,7 +48,7 @@
     <!-- navbar -->
     <div class="navbar-container" id="navbarContainer">
       <div class="navbar-user-container">
-        <a href="">
+        <a href="/admin/profile" class="navbar-user">
           <div class="navbar-user-avt">
             <img src="{{avt}}" alt="" />
           </div>
@@ -123,12 +123,6 @@
             <div class="navbar-item-arrow">
               <i class="fa-solid fa-chevron-right"></i>
             </div>
-            {% if has_unread_reports %}
-            <span
-              class="notification-dot"
-              aria-label="Báo cáo mới chưa xem"
-            ></span>
-            {% endif %}
           </a>
         </div>
         <div class="navbar-item">
@@ -142,12 +136,6 @@
             <div class="navbar-item-arrow">
               <i class="fa-solid fa-chevron-right"></i>
             </div>
-            {% if has_unread_requests %}
-            <span
-              class="notification-dot"
-              aria-label="Yêu cầu mới chưa xem"
-            ></span>
-            {% endif %}
           </a>
         </div>
         <div class="navbar-item">
@@ -267,7 +255,7 @@
               />
             </div>
             <div class="add-course-btn">
-              <div class="cancel-add-course-btn" id="cancel-add-course-btn">
+              <div class="cancel-add-course-btn" id="cancel-add-course-btn" data-confirm-discard data-discard-form="#course-add-form">
                 Hủy
               </div>
               <button
@@ -422,7 +410,8 @@
         </div>
       </div>
     </div>
-    <script src="/static/js/admin/course.js?v=course-management-1"></script>
+    <script src="/static/js/auth/confirm-discard.js?v=discard-1"></script>
+    <script src="/static/js/admin/course.js?v=confirm-cancel-6"></script>
     <script src="/static/js/auth/navbar.js?v=outside-close-2"></script>
     <script src="/static/js/auth/ui.js"></script>
   </body>

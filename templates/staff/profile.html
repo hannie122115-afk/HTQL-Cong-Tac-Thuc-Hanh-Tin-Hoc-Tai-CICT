@@ -12,7 +12,7 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     />
     <link rel="stylesheet" href="/static/css/auth/popup.css?v=rejection-details-2" />
-    <link rel="stylesheet" href="/static/css/admin/report.css?v=report-detail-3" />
+    <link rel="stylesheet" href="/static/css/admin/report.css?v=report-row-only-6" />
     <link rel="stylesheet" href="/static/css/shared/date-picker.css?v=ae5bdbe927" />
     <link rel="stylesheet" href="/static/css/shared/ui.css?v=3a6450f69d" />
     <link rel="stylesheet" href="/static/css/shared/theme.css?v=compact-popups-1" />
@@ -54,7 +54,7 @@
     <!-- navbar -->
     <div class="navbar-container" id="navbarContainer">
       <div class="navbar-user-container">
-        <a href="/staff/calendar">
+        <a href="/staff/profile" class="navbar-user">
           <div class="navbar-user-avt">
             {% if profile.AnhDaiDien %}<img
               src="{{ profile.AnhDaiDien }}"
@@ -80,12 +80,6 @@
             <div class="navbar-item-arrow">
               <i class="fa-solid fa-chevron-right"></i>
             </div>
-            {% if has_unread_schedule %}
-            <span
-              class="notification-dot"
-              aria-label="Lịch vừa được cập nhật"
-            ></span>
-            {% endif %}
           </a>
         </div>
 
@@ -371,6 +365,7 @@
       </div>
     </div>
 
+    <script src="/static/js/auth/confirm-discard.js?v=discard-1"></script>
     <script src="/static/js/staff/profile.js?v=staff-profile-fix-6"></script>
     <script src="/static/js/auth/navbar.js?v=outside-close-2"></script>
     <script src="/static/js/auth/ui.js"></script>

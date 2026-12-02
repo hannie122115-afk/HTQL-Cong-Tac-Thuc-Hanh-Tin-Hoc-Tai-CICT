@@ -12,7 +12,7 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     />
     <link rel="stylesheet" href="/static/css/auth/popup.css?v=rejection-details-2" />
-    <link rel="stylesheet" href="/static/css/admin/calendar.css?v=618c671bbf" />
+    <link rel="stylesheet" href="/static/css/admin/calendar.css?v=room-machines-9" />
     <link rel="stylesheet" href="/static/css/shared/ui.css?v=3a6450f69d" />
     <link rel="stylesheet" href="/static/css/shared/theme.css?v=compact-popups-1" />
   </head>
@@ -44,7 +44,7 @@
     <!-- navbar -->
     <div class="navbar-container" id="navbarContainer">
       <div class="navbar-user-container">
-        <a href="">
+        <a href="/admin/profile" class="navbar-user">
           <div class="navbar-user-avt">
             <img src="{{avt}}" alt="" />
           </div>
@@ -119,12 +119,6 @@
             <div class="navbar-item-arrow">
               <i class="fa-solid fa-chevron-right"></i>
             </div>
-            {% if has_unread_reports %}
-            <span
-              class="notification-dot"
-              aria-label="Báo cáo mới chưa xem"
-            ></span>
-            {% endif %}
           </a>
         </div>
         <div class="navbar-item">
@@ -138,12 +132,6 @@
             <div class="navbar-item-arrow">
               <i class="fa-solid fa-chevron-right"></i>
             </div>
-            {% if has_unread_requests %}
-            <span
-              class="notification-dot"
-              aria-label="Yêu cầu mới chưa xem"
-            ></span>
-            {% endif %}
           </a>
         </div>
         <div class="navbar-item">
@@ -344,6 +332,16 @@
           </button>
         </div>
 
+        {% if report_impact %}
+        <div class="report-impact-banner" role="status">
+          {% if report_impact.schedules %}
+          Đang xem lịch cần điều chỉnh theo báo cáo BC{{ report_impact.reportId }} — phòng {{ report_impact.roomName }}. Các ô màu đỏ chỉ thuộc ngày sau hôm nay.
+          {% else %}
+          Không còn lịch tương lai bị ảnh hưởng bởi báo cáo BC{{ report_impact.reportId }}.
+          {% endif %}
+          <a href="/admin/calendar">Xem lịch bình thường</a>
+        </div>
+        {% endif %}
         <!-- calendar-table -->
         <div class="calendar-table">
           <table>
@@ -370,7 +368,10 @@
                 data-room-status="{{ room[2] }}"
                 data-software="{{ room[5] | tojson }}"
               >
-                <td class="room-name">{{ room[1] }}</td>
+                <td class="room-name">
+                  {{ room[1] }}
+                  <small class="room-machine-count">({{ room[3] }} máy hoạt động)</small>
+                </td>
 
                 {% for day in range(7) %}
                 <td
@@ -452,7 +453,7 @@
           <button type="button" id="schedule-scope-current">
             Chỉ tuần hiện tại
           </button>
-          <button type="button" id="schedule-scope-cancel">Đóng</button>
+          <button type="button" id="schedule-scope-cancel" data-confirm-discard>Đóng</button>
         </div>
 
         </div>
@@ -493,7 +494,11 @@
     <script id="calendar-requests-data" type="application/json">
       {{ calendar_requests | tojson }}
     </script>
-    <script src="/static/js/admin/calendar.js?v=week-day-occurrences-1"></script>
+    <script id="report-impact-data" type="application/json">
+      {{ report_impact | default(none) | tojson }}
+    </script>
+    <script src="/static/js/auth/confirm-discard.js?v=discard-1"></script>
+    <script src="/static/js/admin/calendar.js?v=page-scroll-8"></script>
     <script src="/static/js/auth/navbar.js?v=outside-close-2"></script>
     <script src="/static/js/auth/ui.js"></script>
   </body>

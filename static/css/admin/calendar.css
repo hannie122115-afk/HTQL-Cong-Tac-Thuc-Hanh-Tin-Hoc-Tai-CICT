@@ -3,8 +3,19 @@
 #accept-page {
   width: min(1680px, calc(100% - 48px));
 }
+#accept-page .calendar-table {
+  max-height: none;
+  overflow-x: auto;
+}
 #accept-page .calendar-table table {
   min-width: 1050px;
+}
+#accept-page .room-machine-count {
+  display: block;
+  margin-top: 4px;
+  color: #35516b;
+  font-size: 11px;
+  font-weight: 400;
 }
 #schedule-scope-all {
   background: var(--primary);
@@ -13,6 +24,30 @@
 #schedule-scope-current {
   background: #e8f1fa;
   color: #1762b2;
+}
+.report-impact-banner { margin-bottom: 16px; padding: 12px 14px; border: 1px solid #bfd5ef; border-radius: 8px; background: #edf5ff; color: #173b63; line-height: 1.6; }
+.report-impact-banner a { display: inline-block; margin-left: 8px; font-weight: 600; text-decoration: underline; }
+#accept-page .schedule-cell.report-impact-cell { background: #fff1f2; box-shadow: inset 0 0 0 2px #ef7474; }
+#accept-page .scheduled-item.report-impact-item { border-color: #ef7474; border-left-color: #dc2626; background: #fff7f7; }
+.schedule-impact-warning { margin-bottom: 7px; color: #991b1b; font-size: 12px; font-weight: 650; line-height: 1.5; }
+@media (min-width: 769px) {
+  #accept-page > .required-container {
+    position: sticky;
+    top: 16px;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100dvh - 32px);
+  }
+  #accept-page > .required-container .required-title {
+    flex-shrink: 0;
+  }
+  #accept-page > .required-container .required-list {
+    min-height: 0;
+    max-height: calc(100dvh - 110px);
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
 }
 @media (max-width: 768px) {
   #accept-page {

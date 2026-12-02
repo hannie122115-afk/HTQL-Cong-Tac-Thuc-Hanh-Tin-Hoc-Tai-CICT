@@ -97,9 +97,18 @@ document.querySelectorAll(".see-detail-act").forEach(function (button) {
           throw new Error(result.message || "Không thể đánh dấu yêu cầu đã xem.");
         }
 
-        requestRow.classList.remove("is-unread");
-        requestRow.classList.add("is-read");
-        requestRow.querySelector(".request-new-badge")?.remove();
+        const rows = requestRow.dataset.requestGroup
+          ? document.querySelectorAll(`.request-row[data-request-group="${Number(requestRow.dataset.requestGroup)}"]`)
+          : [requestRow];
+        rows.forEach(row => {
+          row.classList.remove("is-unread");
+          row.classList.add("is-read");
+          row.querySelector(".request-new-badge")?.remove();
+        });
+        if (result.hasUnreadRequests === false) {
+          document.querySelectorAll('a[href="/admin/accept"] .notification-dot')
+            .forEach(dot => dot.remove());
+        }
       } catch (error) {
         console.error("Lỗi đánh dấu yêu cầu đã xem:", error);
         alert("Không thể cập nhật trạng thái đã xem của yêu cầu.");

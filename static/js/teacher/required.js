@@ -34,8 +34,7 @@ addBtn.addEventListener("click", function () {
     addContainer.classList.contains("active") ||
     addContainer.style.display === "block"
   ) {
-    addContainer.classList.remove("active");
-    addContainer.style.display = "none";
+    cancelBtn.click();
   } else {
     addContainer.classList.add("active");
     addContainer.style.display = "block";

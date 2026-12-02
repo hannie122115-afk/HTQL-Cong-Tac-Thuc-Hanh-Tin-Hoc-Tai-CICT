@@ -5,6 +5,13 @@
 .request-row.is-unread td:first-child {
   border-left: 3px solid var(--primary);
 }
+.accept-table .request-row.is-unread > td {
+  background: var(--primary-soft);
+}
+.accept-table .request-row.is-unread > td:nth-child(2) {
+  color: var(--navy);
+  font-weight: 700;
+}
 .request-new-badge {
   margin-left: 6px;
   font-size: 10px;

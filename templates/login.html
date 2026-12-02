@@ -10,15 +10,25 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     />
     <link rel="stylesheet" href="/static/css/shared/base.css?v=e6c30cd4a4" />
-    <link rel="stylesheet" href="/static/css/auth/popup.css?v=rejection-details-2" />
+    <link
+      rel="stylesheet"
+      href="/static/css/auth/popup.css?v=rejection-details-2"
+    />
     <link rel="stylesheet" href="/static/css/auth/login.css?v=7bffff5de3" />
     <link rel="stylesheet" href="/static/css/shared/ui.css?v=3a6450f69d" />
-    <link rel="stylesheet" href="/static/css/shared/theme.css?v=compact-popups-1" />
+    <link
+      rel="stylesheet"
+      href="/static/css/shared/theme.css?v=compact-popups-1"
+    />
   </head>
   <body>
     <header>
       <div class="header-left">
-        <a class="header-left-logo" href="/index.html" aria-label="Edu-LIMS — Trang chủ">
+        <a
+          class="header-left-logo"
+          href="/index.html"
+          aria-label="Edu-LIMS — Trang chủ"
+        >
           <div class="header-left-icon">
             <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
           </div>
@@ -32,7 +42,12 @@
     <div class="login-container">
       <div class="login-title">Đăng nhập</div>
       {%if message %}
-      <p class="login-message {{ 'is-success' if message_type == 'success' else 'is-error' }}" role="{{ 'status' if message_type == 'success' else 'alert' }}">{{message}}</p>
+      <p
+        class="login-message {{ 'is-success' if message_type == 'success' else 'is-error' }}"
+        role="{{ 'status' if message_type == 'success' else 'alert' }}"
+      >
+        {{message}}
+      </p>
       {% endif %}
       <form action="/login" class="login-info" method="post">
         <div class="login-username">
@@ -40,7 +55,14 @@
             <i class="fa-regular fa-user"></i>
           </div>
           <div class="login-username-input login-input">
-            <input type="text" name="username" id="username" placeholder="Tên đăng nhập" aria-label="Tên đăng nhập" autocomplete="username" required />
+            <input
+              type="text"
+              name="username"
+              id="username"
+              placeholder="Tên đăng nhập"
+              aria-label="Tên đăng nhập"
+              autocomplete="username"
+            />
           </div>
         </div>
         <div class="login-password">
@@ -48,7 +70,14 @@
             <i class="fa-solid fa-lock"></i>
           </div>
           <div class="login-password-input login-input">
-            <input type="password" name="password" id="password-input" placeholder="Mật khẩu" aria-label="Mật khẩu" autocomplete="current-password" required />
+            <input
+              type="password"
+              name="password"
+              id="password-input"
+              placeholder="Mật khẩu"
+              aria-label="Mật khẩu"
+              autocomplete="current-password"
+            />
             <span class="toggle-password" id="toggle-password">
               <i class="fa-regular fa-eye-slash" id="eye-icon"></i>
             </span>

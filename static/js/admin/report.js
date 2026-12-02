@@ -1,7 +1,64 @@
 const reportModal = document.getElementById("computer-report");
 const closeReportButton = document.getElementById("close-report");
+const impactSection = document.getElementById("report-impact");
+const impactStatus = document.getElementById("report-impact-status");
+const impactList = document.getElementById("report-impact-list");
+const viewCalendarLink = document.getElementById("report-view-calendar");
+let impactVersion = 0;
+
+async function loadReportImpact(reportId) {
+  if (!impactSection) return;
+  const version = ++impactVersion;
+  impactSection.hidden = false;
+  impactList.replaceChildren();
+  viewCalendarLink.hidden = true;
+  viewCalendarLink.removeAttribute("href");
+  impactStatus.textContent = "Đang kiểm tra các lịch thực hành sắp tới...";
+  try {
+    const response = await fetch(`/admin/report/${reportId}/impact`, { cache: "no-store" });
+    if (!response.ok) throw new Error("Không kiểm tra được lịch bị ảnh hưởng. Vui lòng mở lại báo cáo để thử lại.");
+    const result = await response.json();
+    if (version !== impactVersion) return;
+    if (!result.requests.length) {
+      impactSection.hidden = true;
+      return;
+    }
+    impactStatus.textContent = "";
+    result.requests.forEach(request => {
+      const item = document.createElement("article");
+      item.className = "report-impact-request";
+      const warning = document.createElement("p");
+      warning.className = "report-impact-warning";
+      warning.textContent = `⚠️ Phòng hiện tại không còn phù hợp với yêu cầu YC${request.requiredId}.`;
+      item.appendChild(warning);
+      const details = document.createElement("dl");
+      [
+        ["Học phần", `${request.courseCode} — ${request.courseName}`],
+        ["Nhóm học phần", request.groupName || "Chưa cập nhật"],
+      ].forEach(([label, value]) => {
+        const term = document.createElement("dt");
+        term.textContent = label;
+        const description = document.createElement("dd");
+        description.textContent = value;
+        details.append(term, description);
+      });
+      item.appendChild(details);
+      impactList.appendChild(item);
+    });
+    const hint = document.createElement("p");
+    hint.textContent = "Xem lịch ngay để điều chỉnh phòng phù hợp.";
+    impactList.appendChild(hint);
+    if (result.calendarUrl) {
+      viewCalendarLink.href = result.calendarUrl;
+      viewCalendarLink.hidden = false;
+    }
+  } catch (error) {
+    if (version === impactVersion) impactStatus.textContent = error.message;
+  }
+}
 
 function closeReport() {
+  impactVersion++;
   reportModal.classList.remove("show");
   reportModal.setAttribute("aria-hidden", "true");
 }
@@ -33,8 +90,6 @@ document.querySelectorAll(".report-detail-act").forEach((button) => {
     const computerId = (button.dataset.computerId || "").trim();
     const isComputerReport = computerId !== "";
 
-    button.classList.add("is-viewed");
-
     document.getElementById("report-type").textContent = isComputerReport
       ? "Tình trạng máy tính"
       : "Tình trạng phòng";
@@ -56,6 +111,7 @@ document.querySelectorAll(".report-detail-act").forEach((button) => {
     reportModal.classList.add("show");
     reportModal.setAttribute("aria-hidden", "false");
     closeReportButton.focus();
+    loadReportImpact(button.dataset.reportId);
   });
 });
 

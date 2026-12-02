@@ -217,7 +217,7 @@ toggleStatusBtn?.addEventListener("click", async () => {
 // =============GUI MAIL ====================
 sendMailBtn?.addEventListener("click", async () => {
   if (!pendingAccountId) {
-    successMessage.textContent = "Không tìm thấy tài khoản cần gửi email.";
+    successAccountMessage.textContent = "Không tìm thấy tài khoản cần gửi email.";
     return;
   }
 
@@ -234,14 +234,20 @@ sendMailBtn?.addEventListener("click", async () => {
     );
 
     const result = await response.json();
-    successMessage.textContent =
+    successAccountMessage.textContent =
       result.message || "Không nhận được phản hồi từ máy chủ.";
+    successAccountMessage.classList.toggle("message-error", !response.ok || !result.success);
 
     if (response.ok && result.success) {
       sendMailBtn.hidden = true;
+      const rowButton = document.querySelector(
+        `.resend-account-email-act[data-id="${Number(pendingAccountId)}"]`,
+      );
+      if (rowButton) rowButton.disabled = false;
     }
   } catch (error) {
-    successMessage.textContent = "Lỗi kết nối. Vui lòng thử lại.";
+    successAccountMessage.textContent = "Lỗi kết nối. Vui lòng thử lại.";
+    successAccountMessage.classList.add("message-error");
   } finally {
     sendMailBtn.disabled = false;
 
@@ -249,6 +255,35 @@ sendMailBtn?.addEventListener("click", async () => {
       sendMailBtn.textContent = "Gửi mail";
     }
   }
+});
+
+document.querySelectorAll(".resend-account-email-act").forEach(button => {
+  button.addEventListener("click", async () => {
+    if (button.disabled) return;
+    const label = button.innerHTML;
+    button.disabled = true;
+    button.textContent = "Đang gửi...";
+    let canRetry = true;
+    try {
+      const response = await fetch(`/admin/account/resend-email/${button.dataset.id}`, {
+        method: "POST", headers: { Accept: "application/json" },
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) {
+        canRetry = result.canResend !== false;
+        throw new Error(result.message || "Không thể gửi lại email.");
+      }
+      successMessage.textContent = result.message;
+      successPopup.classList.add("show");
+      setTimeout(() => successPopup.classList.remove("show"), 2500);
+    } catch (error) {
+      errorMessage.textContent = error.message || "Lỗi kết nối. Vui lòng thử lại.";
+      errorPopup.classList.add("show");
+    } finally {
+      button.innerHTML = label;
+      button.disabled = !canRetry;
+    }
+  });
 });
 
 closeSuccessAccountBtn?.addEventListener("click", () => {
@@ -294,7 +329,7 @@ deleteBtns.forEach((button) => {
         return;
       }
 
-      deleteForm.action = `/admin/account/${data.role}/${accountId}/delete`;
+      deleteForm.action = `/admin/account/${data.role_id}/${accountId}/delete`;
       deletePopup.classList.add("show");
     } catch (error) {
       errorMessage.textContent = "Lỗi khi lấy thông tin tài khoản.";

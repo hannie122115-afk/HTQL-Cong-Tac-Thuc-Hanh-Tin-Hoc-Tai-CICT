@@ -55,7 +55,7 @@
     <!-- navbar -->
     <div class="navbar-container" id="navbarContainer">
       <div class="navbar-user-container">
-        <a href="">
+        <a href="/teacher/profile" class="navbar-user">
           <div class="navbar-user-avt">
             <img src="{{ user[7] }}" alt="Ảnh đại diện" />
           </div>
@@ -77,12 +77,6 @@
             <div class="navbar-item-arrow">
               <i class="fa-solid fa-chevron-right"></i>
             </div>
-            {% if has_unread_schedule %}
-            <span
-              class="notification-dot"
-              aria-label="Lịch vừa được cập nhật"
-            ></span>
-            {% endif %}
           </a>
         </div>
 
@@ -206,7 +200,6 @@
             <select
               name="required_semester_id"
               id="required-semester"
-              required
               {% if not semesters %}
               disabled
               {% endif %}
@@ -418,7 +411,7 @@
           </div>
 
           <div class="add-required-btn">
-            <div class="cancel-add-required-btn" id="cancel-add-required-btn">
+            <div class="cancel-add-required-btn" id="cancel-add-required-btn" data-confirm-discard data-discard-form="#required-form">
               Hủy
             </div>
             <button
@@ -765,7 +758,8 @@
       </div>
     </div>
 
-    <script src="/static/js/teacher/required.js?v=rejection-details-2"></script>
+    <script src="/static/js/auth/confirm-discard.js?v=discard-1"></script>
+    <script src="/static/js/teacher/required.js?v=confirm-cancel-6"></script>
     <script src="/static/js/auth/navbar.js?v=outside-close-2"></script>
     <script src="/static/js/auth/ui.js"></script>
     <script src="/static/js/auth/date-picker.js?v=a511fb0b5f"></script>

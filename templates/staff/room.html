@@ -44,7 +44,7 @@
     <!-- navbar -->
     <div class="navbar-container" id="navbarContainer">
       <div class="navbar-user-container">
-        <a href="/staff/calendar">
+        <a href="/staff/profile" class="navbar-user">
           <div class="navbar-user-avt">
             <img src="{{ user[7] }}" alt="Ảnh đại diện" />
           </div>
@@ -66,9 +66,6 @@
             <div class="navbar-item-arrow">
               <i class="fa-solid fa-chevron-right"></i>
             </div>
-            {% if has_unread_schedule %}
-            <span class="notification-dot" aria-label="Lịch vừa được cập nhật"></span>
-            {% endif %}
           </a>
         </div>
 

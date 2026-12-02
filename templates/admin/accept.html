@@ -12,7 +12,7 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     />
     <link rel="stylesheet" href="/static/css/auth/popup.css?v=rejection-details-2" />
-    <link rel="stylesheet" href="/static/css/admin/accept.css?v=2d721af3ef" />
+    <link rel="stylesheet" href="/static/css/admin/accept.css?v=new-requests-2" />
     <link rel="stylesheet" href="/static/css/shared/ui.css?v=3a6450f69d" />
     <link
       rel="stylesheet"
@@ -52,7 +52,7 @@
     <!-- navbar -->
     <div class="navbar-container" id="navbarContainer">
       <div class="navbar-user-container">
-        <a href="">
+        <a href="/admin/profile" class="navbar-user">
           <div class="navbar-user-avt">
             <img src="{{avt}}" alt="" />
           </div>
@@ -127,12 +127,6 @@
             <div class="navbar-item-arrow">
               <i class="fa-solid fa-chevron-right"></i>
             </div>
-            {% if has_unread_reports %}
-            <span
-              class="notification-dot"
-              aria-label="Báo cáo mới chưa xem"
-            ></span>
-            {% endif %}
           </a>
         </div>
         <div class="navbar-item">
@@ -146,12 +140,6 @@
             <div class="navbar-item-arrow">
               <i class="fa-solid fa-chevron-right"></i>
             </div>
-            {% if has_unread_requests %}
-            <span
-              class="notification-dot"
-              aria-label="Yêu cầu mới chưa xem"
-            ></span>
-            {% endif %}
           </a>
         </div>
         <div class="navbar-item">
@@ -288,6 +276,7 @@
             <tr
               class="request-row {% if re.ChuaXem %}is-unread{% else %}is-read{% endif %}"
               data-id="{{ re.MaYeuCau }}"
+              data-request-group="{{ re.MaLopHocPhan }}"
             >
               <td>{{ start_index + loop.index }}</td>
               <td>
@@ -558,7 +547,7 @@
             <div class="message-error" id="message-error"></div>
 
             <div class="popup-actions" style="margin-top: 20px">
-              <button type="button" id="refuse-required-cancel">Hủy</button>
+              <button type="button" id="refuse-required-cancel" data-confirm-discard data-discard-form="#refuse-required-form">Hủy</button>
 
               <button type="submit" id="refuse-required-confirm">
                 Xác nhận từ chối
@@ -569,7 +558,8 @@
       </div>
     </div>
 
-    <script src="/static/js/admin/accept.js?v=waiting-refusal-1"></script>
+    <script src="/static/js/auth/confirm-discard.js?v=discard-1"></script>
+    <script src="/static/js/admin/accept.js?v=new-requests-2"></script>
     <script src="/static/js/auth/navbar.js?v=outside-close-2"></script>
     <script src="/static/js/auth/ui.js"></script>
     <script src="/static/js/auth/date-picker.js?v=a511fb0b5f"></script>

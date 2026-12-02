@@ -48,7 +48,7 @@
     <!-- navbar -->
     <div class="navbar-container" id="navbarContainer">
       <div class="navbar-user-container">
-        <a href="">
+        <a href="/teacher/profile" class="navbar-user">
           <div class="navbar-user-avt">
             <img src="{{ user[7] }}" alt="Ảnh đại diện" />
           </div>
@@ -70,12 +70,6 @@
             <div class="navbar-item-arrow">
               <i class="fa-solid fa-chevron-right"></i>
             </div>
-            {% if has_unread_schedule %}
-            <span
-              class="notification-dot"
-              aria-label="Lịch vừa được cập nhật"
-            ></span>
-            {% endif %}
           </a>
         </div>
 
@@ -153,18 +147,6 @@
         </div>
         <div class="dashboard-item-title">Đăng xuất</div>
       </a>
-      <!-- <a href="">
-        <div class="dashboard-item-icon">
-          <i class="fa-solid fa-file-lines"></i>
-        </div>
-        <div class="dashboard-item-title">Duyệt yêu cầu</div>
-      </a>
-      <a href="">
-        <div class="dashboard-item-icon">
-          <i class="fa-regular fa-calendar-days"></i>
-        </div>
-        <div class="dashboard-item-title">Lịch thực hành</div>
-      </a> -->
     </div>
     <script src="/static/js/auth/navbar.js?v=outside-close-2"></script>
     <script src="/static/js/auth/ui.js"></script>

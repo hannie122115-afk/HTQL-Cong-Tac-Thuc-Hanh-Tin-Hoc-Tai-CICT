@@ -5,7 +5,7 @@ const cancelConfigBtn = document.getElementById("cancel-add-config-btn");
 
 addConfig.addEventListener("click", function (e) {
   e.stopPropagation();
-  addConfigFormBox.classList.toggle("show");
+  addConfigFormBox.classList.add("show");
 });
 
 cancelConfigBtn.addEventListener("click", function () {

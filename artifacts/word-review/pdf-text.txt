@@ -1,0 +1,1357 @@
+=== PDF PAGE 1 ===
+ 
+ 
+ĐẠI HỌC CẦN THƠ 
+TRƯỜNG CÔNG NGHỆ THÔNG TIN & TRUYỀN THÔNG 
+    
+ 
+ 
+NIÊN LUẬN NGÀNH 
+NGÀNH HỆ THỐNG THÔNG TIN 
+ 
+Đề tài 
+QUẢN LÝ CÔNG TÁC THỰC HÀNH TIN 
+HỌC TẠI TRƯỜNG CÔNG NGHỆ THÔNG TIN 
+& TRUYỀN THÔNG  
+ 
+ 
+Sinh viên: Nguyễn Thị Ngọc Hân  
+Mã số: B2303744 
+Khóa: K49 
+ 
+ 
+ 
+ 
+ 
+Cần Thơ, 12/2026 
+ 
+
+=== PDF PAGE 2 ===
+ 
+ 
+ĐẠI HỌC CẦN THƠ 
+TRƯỜNG CÔNG NGHỆ THÔNG TIN & TRUYỀN THÔNG 
+    
+  
+NIÊN LUẬN NGÀNH 
+NGÀNH HỆ THỐNG THÔNG TIN 
+ 
+ 
+ 
+Đề tài 
+QUẢN LÝ CÔNG TÁC THỰC HÀNH TIN 
+HỌC TẠI TRƯỜNG CÔNG NGHỆ THÔNG TIN 
+& TRUYỀN THÔNG 
+ 
+ 
+ 
+Người hướng dẫn 
+PGS/TS/ThS Trương Quốc Định 
+ 
+Sinh viên: Nguyễn Thị Ngọc Hân  
+Mã số: B2303744 
+Khóa: K49 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Cần Thơ, 12/2026 
+ 
+=== PDF PAGE 3 ===
+i 
+LỜI CẢM ƠN 
+Em xin chân thành cảm ơn quý thầy cô Trường Công nghệ Thông tin và Truyền 
+thông, Đại học Cần Thơ đã giảng dạy và truyền đạt những kiến thức giúp em có nền tảng 
+thực hiện niên luận ngành Hệ thống thông tin. 
+Đặc biệt, em xin gửi lời cảm ơn đến thầy Trương Quốc Định đã hướng dẫn và đóng 
+góp ý kiến trong quá trình em thực hiện đề tài “Quản lý công tác thực hành tin học tại 
+Trường Công nghệ Thông tin và Truyền thông”. Những góp ý của thầy đã giúp em định 
+hướng cách giải quyết bài toán và hoàn thiện nội dung niên luận. 
+Mặc dù đã cố gắng hoàn thiện, niên luận vẫn còn những thiếu sót. Em mong nhận 
+được ý kiến đóng góp của quý thầy cô để tiếp tục hoàn thiện đề tài. 
+Em xin chân thành cảm ơn! 
+Cần Thơ, tháng 12 năm 2026 
+Sinh viên thực hiện 
+Nguyễn Thị Ngọc Hân 
+ 
+ 
+ 
+ 
+=== PDF PAGE 4 ===
+ii 
+MỤC LỤC 
+ 
+CHƯƠNG 1. GIỚI THIỆU VÀ MÔ TẢ BÀI TOÁN ............................................... 1 
+1.1. Mục tiêu đề tài ................................................................................................... 1 
+1.2. Mô tả chi tiết đề tài ............................................................................................ 1 
+1.2.1. Phạm vi bài toán .............................................................................................. 1 
+1.2.2. Các đối tượng tham gia ................................................................................... 2 
+1.2.3. Quy trình nghiệp vụ ........................................................................................ 2 
+1.3. Hướng tiếp cận giải quyết của đề tài ................................................................. 3 
+CHƯƠNG 2. THIẾT KẾ VÀ CÀI ĐẶT GIẢI PHÁP .............................................. 4 
+2.1. Kiến trúc tổng quát hệ thống ............................................................................. 4 
+2.1.1. Mô hình kiến trúc ............................................................................................ 4 
+2.1.2. Vai trò của các thành phần .............................................................................. 5 
+2.2. Xây dựng các mô hình ...................................................................................... 5 
+2.2.1. Mô hình use case ............................................................................................. 5 
+2.2.2. Mô hình dữ liệu mức quan niệm ..................................................................... 8 
+2.2.3. Thiết kế cơ sở dữ liệu quan hệ ...................................................................... 10 
+2.2.4. Mô hình trạng thái xử lý yêu cầu .................................................................. 13 
+2.3. Giải pháp cài đặt .............................................................................................. 13 
+2.3.1. Công nghệ sử dụng ........................................................................................ 13 
+2.3.2. Tổ chức mã nguồn ......................................................................................... 14 
+2.3.3. Cài đặt xác thực và phân quyền .................................................................... 15 
+2.3.4. Cài đặt quản lý dữ liệu danh mục.................................................................. 15 
+2.3.5. Cài đặt tiếp nhận và xử lý yêu cầu ................................................................ 15 
+2.3.6. Cài đặt bố trí và điều chỉnh lịch .................................................................... 16 
+2.3.7. Cài đặt báo cáo tình trạng.............................................................................. 16 
+2.3.8. Cài đặt tra cứu lịch và thông báo .................................................................. 17 
+CHƯƠNG 3. KIỂM THỬ VÀ ĐÁNH GIÁ ............................................................. 18 
+3.1. Kịch bản kiểm thử ........................................................................................... 18 
+3.1.1. Mục tiêu và phương pháp kiểm thử .............................................................. 18 
+3.1.2. Chuẩn bị dữ liệu kiểm thử ............................................................................. 18 
+3.1.3. Các trường hợp kiểm thử .............................................................................. 18 
+3.2. Kết quả kiểm thử ............................................................................................. 20 
+3.2.1. Nhóm tài khoản và thông tin cá nhân ........................................................... 20 
+3.2.2. Nhóm quản lý dữ liệu và phân công cán bộ .................................................. 21 
+3.2.3. Nhóm đăng ký và xử lý yêu cầu.................................................................... 23 
+3.2.4. Nhóm bố trí và tra cứu lịch ........................................................................... 25 
+3.2.5. Nhóm báo cáo tình trạng ............................................................................... 26 
+CHƯƠNG 4. KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN ........................................ 28 
+=== PDF PAGE 5 ===
+iii 
+4.1. Kết luận ........................................................................................................... 28 
+4.2. Hướng phát triển ............................................................................................. 28 
+4.2.1. Mở rộng quy trình thay đổi yêu cầu .............................................................. 28 
+4.2.2. Hỗ trợ đề xuất phòng và xếp lịch .................................................................. 29 
+TÀI LIỆU THAM KHẢO ............................................................................................... 30 
+PHỤ LỤC. ĐẶC TẢ CHI TIẾT CƠ SỞ DỮ LIỆU ...................................................... 31 
+ 
+ 
+=== PDF PAGE 6 ===
+iv 
+DANH MỤC HÌNH 
+Hình 2.1: Mô hình kiến trúc tổng quát của hệ thống ................................................. 4 
+Hình 2.2: Sơ đồ use case các chức năng chung.......................................................... 6 
+Hình 2.3: Sơ đồ use case tác nhân quản trị viên ........................................................ 7 
+Hình 2.4: Sơ đồ use case tác nhân giảng viên ............................................................ 8 
+Hình 2.5: Sơ đồ use case tác nhân cán bộ phụ trách phòng ....................................... 8 
+Hình 2.6: Mô hình dữ liệu mức quan niệm của hệ thống........................................... 9 
+Hình 2.7: Sơ đồ trạng thái xử lý yêu cầu và lịch thực hành ..................................... 13 
+Hình 2.8: Cấu trúc tổ chức mã nguồn của hệ thống ................................................. 14 
+Hình 3.1: Giao diện giảng viên sau khi đăng nhập thành công ............................... 20 
+Hình 3.2: Email thiết lập mật khẩu .......................................................................... 20 
+Hình 3.3: Phản hồi khi sử dụng lại liên kết .............................................................. 21 
+Hình 3.4: Thông tin phòng và danh sách máy tính sau khi lưu ............................... 21 
+Hình 3.5: Thông tin cấu hình và phần mềm tương thích sau khi lưu ....................... 22 
+Hình 3.6: Thông tin học phần và phần mềm phục vụ thực hành ............................. 22 
+Hình 3.7: Kết quả phân công phòng tại giao diện quản trị viên .............................. 23 
+Hình 3.8: Danh sách phòng được phân công tại giao diện cán bộ ........................... 23 
+Hình 3.9: Chi tiết yêu cầu thực hành theo ngày cụ thể sau khi đăng ký .................. 24 
+Hình 3.10: Chi tiết yêu cầu thực hành định kỳ sau khi đăng ký .............................. 24 
+Hình 3.11: Chi tiết yêu cầu bị từ chối và lý do xử lý ............................................... 25 
+Hình 3.12: Lịch thực hành sau khi bố trí và lưu thành công .................................... 25 
+Hình 3.13: Kết quả gửi báo cáo và cập nhật tình trạng phòng thực hành ................ 26 
+Hình 3.14: Kết quả gửi báo cáo và cập nhật tình trạng máy tính ............................. 27 
+Hình 3.15: Chi tiết báo cáo tình trạng tại giao diện quản trị viên ............................ 27 
+ 
+ 
+=== PDF PAGE 7 ===
+v 
+DANH MỤC BẢNG 
+Bảng  2.1: Các bảng quản lý cơ sở vật chất ............................................................. 10 
+Bảng  2.2: Các bảng quản lý người dùng ................................................................. 10 
+Bảng  2.3: Các bảng quản lý học phần và lịch ......................................................... 11 
+Bảng  2.4: Các bảng quản lý báo cáo và thông báo.................................................. 12 
+Bảng  2.5: Các trạng thái xử lý ................................................................................. 13 
+Bảng  2.6: Công nghệ và thư viện chính .................................................................. 13 
+ 
+=== PDF PAGE 8 ===
+vi 
+DANH MỤC TỪ CHUYÊN NGÀNH 
+Viết tắt Giải thích 
+ASGI Giao diện giao tiếp bất đồng bộ giữa máy chủ web và ứng dụng Python (Asynchronous Server Gateway Interface) 
+CPU Bộ xử lý trung tâm (Central Processing Unit) 
+CSS Ngôn ngữ định dạng giao diện trang web (Cascading Style Sheets) 
+FK Khóa ngoại (Foreign Key) 
+HTML Ngôn ngữ đánh dấu siêu văn bản (HyperText Markup Language) 
+HTTP Giao thức truyền tải siêu văn bản (Hypertext Transfer Protocol) 
+JSON Định dạng trao đổi dữ liệu (JavaScript Object Notation) 
+PK Khóa chính (Primary Key) 
+RAM Bộ nhớ truy cập ngẫu nhiên (Random Access Memory) 
+SMTP Giao thức truyền thư điện tử (Simple Mail Transfer Protocol) 
+SQL Ngôn ngữ truy vấn có cấu trúc (Structured Query Language) 
+UQ Ràng buộc duy nhất (Unique) 
+ 
+ 
+ 
+=== PDF PAGE 9 ===
+1 
+CHƯƠNG 1. GIỚI THIỆU VÀ MÔ TẢ BÀI TOÁN 
+1.1. Mục tiêu đề tài 
+Công tác tổ chức thực hành tin học tại Trường Công nghệ Thông tin và Truyền thông 
+cần có sự phối hợp giữa giảng viên, cán bộ phụ trách phòng thực hành và bộ phận quản lý. 
+Việc bố trí phòng phải đáp ứng nhu cầu về số lượng máy tính, phần mềm và thời gian thực 
+hành. Đồng thời, thông tin về cấu hình, tình trạng thiết bị và cán bộ phụ trách cần được 
+quản lý thống nhất để hỗ trợ việc khai thác cơ sở vật chất. 
+Đề tài “Quản lý công tác thực hành tin học tại Trường Công nghệ Thông tin và Truyền 
+thông” được thực hiện nhằm xây dựng ứng dụng web hỗ trợ quản lý thông tin phòng máy, 
+tiếp nhận yêu cầu và bố trí lịch thực hành. Hệ thống cung cấp thông tin tập trung, giúp các 
+bên liên quan theo dõi nhu cầu sử dụng phòng, kết quả xử lý yêu cầu và lịch thực hành. 
+Các mục tiêu cụ thể gồm: 
+• Quản lý phòng thực hành, danh sách máy tính và cấu hình dùng chung của các 
+máy trong từng phòng. 
+• Quản lý phần mềm, phiên bản, quan hệ tương thích với cấu hình và phần mềm 
+phục vụ từng học phần. 
+• Quản lý tài khoản người dùng và phân công cán bộ phụ trách phòng. 
+• Hỗ trợ giảng viên gửi, tra cứu và theo dõi trạng thái yêu cầu xếp lịch thực hành. 
+• Hỗ trợ quản trị viên duyệt, từ chối, bố trí và điều chỉnh lịch dựa trên các điều 
+kiện của phòng. 
+• Cung cấp lịch thực hành theo tuần cho từng phòng, giảng viên và cán bộ phụ 
+trách. 
+• Hỗ trợ cập nhật, báo cáo tình trạng phòng và máy tính phục vụ công tác quản lý. 
+1.2. Mô tả chi tiết đề tài 
+1.2.1. Phạm vi bài toán 
+Bài toán tập trung vào quản lý cơ sở vật chất phòng thực hành và quá trình đăng ký, 
+xử lý, bố trí lịch sử dụng phòng. Phạm vi này bao gồm thông tin phòng máy, phần mềm, 
+học phần, người dùng, yêu cầu thực hành và báo cáo tình trạng. Các nghiệp vụ quản lý 
+điểm, kết quả học tập và hồ sơ sinh viên không thuộc phạm vi đề tài. 
+Mỗi phòng thực hành được quản lý theo tên phòng, danh sách máy tính, cấu hình, 
+tình trạng hoạt động và cán bộ phụ trách. Các máy tính trong cùng phòng có cấu hình giống 
+nhau, nhưng tình trạng của từng máy được theo dõi riêng. Số lượng máy của phòng được 
+xác định từ danh sách máy tính thuộc phòng đó. 
+Phần mềm được quản lý theo tên, phiên bản và nhà phát hành. Hệ thống ghi nhận 
+phần mềm tương thích với từng cấu hình và phần mềm cần thiết cho từng học phần. Những 
+thông tin này giúp xác định khả năng đáp ứng của phòng đối với nhu cầu thực hành. 
+=== PDF PAGE 10 ===
+2 
+Thời gian thực hành được tổ chức theo học kỳ, tuần, thứ và buổi. Nhu cầu sử dụng 
+phòng gắn với học phần, nhóm, giảng viên và sĩ số. Trong chương trình hiện tại, sĩ số là 
+căn cứ xác định số máy cần đáp ứng, còn yêu cầu phần mềm được lấy từ danh sách phần 
+mềm đã thiết lập cho học phần. 
+1.2.2. Các đối tượng tham gia 
+Hệ thống có ba nhóm người dùng chính, với trách nhiệm và phạm vi sử dụng khác 
+nhau. 
+• Quản trị viên chịu trách nhiệm quản lý dữ liệu dùng chung và điều phối việc sử 
+dụng phòng. Quản trị viên quản lý phòng, máy tính, cấu hình, phần mềm, học 
+phần và tài khoản; phân công cán bộ phụ trách; xem xét yêu cầu đăng ký và bố 
+trí lịch thực hành. Các báo cáo tình trạng do cán bộ gửi được cung cấp cho quản 
+trị viên để theo dõi cơ sở vật chất. 
+• Giảng viên đăng ký nhu cầu thực hành, theo dõi kết quả xử lý và tra cứu lịch 
+giảng dạy của mình. Giảng viên cung cấp các thông tin cần thiết về học phần, 
+nhóm, sĩ số và thời gian mong muốn. Đối với yêu cầu còn chờ duyệt, giảng viên 
+có thể xóa khi không còn nhu cầu. Nếu yêu cầu bị từ chối, giảng viên có thể xem 
+lý do để điều chỉnh việc đăng ký. 
+• Cán bộ phụ trách phòng thực hành theo dõi thông tin và l ịch sử dụng của các 
+phòng được phân công. Cán bộ ghi nhận tình trạng phòng, máy tính và gửi báo 
+cáo cho bộ phận quản lý. Việc báo cáo có thể áp dụng cho toàn phòng hoặc các 
+máy được chọn, với nội dung chung hoặc diễn giải riêng cho từng máy. 
+Ngoài các nghiệp vụ theo vai trò, người dùng có thể quản lý thông tin cá nhân, đổi 
+mật khẩu và theo dõi các dấu hiệu thông báo liên quan. Lịch thực hành chung được cung 
+cấp trên trang tra cứu công khai; các thao tác quản lý yêu cầu người dùng đăng nhập và có 
+quyền phù hợp. 
+1.2.3. Quy trình nghiệp vụ 
+Trước khi tổ chức thực hành, dữ liệu về phòng máy, cấu hình, phần mềm, học phần 
+và thời gian học cần được chuẩn bị. Quản trị viên cấp tài khoản và phân công cán bộ phụ 
+trách các phòng để xác định trách nhiệm theo dõi cơ sở vật chất. 
+Khi phát sinh nhu cầu, giảng viên gửi yêu cầu xếp lịch. Hệ thống hỗ trợ đăng ký định 
+kỳ theo một hoặc nhiều thứ trong khoảng tuần, hoặc đăng ký theo ngày cụ thể. Yêu cầu 
+mới được ghi nhận ở trạng thái chờ duyệt. 
+Quản trị viên xem xét nội dung và quyết định chấp thuận hoặc từ chối. Yêu cầu được 
+chấp thuận chuyển sang danh sách chờ xếp lịch; yêu cầu bị từ chối được lưu kèm lý do. 
+Như vậy, việc chấp thuận nhu cầu và việc bố trí phòng là hai bước riêng biệt. 
+=== PDF PAGE 11 ===
+3 
+Đối với yêu cầu chờ xếp lịch, quản trị viên lựa chọn phòng và lưu lịch trên hệ thống. 
+Phòng được bố trí cần đang hoạt động, có cấu hình, có đủ tổng số máy so với sĩ số và đáp 
+ứng danh sách phần mềm của học phần. Phòng cũng không được có lịch khác trong cùn g 
+tuần, thứ và buổi. Việc bố trí do quản trị viên thực hiện với sự hỗ trợ kiểm tra điều kiện 
+của hệ thống. 
+Sau khi lưu thành công, lịch được cung cấp để giảng viên và cán bộ tra cứu. Khi cần 
+thay đổi, quản trị viên có thể điều chỉnh hoặc gỡ lịch để đưa về danh sách chờ xếp. Trong 
+quá trình sử dụng phòng, cán bộ gửi báo cáo và cập nhật tình trạng liên quan, giúp bộ phận 
+quản lý có thêm thông tin phục vụ điều phối. 
+1.3. Hướng tiếp cận giải quyết của đề tài 
+Đề tài được tiếp cận theo hướng phân tích nghiệp vụ, mô hình hóa dữ liệu và xây 
+dựng ứng dụng web. Các yêu cầu được xác định từ nội dung đề bài, sơ đồ use case và mô 
+hình dữ liệu, đồng thời đối chiếu với phạm vi chức năng được triển khai. 
+Trước hết, bài toán được phân tích theo từng nhóm người dùng nhằm làm rõ trách 
+nhiệm, nhu cầu thông tin và phạm vi thao tác. Các luồng nghiệp vụ trọng tâm gồm đăng 
+ký thực hành, xử lý yêu cầu, bố trí lịch, theo dõi phòng và báo cáo tình trạng. Kết quả phân 
+tích là cơ sở xác định chức năng và mối liên hệ giữa các bộ phận của hệ thống. 
+Tiếp theo, dữ liệu được tổ chức theo mô hình thực thể – quan hệ để thể hiện các đối 
+tượng quản lý và sự liên kết giữa chúng. Cơ sở dữ liệu tập trung giúp các nhóm người dùng 
+khai thác cùng một nguồn thông tin, phục vụ việc cập nhật và tra cứu thống nhất. 
+Hệ thống được xây dựng theo mô hình máy khách – máy chủ, cho phép người dùng 
+thao tác thông qua trình duyệt. Công nghệ chính gồm Python, FastAPI, Jinja2 và 
+PostgreSQL, kết hợp HTML, CSS và JavaScript để xây dựng giao diện. Các chức năng 
+được tổ chức theo vai trò nhằm phù hợp với nhiệm vụ của quản trị viên, giảng viên và cán 
+bộ. 
+Đối với bài toán bố trí phòng, đề tài lựa chọn hướng hỗ trợ người quản lý thực hiện 
+xếp lịch trên giao diện tương tác. Hệ thống cung cấp thông tin và kiểm tra các điều kiện 
+trước khi lưu, còn quyết định bố trí thuộc về quản trị viên. Cách tiếp cận này phù hợp với 
+nhu cầu xem xét và điều chỉnh lịch trong quá trình tổ chức thực hành. 
+Việc đánh giá hệ thống được thực hiện thông qua các kịch bản nghiệp vụ và các 
+trường hợp dữ liệu không hợp lệ. Nội dung thiết kế, mô hình dữ liệu và cách cài đặt được 
+trình bày ở Chương 2; kịch bản và kết quả kiểm thử được trình bày ở Chương 3; kết quả 
+đạt được, hạn chế và hướng phát triển được tổng hợp ở Chương 4. 
+ 
+=== PDF PAGE 12 ===
+4 
+CHƯƠNG 2. THIẾT KẾ VÀ CÀI ĐẶT GIẢI PHÁP 
+2.1. Kiến trúc tổng quát hệ thống 
+2.1.1. Mô hình kiến trúc 
+Hệ thống được xây dựng theo mô hình máy khách – máy chủ, gồm ba thành phần 
+chính: giao diện, xử lý ứng dụng và dữ liệu, như thể hiện ở Hình 2.1. 
+Người dùng gồm quản trị viên, giảng viên và cán bộ, tương tác với hệ thống thông 
+qua trình duyệt web. Thành phần giao diện sử dụng HTML, CSS và JavaScript để hiển thị 
+thông tin, tiếp nhận dữ liệu nhập và gửi yêu cầu HTTP đến máy chủ. 
+Thành phần xử lý ứng dụng sử dụng FastAPI để tiếp nhận yêu cầu, kiểm tra quyền 
+truy cập và xử lý nghiệp vụ. Kết quả được trả về trình duyệt dưới dạng trang HTML kết 
+xuất bằng Jinja2 hoặc dữ liệu JSON phục vụ các thao tác tương tác. 
+Thành phần dữ liệu sử dụng PostgreSQL để lưu trữ và quản lý thông tin. Máy chủ 
+ứng dụng thực hiện truy vấn, cập nhật dữ liệu bằng SQL và nhận kết quả từ cơ sở dữ liệu 
+để hoàn thành yêu cầu của người dùng. 
+ 
+Hình 2.1: Mô hình kiến trúc tổng quát của hệ thống 
+
+=== PDF PAGE 13 ===
+5 
+2.1.2. Vai trò của các thành phần 
+Thành phần giao diện 
+Giao diện được xây dựng bằng HTML, CSS và JavaScript. Các trang được phân chia 
+theo vai trò quản trị viên, giảng viên và cán bộ, bên cạnh trang chủ, đăng nhập và lịch thực 
+hành chung. 
+Jinja2 được sử dụng để đưa dữ liệu từ máy chủ vào trang HTML. JavaScript hỗ trợ 
+tìm kiếm gợi ý, hiển thị hộp thoại, chuyển tuần trên lịch, chọn nhiều máy tính và kéo thả 
+khi bố trí lịch. 
+Thành phần xử lý ứng dụng 
+FastAPI định nghĩa các đường dẫn truy cập và tiếp nhận yêu cầu từ trình duyệt. Các 
+bộ xử lý được tổ chức theo nhóm chức năng trong thư mục routers. 
+Đối với yêu cầu hiển thị trang, máy chủ truy vấn dữ liệu và trả về trang HTML tương 
+ứng. Đối với một số thao tác tương tác như duyệt yêu cầu, phân công cán bộ hoặc lưu lịch, 
+máy chủ tiếp nhận dữ liệu và trả về kết quả dạng JSON. 
+Thành phần dữ liệu 
+PostgreSQL lưu trữ thông tin phòng, thiết bị, người dùng, học phần, lịch và báo cáo. 
+Ứng dụng sử dụng thư viện psycopg2 để thực hiện truy vấn SQL. 
+Các thao tác liên quan nhiều bản ghi, như tạo yêu cầu định kỳ, lưu lịch và gửi báo cáo 
+kèm cập nhật trạng thái, được tổ chức trong giao dịch. Nếu xảy ra lỗi, những thay đổi chưa 
+hoàn tất được hoàn tác để tránh lưu dữ liệu một phần. 
+Thành phần gửi email 
+Chức năng gửi email sử dụng aiosmtplib để kết nối máy chủ SMTP. Email cung cấp 
+tên đăng nhập và liên kết thiết lập mật khẩu cho người được cấp tài khoản. Thông tin cấu 
+hình SMTP được đọc từ biến môi trường. 
+2.2. Xây dựng các mô hình 
+2.2.1. Mô hình use case 
+Mô hình use case thể hiện các chức năng của hệ thống và sự tương tác giữa các tác 
+nhân với những chức năng đó. Hệ thống có ba tác nhân nghiệp vụ chính: quản trị viên, 
+giảng viên và cán bộ phụ trách phòng thực hành. Các sơ đồ được trình bày theo từng tác 
+nhân để làm rõ phạm vi sử dụng và giúp người đọc dễ theo dõi. 
+a) Sơ đồ use case các chức năng chung 
+Các chức năng chung của người dùng gồm đăng nhập, đăng xuất, xem và cập nhật 
+thông tin cá nhân, đổi mật khẩu, xem lịch thực hành của toàn trường và xem thông báo. 
+Người được cấp tài khoản có thể thiết lập mật khẩu thông qua liên kết hợp lệ được gửi đến 
+=== PDF PAGE 14 ===
+6 
+email. Ngoài ra, hệ thống cung cấp chức năng tra cứu lịch thực hành chung mà không yêu 
+cầu đăng nhập. 
+ 
+Hình 2.2: Sơ đồ use case các chức năng chung 
+b) Sơ đồ use case tác nhân quản trị viên 
+Quản trị viên thực hiện các chức năng quản lý phòng thực hành, máy tính, cấu hình, 
+phần mềm và học phần. Quản trị viên quản lý tài khoản, gửi liên kết thiết lập mật khẩu và 
+phân công cán bộ phụ trách phòng. 
+Đối với hoạt động thực hành, quản trị viên xem xét, duyệt hoặc từ chối yêu cầu của 
+giảng viên; bố trí, điều chỉnh và gỡ lịch đã xếp. Quản trị viên cũng xem các báo cáo tình 
+trạng do cán bộ gửi để theo dõi cơ sở vật chất. 
+
+=== PDF PAGE 15 ===
+7 
+ 
+Hình 2.3: Sơ đồ use case tác nhân quản trị viên 
+c) Sơ đồ use case tác nhân giảng viên 
+Giảng viên gửi yêu cầu xếp lịch thực hành theo khoảng tuần hoặc ngày cụ thể, tra cứu 
+nội dung và theo dõi trạng thái xử lý. Khi yêu cầu bị từ chối, giảng viên có thể xem lý do. 
+Giảng viên được xóa yêu cầu của mình khi yêu cầu còn ở trạng thái chờ duyệt và xem lịch 
+thực hành cá nhân sau khi được bố trí. 
+
+=== PDF PAGE 16 ===
+8 
+ 
+Hình 2.4: Sơ đồ use case tác nhân giảng viên 
+d) Sơ đồ use case tác nhân cán bộ phụ trách phòng 
+Cán bộ xem danh sách phòng được phân công, thông tin chi tiết phòng, cấu hình, 
+phần mềm và danh sách máy tính. Cán bộ có thể tra cứu lịch sử dụng các phòng phụ trách, 
+gửi báo cáo tình trạng phòng hoặc máy tính và cập nhật trạng thái tương ứng khi báo cáo. 
+Các báo cáo đã gửi được lưu để cán bộ tra cứu lại. 
+ 
+Hình 2.5: Sơ đồ use case tác nhân cán bộ phụ trách phòng 
+2.2.2. Mô hình dữ liệu mức quan niệm 
+Mô hình dữ liệu mức quan niệm mô tả các thực thể, thuộc tính và mối quan hệ giữa 
+các đối tượng được quản lý trong hệ thống. Mô hình gồm 23 thực thể và 27 mối quan hệ, 
+
+=== PDF PAGE 17 ===
+9 
+bao quát thông tin cơ sở vật chất, người dùng và phân quyền, tổ chức thực hành, báo cáo 
+và thông báo. 
+ 
+Hình 2.6: Mô hình dữ liệu mức quan niệm của hệ thống 
+Về cơ sở vật chất, thực thể PHONG liên kết với MAY TINH và CAU HINH, thể 
+hiện mỗi máy thuộc một phòng và các máy trong cùng phòng sử dụng chung một cấu hình. 
+Thực thể PHAN_MEM lưu thông tin tên, phiên bản và nhà phát hành; đồng thời liên kết 
+với cấu hình để xác định khả năng tương thích và với học phần để xác định phần mềm phục 
+vụ thực hành. 
+Về tổ chức thực hành, LOP HOC PHAN liên kết với HOC PHAN, NHOM, HOC 
+KY và NGUOI DUNG đảm nhiệm vai trò giảng viên. LICH THUC HANH gắn với lớp 
+học phần, phòng, tuần học, thứ, buổi và trạng thái. Các mối liên hệ này cho phép xác định 
+nội dung, người phụ trách, địa điểm và thời gian của từng lần thực hành. 
+Về người dùng và phân quyền, NGUOI DUNG liên kết với TAI KHOAN DANG 
+NHAP, VAI TRO, HOC HAM và HOC VI. Vai trò liên kết với QUYEN để xác định phạm 
+vi chức năng được sử dụng. Quan hệ giữa người dùng và phòng thể hiện việc phân công 
+cán bộ phụ trách; THIET LAP TAI KHOAN lưu thông tin hỗ trợ thiết lập mật khẩu. 
+Về theo dõi tình trạng, BAO CAO TINH TRANG liên kết với phòng và người gửi. 
+CHI TIET BAO CAO MAY TINH ghi nhận diễn giải cho từng máy thuộc báo cáo. Ngoài 
+ra, THONG BAO liên kết với tài khoản nhận, lưu loại thông báo, thời điểm tạo và trạng 
+thái đã xem. 
+Mô hình là cơ sở để chuyển đổi sang mô hình dữ liệu quan hệ và tổ chức cơ sở dữ 
+liệu phục vụ cài đặt hệ thống. 
+
+=== PDF PAGE 18 ===
+10 
+2.2.3. Thiết kế cơ sở dữ liệu quan hệ 
+Cơ sở dữ liệu được tổ chức thành các bảng theo những nhóm chức năng sau. Các 
+bảng liên kết được sử dụng để biểu diễn quan hệ nhiều – nhiều. 
+a) Nhóm cơ sở vật chất 
+Bảng  2.1: Các bảng quản lý cơ sở vật chất 
+Bảng Thuộc tính chính Khóa và liên kết 
+CAU_HINH MaCauHinh, CPU, RAM, OCung, 
+CardManHinh 
+Khóa chính: 
+MaCauHinh 
+PHONG MaPhong, TenPhong, 
+TinhTrangPhong, MaCauHinh, 
+MaNguoiQuanLy 
+Liên kết cấu hình và 
+cán bộ phụ trách 
+MAY_TINH MaMayTinh, TinhTrangMay, 
+MaPhong 
+Mỗi máy liên kết 
+một phòng 
+PHAN_MEM MaPhanMem, TenPhanMem, 
+PhienBan, NhaPhatHanh, 
+AnhPhanMem 
+Khóa chính: 
+MaPhanMem 
+CAU_HINH_PHAN_MEM MaCauHinh, MaPhanMem Khóa chính ghép từ 
+hai mã 
+Cấu hình được đặt ở bảng phòng thay vì lặp lại trong từng máy tính. Cách tổ chức 
+này thể hiện đặc điểm các máy trong cùng phòng dùng chung cấu hình. Tổng số máy được 
+xác định bằng truy vấn đếm các bản ghi máy tính theo phòng. 
+b) Nhóm người dùng và phân quyền 
+Bảng  2.2: Các bảng quản lý người dùng 
+Bảng Thuộc tính chính Khóa và liên kết 
+TAI_KHOAN_DANG_NHAP MaTaiKhoan, TenDangNhap, 
+MatKhau, AnhDaiDien, 
+TrangThai 
+Khóa chính: 
+MaTaiKhoan; tên 
+đăng nhập duy 
+nhất 
+NGUOI_DUNG MaNguoiDung, TenNguoiDung, 
+SoDienThoai, Email, GioiTinh, 
+NgaySinh, MaTaiKhoan, 
+MaVaiTro, MaHocHam, 
+MaHocVi 
+Liên kết tài khoản, 
+vai trò, học hàm và 
+học vị 
+=== PDF PAGE 19 ===
+11 
+VAI_TRO MaVaiTro, TenVaiTro Khóa chính: 
+MaVaiTro 
+QUYEN MaQuyen, TenQuyen, MoTa Khóa chính: 
+MaQuyen 
+VAI_TRO_QUYEN MaVaiTro, MaQuyen Khóa chính ghép 
+từ hai mã 
+HOC_HAM MaHocHam, TenHocHam, 
+TenVietTat 
+Khóa chính: 
+MaHocHam 
+HOC_VI MaHocVi, TenHocVi, 
+TenVietTat 
+Khóa chính: 
+MaHocVi 
+THIET_LAP_TAI_KHOAN MaTaiKhoan, TokenHash, 
+HetHan, DaSuDung 
+Lưu liên kết thiết 
+lập mật khẩu dưới 
+dạng mã băm 
+c) Nhóm tổ chức thực hành 
+Bảng  2.3: Các bảng quản lý học phần và lịch 
+Bảng Thuộc tính chính Khóa và liên kết 
+HOC_PHAN MaHocPhan, TenHocPhan, 
+ThuTuTao 
+Mã học phần được 
+xử lý dạng chuỗi 
+trong phần quản lý 
+hiện tại 
+HOC_PHAN_PHAN_MEM MaHocPhan, MaPhanMem Liên kết học phần 
+với phần mềm cần 
+thiết 
+NHOM MaNhom, TenNhom Khóa chính: 
+MaNhom 
+HOC_KY MaHocKy, TenHocKy, NamHoc, 
+NgayBatDau, NgayKetThuc 
+Khóa chính: 
+MaHocKy 
+TUAN_HOC MaTuanHoc, TenTuanHoc, 
+NgayBatDau, NgayKetThuc, 
+MaHocKy 
+Mỗi tuần thuộc một 
+học kỳ 
+LOP_HOC_PHAN MaLopHocPhan, MaHocPhan, 
+MaHocKy, MaGiangVien, 
+MaNhom, SiSo 
+Liên kết học phần, 
+học kỳ, giảng viên 
+và nhóm 
+=== PDF PAGE 20 ===
+12 
+THU MaThu, Thu Danh mục thứ trong 
+tuần 
+BUOI MaBuoi, TenBuoi Danh mục buổi thực 
+hành 
+TRANG_THAI MaTrangThai, TenTrangThai, 
+DienGiai 
+Danh mục trạng thái 
+xử lý 
+LICH_THUC_HANH MaLichThucHanh, 
+MaLopHocPhan, LoaiYeuCau, 
+MaTuanHoc, MaThu, MaBuoi, 
+MaPhong, MaTrangThai, 
+NgayThucHanh, NgayYeuCau, 
+GhiChu, LyDo 
+Lưu từng lần thực 
+hành và trạng thái 
+xử lý 
+Trong cài đặt hiện tại, yêu cầu và lịch đã xếp cùng được lưu trong bảng 
+LICH_THUC_HANH. Khi chưa bố trí, bản ghi chưa có phòng; sau khi xếp, bản ghi được 
+bổ sung phòng và chuyển trạng thái. 
+Đối với yêu cầu định kỳ, chương trình tạo một bản ghi cho mỗi tổ hợp tuần và thứ 
+được chọn. Ví dụ, đăng ký thứ Hai và thứ Tư từ tuần 3 đến tuần 5 tạo sáu bản ghi. Cách 
+biểu diễn này cho phép bố trí hoặc gỡ lịch theo từng tuần. 
+d) Nhóm báo cáo và thông báo 
+Bảng  2.4: Các bảng quản lý báo cáo và thông báo 
+Bảng Thuộc tính chính Khóa và liên kết 
+BAO_CAO_TINH_TRANG MaBaoCao, TinhTrangCuThe, 
+MaPhong, NgayGui, 
+MaNguoiDung 
+Liên kết phòng và 
+người gửi 
+TINH_TRANG_MAY_TINH MaBaoCao, MaMayTinh, 
+DienGiai 
+Khóa chính ghép 
+từ mã báo cáo và 
+mã máy 
+THONG_BAO MaThongBao, MaTaiKhoan, 
+LoaiThongBao, DaXem, 
+NgayTao, MaDoiTuong 
+Liên kết tài khoản 
+nhận; lưu loại và 
+đối tượng thông 
+báo 
+Báo cáo phòng không cần có chi tiết máy tính. Báo cáo máy tính có thể có nhiều 
+dòng chi tiết, mỗi dòng ứng với một máy được chọn. Thông báo được lưu riêng để theo 
+dõi trạng thái đã xem của từng tài khoản. 
+=== PDF PAGE 21 ===
+13 
+2.2.4. Mô hình trạng thái xử lý yêu cầu 
+Trạng thái của bản ghi lịch được sử dụng để xác định giai đoạn xử lý và các thao tác 
+được phép thực hiện. 
+Bảng  2.5: Các trạng thái xử lý 
+Mã Ý nghĩa trong xử lý Đặc điểm 
+0 Chờ duyệt Yêu cầu mới gửi; giảng viên được phép xóa yêu cầu của 
+mình 
+1 Chờ xếp lịch Nhu cầu đã được chấp thuận, chưa gán phòng 
+2 Đã xếp lịch Đã gán phòng và được hiển thị trên lịch 
+3 Bị từ chối Lưu lý do để giảng viên tra cứu 
+ Sau khi được chấp thuận, yêu cầu chuyển sang trạng thái “Chờ xếp lịch”. Khi quản 
+trị viên bố trí phòng và lưu thành công, trạng thái được cập nhật thành “Đã xếp lịch”. 
+ 
+Hình 2.7: Sơ đồ trạng thái xử lý yêu cầu và lịch thực hành 
+2.3. Giải pháp cài đặt 
+2.3.1. Công nghệ sử dụng 
+Bảng  2.6: Công nghệ và thư viện chính 
+Công nghệ hoặc thư viện Vai trò 
+Python Xây dựng phần xử lý phía máy chủ 
+
+=== PDF PAGE 22 ===
+14 
+FastAPI Định nghĩa đường dẫn, nhận dữ liệu và xử lý yêu cầu 
+Jinja2 Kết xuất giao diện HTML từ dữ liệu 
+PostgreSQL Lưu trữ và quản lý dữ liệu 
+psycopg2 Kết nối và thực hiện truy vấn PostgreSQL 
+HTML, CSS, JavaScript Xây dựng giao diện và tương tác tại trình duyệt 
+SessionMiddleware của Starlette Quản lý phiên đăng nhập 
+pwdlib Băm và xác minh mật khẩu 
+aiosmtplib Gửi email qua SMTP 
+python-dotenv Đọc cấu hình từ tệp môi trường 
+ Uvicorn được sử dụng làm máy chủ ASGI để chạy ứng dụng FastAPI theo hướng 
+dẫn môi trường của đề tài. 
+2.3.2. Tổ chức mã nguồn 
+Mã nguồn được tổ chức thành các thư mục và tệp theo nhóm xử lý, giao diện và tài nguyên 
+tĩnh. Cấu trúc chính của dự án được trình bày như sau: 
+ 
+Hình 2.8: Cấu trúc tổ chức mã nguồn của hệ thống 
+
+=== PDF PAGE 23 ===
+15 
+main.py khởi tạo ứng dụng, cấu hình phiên, đăng ký các router và cung cấp tài nguyên 
+tĩnh. database.py cung cấp hàm mở kết nối PostgreSQL. 
+Các tệp trong routers chứa bộ xử lý theo nhóm người dùng. Những chức năng dùng 
+chung như mật khẩu, email và thông báo được tách thành các tệp dịch vụ riêng. Giao diện 
+được đặt trong templates, còn CSS và JavaScript nằm trong static. 
+Cấu trúc này tách tài nguyên giao diện khỏi mã xử lý. Trong từng router, các hàm 
+truy vấn và xử lý nghiệp vụ hiện vẫn được đặt chung, sử dụng SQL trực tiếp để truy cập 
+dữ liệu. 
+2.3.3. Cài đặt xác thực và phân quyền 
+Khi đăng nhập, chương trình tìm tài khoản theo tên đăng nhập, xác minh mật khẩu 
+và kiểm tra trạng thái hoạt động. Đăng nhập thành công sẽ lưu thông tin nhận diện tài khoản 
+và vai trò vào phiên, sau đó chuyển người dùng đến khu vực tương ứng. 
+Hàm has_permission kiểm tra quyền thông qua hai bảng VAI_TRO_QUYEN và 
+QUYEN. Các bộ xử lý gọi hàm này trước khi thực hiện thao tác nghiệp vụ. 
+Bên cạnh quyền chức năng, chương trình kiểm tra phạm vi dữ liệu ở những thao tác 
+cá nhân. Chẳng hạn, giảng viên chỉ xóa được yêu cầu của mình còn chờ duyệt; cán bộ chỉ 
+báo cáo phòng đang được phân công và các máy thuộc phòng đó. 
+Mật khẩu mới được băm trước khi lưu. Đối với tài khoản được cấp, chương trình tạo 
+liên kết thiết lập mật khẩu có thời hạn 24 giờ. Cơ sở dữ liệu lưu mã băm của token, thời 
+điểm hết hạn và trạng thái sử dụng. Khi thiết lập thành công, token được đánh dấu đã sử 
+dụng để ngăn việc dùng lại. 
+2.3.4. Cài đặt quản lý dữ liệu danh mục 
+Các trang quản lý sử dụng biểu mẫu nhập liệu, bảng danh sách và trang chi tiết. Tìm 
+kiếm và phân trang được áp dụng cho các danh sách cần thiết để hỗ trợ tra cứu. 
+Quan hệ cấu hình – phần mềm và học phần – phần mềm được xử lý bằng các bảng 
+liên kết. Khi thiết lập phần mềm cho cấu hình hoặc học phần, chương trình lưu các mã 
+tương ứng thay vì sao chép thông tin phần mềm. 
+Đối với phòng, danh sách máy tính được quản lý theo mã phòng. Khi thêm phòng 
+kèm số lượng máy, chương trình tạo các bản ghi máy tính tương ứng. Các truy vấn thống 
+kê số máy sử dụng phép đếm trên danh sách máy thuộc phòng. 
+Phân công cán bộ được thực hiện bằng cách cập nhật người quản lý của phòng. Phía 
+máy chủ kiểm tra phòng tồn tại và người được chọn có vai trò cán bộ trước khi lưu danh 
+sách phân công. 
+2.3.5. Cài đặt tiếp nhận và xử lý yêu cầu 
+Biểu mẫu đăng ký cho phép tìm học phần theo mã hoặc tên. Khi học phần được chọn, 
+JavaScript gọi các đường dẫn cung cấp dữ liệu để hiển thị nhóm và phần mềm liên quan. 
+=== PDF PAGE 24 ===
+16 
+Đối với đăng ký định kỳ, phía máy chủ xác định các tuần nằm trong khoảng đã chọn, 
+sau đó kết hợp với danh sách thứ để tạo từng lần thực hành. Đối với đăng ký theo ngày, 
+chương trình xác định tuần và thứ tương ứng từ ngày được nhập. 
+Thông tin lớp học phần và các bản ghi yêu cầu được tạo trong cùng một giao dịch. 
+Sau đó, chương trình tạo thông báo yêu cầu mới cho các tài khoản quản trị. 
+Tại trang xử lý, quản trị viên duyệt yêu cầu để chuyển sang chờ xếp lịch hoặc từ chối 
+kèm lý do. Chương trình kiểm tra trạng thái hiện tại trước khi cập nhật nhằm tránh xử lý 
+yêu cầu không còn phù hợp với thao tác. 
+2.3.6. Cài đặt bố trí và điều chỉnh lịch 
+Giao diện lịch sử dụng JavaScript để hiển thị dữ liệu theo tuần và hỗ trợ kéo thả. 
+Những thay đổi trên giao diện được giữ tạm thời cho đến khi quản trị viên chọn lưu. 
+Dữ liệu gửi đến máy chủ gồm các vị trí bố trí mới và các lịch cần gỡ. Quá trình lưu 
+được thực hiện theo thứ tự: 
+1. Kiểm tra định dạng dữ liệu và quyền thao tác. 
+2. Xử lý các lịch cần gỡ trước. 
+3. Đọc yêu cầu và kiểm tra trạng thái hiện tại. 
+4. Kiểm tra tuần, ngày và phạm vi điều chỉnh. 
+5. Kiểm tra điều kiện phòng và xung đột lịch. 
+6. Cập nhật phòng, thứ và trạng thái. 
+7. Tạo thông báo cho giảng viên liên quan. 
+8. Hệ thống kiểm tra và ngăn bố trí nhiều lịch vào cùng một phòng trong cùng tuần, 
+thứ và buổi. 
+Việc kiểm tra phần mềm sử dụng tập mã phần mềm của học phần và tập mã phần 
+mềm gắn với cấu hình phòng. Phòng chỉ đáp ứng khi chứa đầy đủ các phần mềm cần thiết. 
+Số máy được đối chiếu hiện là tổng số máy trong phòng, chưa lọc theo tình trạng hoạt 
+động của từng máy. Kiểm tra trùng lịch được thực hiện theo phòng, tuần, thứ và buổi; phần 
+lưu lịch hiện chưa có bước kiểm tra riêng đối với trùng thời gian giảng dạy của giảng viên. 
+Đối với lịch đã xếp, phần xử lý hiện cho phép di chuyển trong cùng tuần. Khi gỡ lịch, 
+thông tin phòng được đặt lại rỗng và trạng thái chuyển về chờ xếp, thay vì xóa bản ghi yêu 
+cầu. 
+2.3.7. Cài đặt báo cáo tình trạng 
+Chức năng báo cáo được triển khai tại khu vực cán bộ. Khi gửi báo cáo, chương trình 
+kiểm tra phòng được phân công và xác nhận toàn bộ máy được chọn thuộc phòng. 
+Đối với báo cáo nhiều máy, hệ thống hỗ trợ hai cách nhập: 
+• Tình trạng chung: sử dụng cùng diễn giải và trạng thái được chọn cho các máy. 
+• Tình trạng riêng: mỗi máy có diễn giải và trạng thái tương ứng. 
+=== PDF PAGE 25 ===
+17 
+Chương trình tạo bản ghi báo cáo chung trong BAO_CAO_TINH_TRANG, sau đó 
+lưu từng máy vào TINH_TRANG_MAY_TINH. Nếu có thay đổi trạng thái, bảng phòng 
+hoặc máy tính được cập nhật trong cùng giao dịch với báo cáo và thông báo. 
+Trang cán bộ lọc báo cáo theo người gửi, giúp cán bộ xem lại báo cáo của mình kể 
+cả khi phân công phòng thay đổi. Trang quản trị viên cung cấp danh sách, bộ lọc ngày và 
+thông tin chi tiết; phần xử lý báo cáo hiện dành cho quản trị viên xem và đánh dấu đã đọc. 
+2.3.8. Cài đặt tra cứu lịch và thông báo 
+Lịch thực hành được cung cấp theo ba phạm vi dữ liệu: 
+• Lịch chung: hiển thị các lịch đã xếp và có phòng trong học kỳ hiện tại. 
+• Lịch giảng viên: lọc theo giảng viên gắn với lớp học phần. 
+• Lịch cán bộ: lọc theo các phòng đang được phân công phụ trách. 
+JavaScript nhận dữ liệu lịch từ trang, xác định tuần và đưa từng lần thực hành vào ô 
+tương ứng. Các nút chuyển tuần giúp người dùng tra cứu trong phạm vi học kỳ. 
+Thông báo được tổ chức theo các loại chính: yêu cầu xếp lịch, thay đổi lịch và báo 
+cáo tình trạng. Mỗi thông báo gắn với tài khoản nhận và trạng thái đã xem. Giao diện sử 
+dụng thông tin này để biểu thị nội dung mới; các bộ xử lý tương ứng cập nhật trạng th ái 
+khi người dùng truy cập hoặc xem nội dung. 
+=== PDF PAGE 26 ===
+18 
+CHƯƠNG 3. KIỂM THỬ VÀ ĐÁNH GIÁ 
+3.1. Kịch bản kiểm thử 
+3.1.1. Mục tiêu và phương pháp kiểm thử 
+Việc kiểm thử nhằm đánh giá khả năng đáp ứng yêu cầu của hệ thống, tính đúng đắn 
+của dữ liệu và việc kiểm soát thao tác theo từng vai trò. Nội dung kiểm thử tập trung vào 
+các chức năng quản lý phòng máy, tài khoản, phân công cán bộ, đăng ký và bố trí lịch thực 
+hành, tra cứu lịch và báo cáo tình trạng. 
+Hệ thống được kiểm thử theo phương pháp hộp đen. Với mỗi chức năng, người kiểm 
+thử thực hiện thao tác trên giao diện, cung cấp dữ liệu đầu vào và đối chiếu kết quả nhận 
+được với kết quả mong đợi. Các trường hợp được lựa chọn gồm dữ liệu hợp lệ, dữ liệu 
+thiếu hoặc không hợp lệ và thao tác không đáp ứng điều kiện nghiệp vụ. 
+Đối với các thao tác làm thay đổi dữ liệu, việc kiểm tra không chỉ dựa trên thông báo 
+của giao diện mà còn bao gồm tải lại trang và tra cứu thông tin liên quan. Những chức năng 
+có sự phối hợp giữa các vai trò được kiểm tra xuyên suốt từ đăng ký đến xử lý và hiển thị 
+kết quả. 
+3.1.2. Chuẩn bị dữ liệu kiểm thử 
+Dữ liệu phục vụ kiểm thử cần có tài khoản đại diện cho ba vai trò: quản trị viên, giảng 
+viên và cán bộ phụ trách phòng. Bên cạnh đó, cần chuẩn bị tài khoản bị khóa để kiểm tra 
+điều kiện đăng nhập. 
+Dữ liệu cơ sở vật chất gồm phòng đang hoạt động, phòng bảo trì hoặc ngừng hoạt 
+động; cấu hình và phần mềm tương thích; danh sách máy tính; thông tin phân công cán bộ. 
+Các phòng được chọn cần có sự khác nhau về số máy và phần mềm để kiểm tra điều kiện 
+bố trí lịch. 
+Dữ liệu tổ chức thực hành gồm học kỳ, tuần học, học phần, nhóm và phần mềm phục 
+vụ học phần. Các yêu cầu kiểm thử cần bao gồm đăng ký định kỳ, đăng ký theo ngày cụ 
+thể và các trạng thái chờ duyệt, chờ xếp lịch, đã xếp lịch, bị từ chối. 
+Dữ liệu mẫu phải được ghi nhận trước khi thực hiện để có thể đối chiếu kết quả, đặc 
+biệt đối với các trường hợp thay đổi lịch, phân công phòng và cập nhật tình trạng thiết bị. 
+3.1.3. Các trường hợp kiểm thử 
+a) Nhóm tài khoản và thông tin cá nhân 
+• KT01 – Đăng nhập: kiểm tra đăng nhập bằng tài khoản hợp lệ, sai mật khẩu và 
+tài khoản bị khóa. Kết quả mong đợi là tài khoản hợp lệ được chuyển đến khu 
+vực tương ứng với vai trò; các trường hợp không hợp lệ bị từ chối và có thông 
+báo. 
+• KT02 – Cấp tài khoản và thiết lập mật khẩu: quản trị viên cấp tài khoản, gửi 
+liên kết để người nhận thiết lập mật khẩu và đăng nhập. Kết quả mong đợi là tài 
+=== PDF PAGE 27 ===
+19 
+khoản sử dụng được với mật khẩu vừa thiết lập; liên kết đã sử dụng không thể 
+dùng lại. 
+• KT03 – Cập nhật hồ sơ và đổi mật khẩu: cập nhật thông tin cá nhân, đổi mật 
+khẩu và đăng nhập lại. Kết quả mong đợi là thông tin được lưu đúng, mật khẩu 
+mới sử dụng được và mật khẩu cũ không còn hợp lệ sau khi đổi thành công. 
+b) Nhóm quản lý dữ liệu và phân công cán bộ 
+• KT04 – Quản lý dữ liệu dùng chung: thêm và tra cứu thông tin phòng, máy tính, 
+cấu hình, phần mềm và học phần. Kết quả mong đợi là dữ liệu được lưu và hiển 
+thị đúng sau khi tải lại trang; các liên kết phần mềm với cấu hình và học phần 
+được ghi nhận đúng. 
+• KT05 – Phân công cán bộ: quản trị viên gán phòng cho cán bộ, sau đó kiểm tra 
+bằng tài khoản cán bộ tương ứng. Kết quả mong đợi là phòng xuất hiện đúng 
+trong danh sách được phân công. 
+c) Nhóm đăng ký và xử lý yêu cầu 
+• KT06 – Gửi yêu cầu thực hành: kiểm tra đăng ký định kỳ và đăng ký theo ngày 
+cụ thể với dữ liệu hợp lệ; đồng thời thử thiếu thông tin, khoảng tuần không hợp 
+lệ và ngày đăng ký chưa đủ thời gian quy định. Kết quả mong đợi là yêu cầu 
+hợp lệ được lưu ở trạng thái chờ duyệt; dữ liệu không hợp lệ bị ngăn gửi hoặc 
+từ chối lưu và có thông báo. 
+• KT07 – Xóa yêu cầu cá nhân: giảng viên xóa yêu cầu của mình còn chờ duyệt; 
+kiểm tra thêm yêu cầu ngoài phạm vi sở hữu hoặc không còn chờ duyệt. Kết 
+quả mong đợi là chỉ yêu cầu đáp ứng điều kiện mới được xóa. 
+• KT08 – Duyệt và từ chối yêu cầu: quản trị viên chấp thuận yêu cầu hoặc từ chối 
+kèm lý do. Kết quả mong đợi là yêu cầu được chấp thuận chuyển sang chờ xếp 
+lịch; yêu cầu bị từ chối được cập nhật trạng thái và lưu lý do để giảng viên tra 
+cứu. 
+d) Nhóm bố trí và tra cứu lịch 
+• KT09 – Bố trí lịch và kiểm tra điều kiện phòng: thử bố trí vào phòng đáp ứng 
+yêu cầu và các phòng không đáp ứng về số máy, phần mềm, cấu hình hoặc tình 
+trạng hoạt động; đồng thời kiểm tra bố trí vào ô đã có lịch. Kết quả mong đợi là 
+chỉ lịch đáp ứng điều kiện mới được lưu, không phát sinh trùng phòng trong 
+cùng tuần, thứ và buổi. 
+• KT10 – Điều chỉnh và gỡ lịch: thay đổi vị trí lịch trong phạm vi cho phép hoặc 
+gỡ lịch đã xếp. Kết quả mong đợi là thay đổi được lưu đúng; lịch bị gỡ không 
+còn tại vị trí cũ và yêu cầu trở về trạng thái chờ xếp lịch. 
+• KT11 – Tra cứu lịch theo vai trò: đối chiếu lịch chung, lịch cá nhân giảng viên 
+và lịch phòng cán bộ phụ trách; kiểm tra khi chuyển tuần. Kết quả mong đợi là 
+lịch hiển thị đúng thời gian và phạm vi dữ liệu tương ứng. 
+e) Nhóm báo cáo tình trạng 
+• KT12 – Gửi báo cáo và c ập nhật tình trạng: cán bộ gửi báo cáo phòng ho ặc 
+nhiều máy tính, sử dụng nội dung chung hoặc riêng từng máy. Kết quả mong 
+đợi là báo cáo được lưu đúng, trạng thái được cập nhật theo lựa chọn và quản 
+trị viên xem được nội dung tương ứng. 
+=== PDF PAGE 28 ===
+20 
+• KT13 – Kiểm tra phạm vi báo cáo: thử báo cáo phòng không được phân công 
+hoặc máy không thuộc phòng. Kết quả mong đợi là hệ thống từ chối, không lưu 
+báo cáo và không cập nhật trạng thái ngoài phạm vi được phép. 
+3.2. Kết quả kiểm thử 
+3.2.1. Nhóm tài khoản và thông tin cá nhân 
+Nhóm kiểm thử gồm KT01, KT02 và KT03, tập trung vào đăng nhập, thiết lập tài 
+khoản và cập nhật thông tin cá nhân. 
+Đối với đăng nhập, tài khoản hợp lệ được chuyển đến khu vực làm việc tương ứng 
+với vai trò. Trường hợp nhập sai mật khẩu hoặc tài khoản bị khóa, hệ thống từ chối đăng 
+nhập và hiển thị thông báo. 
+ 
+Hình 3.1: Giao diện giảng viên sau khi đăng nhập thành công 
+Đối với tài khoản được cấp, người nhận thiết lập mật khẩu thông qua liên kết trong 
+email và đăng nhập bằng thông tin vừa thiết lập. Khi mở lại liên kết đã sử dụng, hệ thống 
+từ chối thao tác. 
+ 
+Hình 3.2: Email thiết lập mật khẩu 
+
+=== PDF PAGE 29 ===
+21 
+ 
+Hình 3.3: Phản hồi khi sử dụng lại liên kết 
+Đối với hồ sơ cá nhân, thông tin sau khi cập nhật được kiểm tra bằng cách tải lại 
+trang. Sau khi đổi mật khẩu, thực hiện đăng nhập bằng mật khẩu mới và thử lại mật khẩu 
+cũ để xác nhận kết quả thay đổi. 
+3.2.2. Nhóm quản lý dữ liệu và phân công cán bộ 
+Nhóm kiểm thử gồm KT04 và KT05, kiểm tra việc lưu dữ liệu dùng chung và sự 
+thống nhất của thông tin phân công. 
+Sau khi thêm dữ liệu, tải lại các trang chi tiết để kiểm tra thông tin phòng, danh sách 
+máy tính, cấu hình, phần mềm và học phần. Các liên kết phần mềm với cấu hình và học 
+phần được đối chiếu với lựa chọn đã lưu. 
+ 
+Hình 3.4: Thông tin phòng và danh sách máy tính sau khi lưu 
+
+=== PDF PAGE 30 ===
+22 
+ 
+ 
+Hình 3.5: Thông tin cấu hình và phần mềm tương thích sau khi lưu 
+ 
+Hình 3.6: Thông tin học phần và phần mềm phục vụ thực hành 
+Đối với phân công cán bộ, quản trị viên gán phòng … cho cán bộ … và lưu thay đổi. 
+Khi đăng nhập bằng tài khoản cán bộ tương ứng, phòng được hiển thị trong danh sách phụ 
+trách, thống nhất với thông tin phân công. 
+
+=== PDF PAGE 31 ===
+23 
+ 
+Hình 3.7: Kết quả phân công phòng tại giao diện quản trị viên 
+ 
+Hình 3.8: Danh sách phòng được phân công tại giao diện cán bộ 
+3.2.3. Nhóm đăng ký và xử lý yêu cầu 
+Nhóm kiểm thử gồm KT06, KT07 và KT08, kiểm tra quá trình gửi, xóa và xử lý yêu 
+cầu thực hành. 
+Đối với đăng ký hợp lệ, yêu cầu định kỳ và yêu cầu theo ngày cụ thể được ghi nhận 
+ở trạng thái chờ duyệt. Thông tin học phần, nhóm, sĩ số và thời gian được đối chiếu tại 
+trang chi tiết. Các trường hợp thiếu thông tin, khoảng tuần không hợp lệ hoặc ngày đăn g 
+ký chưa đủ thời gian được kiểm tra để xác định việc ngăn lưu dữ liệu sai. 
+
+=== PDF PAGE 32 ===
+24 
+ 
+Hình 3.9: Chi tiết yêu cầu thực hành theo ngày cụ thể sau khi đăng ký 
+ 
+Hình 3.10: Chi tiết yêu cầu thực hành định kỳ sau khi đăng ký 
+
+=== PDF PAGE 33 ===
+25 
+Đối với thao tác xóa, yêu cầu cá nhân còn chờ duyệt được xóa khỏi danh sách. Các 
+yêu cầu không thuộc người dùng hoặc không còn chờ duyệt cần được kiểm tra để xác nhận 
+không thể xóa trái điều kiện. 
+Đối với xử lý yêu cầu, yêu cầu được chấp thuận chuyển sang trạng thái chờ xếp lịch. 
+Yêu cầu bị từ chối được lưu kèm lý do và hiển thị cho giảng viên tra cứu. 
+ 
+Hình 3.11: Chi tiết yêu cầu bị từ chối và lý do xử lý 
+3.2.4. Nhóm bố trí và tra cứu lịch 
+Nhóm kiểm thử gồm KT09, KT10 và KT11, tập trung vào điều kiện bố trí phòng, 
+thay đổi lịch và phạm vi hiển thị. 
+Khi bố trí yêu cầu vào phòng đáp ứng điều kiện, lịch được lưu tại vị trí đã chọn. Sau 
+khi tải lại trang, thông tin phòng, tuần, thứ và buổi được đối chiếu để xác nhận kết quả. 
+ 
+Hình 3.12: Lịch thực hành sau khi bố trí và lưu thành công 
+
+=== PDF PAGE 34 ===
+26 
+Lịch đã lưu tiếp tục được đối chiếu trên lịch chung, lịch giảng viên và lịch cán bộ. 
+Việc kiểm tra sử dụng cùng tuần để xác định tính thống nhất của thời gian và phạm vi dữ 
+liệu hiển thị. 
+3.2.5. Nhóm báo cáo tình trạng 
+Nhóm kiểm thử gồm KT12 và KT13, kiểm tra việc lưu báo cáo, cập nhật trạng thái 
+và giới hạn phạm vi thao tác. 
+Cán bộ gửi báo cáo phòng và báo cáo máy tính thuộc phạm vi được phân công. Sau 
+khi gửi, nội dung báo cáo và trạng thái được kiểm tra lại. Đối với nhiều máy tính, kiểm tra 
+cả chế độ nhập chung và riêng để đối chiếu diễn giải, trạng thái theo từng mã máy. 
+ 
+Hình 3.13: Kết quả gửi báo cáo và cập nhật tình trạng phòng thực hành 
+
+=== PDF PAGE 35 ===
+27 
+ 
+Hình 3.14: Kết quả gửi báo cáo và cập nhật tình trạng máy tính 
+Sau đó, đăng nhập bằng tài khoản quản trị viên để xem báo cáo, đối chiếu người gửi, 
+phòng, ngày gửi, danh sách máy và nội dung. 
+ 
+Hình 3.15: Chi tiết báo cáo tình trạng tại giao diện quản trị viên 
+ 
+ 
+
+=== PDF PAGE 36 ===
+28 
+CHƯƠNG 4. KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN 
+4.1. Kết luận 
+Đề tài “Quản lý công tác thực hành tin học tại Trường Công nghệ Thông tin và Truyền 
+thông” đã xây dựng ứng dụng web hỗ trợ quản lý cơ sở vật chất phòng máy và tổ chức lịch 
+thực hành. Hệ thống phục vụ ba nhóm người dùng chính gồm quản trị viên, giảng viên v à 
+cán bộ phụ trách phòng, với các chức năng phù hợp với nhiệm vụ của từng vai trò. 
+Về phân tích và thiết kế, đề tài đã xác định các yêu cầu nghiệp vụ, xây dựng mô hình 
+use case và mô hình dữ liệu mức quan niệm, từ đó tổ chức cơ sở dữ liệu quan hệ phục vụ 
+cài đặt. Ứng dụng được triển khai bằng Python và FastAPI, kết hợp Jinja2 để kết xuất giao 
+diện và PostgreSQL để lưu trữ dữ liệu. 
+Hệ thống đã triển khai các chức năng quản lý phòng, máy tính, cấu hình, phần mềm 
+và học phần; quản lý tài khoản và phân công cán bộ phụ trách phòng. Giảng viên có thể 
+đăng ký nhu cầu thực hành định kỳ hoặc theo ngày cụ thể, theo dõi trạng thái xử lý và tra  
+cứu lịch cá nhân. Quản trị viên tiếp nhận, chấp thuận hoặc từ chối yêu cầu, bố trí và điều 
+chỉnh lịch dựa trên điều kiện của phòng. Cán bộ có thể theo dõi các phòng được phân công, 
+gửi báo cáo và cập nhật tình trạng phòng, máy tính. 
+Việc tổ chức dữ liệu tập trung giúp liên kết thông tin đăng ký, lịch sử dụng phòng và 
+tình trạng cơ sở vật chất. Các màn hình tra cứu theo vai trò hỗ trợ người dùng tiếp cận 
+thông tin liên quan đến công việc của mình. Kết quả kiểm thử được trình bày trong Chương 
+3 là cơ sở đánh giá mức độ đáp ứng của các chức năng đã triển khai. 
+Bên cạnh những nội dung đã thực hiện, quy trình thay đổi yêu cầu vẫn còn giới hạn. 
+Giảng viên hiện có thể xóa yêu cầu cá nhân còn chờ duyệt, nhưng chưa có chức năng sửa 
+yêu cầu hoặc gửi đề nghị đổi, hủy lịch đã được chấp thuận. Việc bố trí lịch cũng cần quản 
+trị viên lựa chọn và thao tác trực tiếp; hệ thống chưa tự động đề xuất phương án phòng 
+hoặc lịch phù hợp. 
+4.2. Hướng phát triển 
+4.2.1. Mở rộng quy trình thay đổi yêu cầu 
+Hệ thống có thể bổ sung chức năng sửa yêu cầu theo trạng thái cho phép, giúp giảng 
+viên điều chỉnh thông tin đăng ký khi nhu cầu thực hành thay đổi. Đối với yêu cầu đã được 
+chấp thuận hoặc đã bố trí phòng, giảng viên có thể gửi đề nghị đổi hoặc hủy lịch để  quản 
+trị viên xem xét. 
+Quá trình thay đổi cần xác định rõ điều kiện thực hiện, người có quyền xử lý và ảnh 
+hưởng đến lịch hiện có. Chỉ sau khi được chấp thuận, thông tin lịch mới được cập nhật. 
+Đồng thời, hệ thống lưu lịch sử gồm nội dung thay đổi, lý do, người thực hiện và thời điểm 
+xử lý để hỗ trợ tra cứu. 
+=== PDF PAGE 37 ===
+29 
+4.2.2. Hỗ trợ đề xuất phòng và xếp lịch 
+Hệ thống có thể phát triển chức năng gợi ý phòng dựa trên thời gian còn trống, số 
+lượng máy và phần mềm phục vụ học phần. Các phòng đáp ứng điều kiện được tổng hợp 
+để quản trị viên lựa chọn, giảm thao tác tìm kiếm và đối chiếu thông tin. 
+Trên cơ sở đó, có thể nghiên cứu chức năng hỗ trợ xếp lịch tự động cho nhiều yêu 
+cầu. Phương án đề xuất cần đáp ứng các ràng buộc về thời gian, phòng, thiết bị và lịch 
+giảng viên. Quản trị viên được xem trước, điều chỉnh và xác nhận phương án trước khi lưu 
+chính thức. 
+ 
+ 
+ 
+=== PDF PAGE 38 ===
+30 
+TÀI LIỆU THAM KHẢO 
+ 
+ [1]  Trường Công nghệ Thông tin và Truyền thông, Đại học Cần Thơ, “ELCIT – 
+Website hỗ trợ dạy và học.” [Trực tuyến]. Địa chỉ: https://elcit.ctu.edu.vn/. Truy cập 
+ngày 10/11/2026. 
+[2]  Python Software Foundation, “Python 3 Documentation.” [Trực tuyến]. Địa chỉ:  
+https://docs.python.org/3/. 
+[3] FastAPI, “FastAPI Documentation.” [Trực tuyến]. Địa chỉ: 
+https://fastapi.tiangolo.com/. 
+[4] Pallets, “Jinja Documentation.” [Trực tuyến]. Địa chỉ: 
+https://jinja.palletsprojects.com/en/stable/. 
+[5]  The PostgreSQL Global Development Group, “PostgreSQL Documentation.” [Trực 
+tuyến]. Địa chỉ: https://www.postgresql.org/docs/. Truy cập ngày 01/12/2026. 
+[6]  Psycopg, “Psycopg – PostgreSQL Database Adapter for Python.” [Trực tuyến]. Địa 
+chỉ: https://www.psycopg.org/docs/. 
+[7] MDN Web Docs, “Web Technology for Developers.” [Trực tuyến]. Địa chỉ: 
+https://developer.mozilla.org/en-US/docs/Web. 
+[8]  StarUML, “StarUML Documentation.” [Trực tuyến]. Địa chỉ: 
+https://docs.staruml.io/. 
+ 
+ 
+ 
+ 
+=== PDF PAGE 39 ===
+31 
+PHỤ LỤC. ĐẶC TẢ CHI TIẾT CƠ SỞ DỮ LIỆU 
+Phụ lục trình bày cấu trúc các bảng dữ liệu của hệ thống quản lý công tác thực hành 
+tin học, gồm thuộc tính, kiểu dữ liệu, khả năng nhận giá trị NULL, khóa và các ràng buộc 
+liên quan. 
+Các ký hiệu sử dụng: 
+• PK: khóa chính. 
+• FK: khóa ngoại. 
+• UQ: ràng buộc duy nhất. 
+• NULL – Có: cột được phép nhận giá trị NULL. 
+• NULL – Không: cột bắt buộc có giá trị. 
+• Tự sinh: giá trị được tạo bằng sequence hoặc cơ chế identity của PostgreSQL. 
+A. Nhóm quản lý cơ sở vật chất 
+A.1 Bảng CAU_HINH 
+Lưu thông số cấu hình dùng chung cho các máy tính trong phòng. 
+Bảng PL.1: Đặc tả bảng CAU_HINH 
+Thuộc tính Kiểu dữ liệu NULL Khóa, mặc định Ý nghĩa 
+MaCauHinh INTEGER Không PK, tự sinh Mã cấu hình 
+CPU VARCHAR(100) Có — Thông tin bộ xử lý 
+RAM VARCHAR(50) Có — Thông tin bộ nhớ 
+RAM 
+OCung VARCHAR(100) Có — Thông tin ổ cứng 
+CardManHinh VARCHAR(100) Có — Thông tin card màn 
+hình 
+A.2 Bảng PHONG 
+Lưu thông tin phòng thực hành, cấu hình và cán bộ phụ trách. 
+Bảng PL.2: Đặc tả bảng PHONG 
+Thuộc tính Kiểu dữ liệu NULL Khóa, mặc định Ý nghĩa 
+MaPhong INTEGER Không PK, tự sinh Mã phòng 
+TenPhong VARCHAR(100) Không — Tên phòng 
+TinhTrangPhong INTEGER Không Mặc định 1 Tình trạng hoạt 
+động 
+MaCauHinh INTEGER Không FK Cấu hình của phòng 
+=== PDF PAGE 40 ===
+32 
+Thuộc tính Kiểu dữ liệu NULL Khóa, mặc định Ý nghĩa 
+MaNguoiQuanLy INTEGER Có FK Cán bộ phụ trách 
+phòng 
+Các ràng buộc: 
+• MaCauHinh tham chiếu CAU_HINH(MaCauHinh). 
+• MaNguoiQuanLy tham chiếu NGUOI_DUNG(MaNguoiDung). 
+• TinhTrangPhong chỉ nhận các giá trị -1, 0, 1, tương ứng ngừng hoạt động, bảo 
+trì và đang hoạt động. 
+Tổng số máy không được lưu thành cột riêng mà được tính từ danh sách máy tính 
+thuộc phòng. 
+A.3 Bảng MAY_TINH 
+Lưu thông tin định danh, tình trạng và phòng chứa máy tính. 
+Bảng PL.3. Đặc tả bảng MAY_TINH 
+Thuộc tính Kiểu dữ liệu NULL Khóa, mặc định Ý nghĩa 
+MaMayTinh VARCHAR(50) Không PK, có mặc định từ 
+sequence 
+Mã máy tính 
+TinhTrangMay INTEGER Có — Tình trạng máy 
+tính 
+MaPhong INTEGER Không FK Phòng chứa máy 
+MaPhong tham chiếu PHONG(MaPhong). 
+Trong ứng dụng, tình trạng máy được sử dụng theo quy ước:  
+• 0 – hư hỏng  
+• 1 – đang hoạt động  
+• 2 – đang sửa chữa 
+• 3 - đang bảo trì.  
+A.4 Bảng PHAN_MEM 
+Lưu thông tin phần mềm phục vụ thực hành. 
+Bảng PL.4: Đặc tả bảng PHAN_MEM 
+Thuộc tính Kiểu dữ liệu NULL Khóa, mặc định Ý nghĩa 
+MaPhanMem INTEGER Không PK, tự sinh Mã phần mềm 
+TenPhanMem VARCHAR(100) Không — Tên phần mềm 
+PhienBan VARCHAR(50) Có — Phiên bản 
+NhaPhatHanh VARCHAR(100) Có — Nhà phát hành 
+=== PDF PAGE 41 ===
+33 
+Thuộc tính Kiểu dữ liệu NULL Khóa, mặc định Ý nghĩa 
+AnhPhanMem VARCHAR(255) Có — Đường dẫn hình ảnh 
+phần mềm 
+A.5 Bảng CAU_HINH_PHAN_MEM 
+Biểu diễn quan hệ giữa cấu hình và phần mềm tương thích. 
+Bảng PL.5: Đặc tả bảng CAU_HINH_PHAN_MEM 
+Thuộc tính Kiểu dữ liệu NULL Khóa Ý nghĩa 
+MaCauHinh INTEGER Không PK, FK Mã cấu hình 
+MaPhanMem INTEGER Không PK, FK Mã phần mềm 
+Các ràng buộc: 
+• Khóa chính ghép: (MaCauHinh, MaPhanMem). 
+• MaCauHinh tham chiếu CAU_HINH(MaCauHinh). 
+• MaPhanMem tham chiếu PHAN_MEM(MaPhanMem). 
+• Hai khóa ngoại được khai báo ON DELETE CASCADE. 
+B. Nhóm người dùng và phân quyền 
+B.1 Bảng TAI_KHOAN_DANG_NHAP 
+Lưu thông tin đăng nhập và trạng thái tài khoản. 
+Bảng PL.6: Đặc tả bảng TAI_KHOAN_DANG_NHAP 
+Thuộc tính Kiểu dữ liệu NULL Khóa, mặc định Ý nghĩa 
+MaTaiKhoan INTEGER Không PK, tự sinh Mã tài khoản 
+TenDangNhap VARCHAR(50) Không UQ Tên đăng nhập 
+MatKhau VARCHAR(255) Không — Chuỗi lưu mật khẩu; 
+mật khẩu mới được 
+băm trong ứng dụng 
+AnhDaiDien VARCHAR(255) Có Có đường dẫn 
+ảnh mặc định 
+Ảnh đại diện 
+TrangThai INTEGER Có Mặc định 1 Trạng thái tài khoản 
+Ứng dụng sử dụng TrangThai = 1 cho tài khoản hoạt động và TrangThai = 0 cho tài 
+khoản bị khóa. 
+B.2 Bảng NGUOI_DUNG 
+Lưu hồ sơ người dùng và các thông tin liên quan đến vai trò. 
+ 
+=== PDF PAGE 42 ===
+34 
+Bảng PL.7: Đặc tả bảng NGUOI_DUNG 
+Thuộc tính Kiểu dữ liệu NULL Khóa, mặc định Ý nghĩa 
+MaNguoiDung INTEGER Không PK, tự sinh Mã người dùng 
+MaTaiKhoan INTEGER Không FK, UQ Tài khoản tương ứng 
+MaVaiTro INTEGER Không FK Vai trò người dùng 
+TenNguoiDung VARCHAR(100) Không — Họ tên 
+SoDienThoai VARCHAR(20) Có — Số điện thoại 
+Email VARCHAR(100) Có — Địa chỉ email 
+GioiTinh INTEGER Có CHECK Giới tính 
+NgaySinh DATE Có — Ngày sinh 
+MaHocVi INTEGER Không FK, mặc định 0 Mã học vị 
+MaHocHam INTEGER Không FK, mặc định 0 Mã học hàm 
+Các ràng buộc: 
+• MaTaiKhoan tham chiếu TAI_KHOAN_DANG_NHAP(MaTaiKhoan) và có 
+giá trị duy nhất. 
+• MaVaiTro tham chiếu VAI_TRO(MaVaiTro). 
+• MaHocVi tham chiếu HOC_VI(MaHocVi). 
+• MaHocHam tham chiếu HOC_HAM(MaHocHam). 
+• GioiTinh chỉ nhận 0 hoặc 1 khi có giá trị; ứng dụng quy ước 0 – nữ, 1 – nam. 
+B.3 Bảng VAI_TRO 
+Lưu danh mục vai trò của người dùng. 
+Bảng PL.8: Đặc tả bảng VAI_TRO 
+Thuộc tính Kiểu dữ liệu NULL Khóa Ý nghĩa 
+MaVaiTro INTEGER Không PK Mã vai trò 
+TenVaiTro TEXT Không UQ Tên vai trò 
+Các vai trò hiện có: 0 – cán bộ, 1 – giảng viên, 2 – quản trị viên. 
+B.4 Bảng QUYEN 
+Lưu danh mục quyền sử dụng chức năng. 
+Bảng PL.9: Đặc tả bảng QUYEN 
+Thuộc tính Kiểu dữ liệu NULL Khóa, mặc định Ý nghĩa 
+MaQuyen INTEGER Không PK, tự sinh Mã quyền 
+TenQuyen TEXT Không UQ Tên định danh quyền 
+=== PDF PAGE 43 ===
+35 
+Thuộc tính Kiểu dữ liệu NULL Khóa, mặc định Ý nghĩa 
+MoTa TEXT Có — Nội dung mô tả quyền 
+B.5 Bảng VAI_TRO_QUYEN 
+Lưu các quyền được cấp cho từng vai trò. 
+Bảng PL.10: Đặc tả bảng VAI_TRO_QUYEN 
+Thuộc tính Kiểu dữ liệu NULL Khóa Ý nghĩa 
+MaVaiTro INTEGER Không PK, FK Vai trò được cấp quyền 
+MaQuyen INTEGER Không PK, FK Quyền được cấp 
+Các ràng buộc: 
+• Khóa chính ghép: (MaVaiTro, MaQuyen). 
+• MaVaiTro tham chiếu VAI_TRO(MaVaiTro). 
+• MaQuyen tham chiếu QUYEN(MaQuyen). 
+B.6 Bảng HOC_HAM 
+Lưu danh mục học hàm. 
+Bảng PL.11: Đặc tả bảng HOC_HAM 
+Thuộc tính Kiểu dữ liệu NULL Khóa, mặc định Ý nghĩa 
+MaHocHam INTEGER Không PK, tự sinh Mã học hàm 
+TenHocHam VARCHAR(100) Không UQ Tên học hàm 
+TenVietTat VARCHAR(20) Có — Tên viết tắt 
+B.7 Bảng HOC_VI 
+Lưu danh mục học vị. 
+Bảng PL.12: Đặc tả bảng HOC_VI 
+Thuộc tính Kiểu dữ liệu NULL Khóa, mặc định Ý nghĩa 
+MaHocVi INTEGER Không PK, tự sinh Mã học vị 
+TenHocVi VARCHAR(100) Không UQ Tên học vị 
+TenVietTat VARCHAR(20) Có — Tên viết tắt 
+B.8 Bảng THIET_LAP_TAI_KHOAN 
+Lưu thông tin xác thực liên kết thiết lập mật khẩu. 
+Bảng PL.13: Đặc tả bảng THIET_LAP_TAI_KHOAN 
+=== PDF PAGE 44 ===
+36 
+Thuộc tính Kiểu dữ liệu NULL Khóa, mặc định Ý nghĩa 
+MaTaiKhoan INTEGER Không FK, UQ Tài khoản 
+cần thiết lập 
+TokenHash VARCHAR(255) Không PK Mã băm của 
+token 
+HetHan TIMESTAMP WITHOUT 
+TIME ZONE 
+Không — Thời điểm 
+hết hạn 
+DaSuDung BOOLEAN Không Mặc định FALSE Liên kết đã 
+được sử 
+dụng hay 
+chưa 
+MaTaiKhoan tham chiếu TAI_KHOAN_DANG_NHAP(MaTaiKhoan) với ON 
+DELETE CASCADE. Ràng buộc duy nhất trên MaTaiKhoan bảo đảm mỗi tài khoản có 
+tối đa một bản ghi thiết lập tại một thời điểm. 
+C. Nhóm học phần và thời gian tổ chức thực hành 
+C.1 Bảng HOC_PHAN 
+Lưu danh mục học phần và thông tin phục vụ sắp xếp danh sách. 
+Bảng PL.14: Đặc tả bảng HOC_PHAN 
+Thuộc tính Kiểu dữ liệu NULL Khóa, mặc định Ý nghĩa 
+MaHocPhan VARCHAR(50) Không PK Mã học phần 
+TenHocPhan VARCHAR(100) Không — Tên học phần 
+ThuTuTao BIGINT Không Tự sinh Thứ tự tạo phục vụ sắp 
+xếp 
+Ngoài khóa chính, bảng có chỉ mục duy nhất trên biểu thức 
+UPPER(BTRIM(MaHocPhan)), ngăn mã trùng nhau sau khi bỏ khoảng trắng đầu, cuối và 
+chuyển thành chữ hoa. 
+C.2 Bảng HOC_PHAN_PHAN_MEM 
+Lưu các phần mềm phục vụ từng học phần. 
+Bảng PL.15: Đặc tả bảng HOC_PHAN_PHAN_MEM 
+Thuộc tính Kiểu dữ liệu NULL Khóa Ý nghĩa 
+MaHocPhan VARCHAR(50) Không PK, FK Mã học phần 
+MaPhanMem INTEGER Không PK, FK Mã phần mềm 
+Các ràng buộc: 
+=== PDF PAGE 45 ===
+37 
+• Khóa chính ghép: (MaHocPhan, MaPhanMem). 
+• MaHocPhan tham chiếu HOC_PHAN(MaHocPhan). 
+• MaPhanMem tham chiếu PHAN_MEM(MaPhanMem). 
+C.3 Bảng NHOM 
+Lưu danh mục nhóm học phần. 
+Bảng PL.16. Đặc tả bảng NHOM 
+Thuộc tính Kiểu dữ liệu NULL Khóa, mặc định Ý nghĩa 
+MaNhom INTEGER Không PK, tự sinh Mã nhóm 
+TenNhom VARCHAR(100) Không — Tên nhóm 
+C.4 Bảng HOC_KY 
+Lưu thông tin học kỳ và khoảng thời gian tương ứng. 
+Bảng PL.17: Đặc tả bảng HOC_KY 
+Thuộc tính Kiểu dữ liệu NULL Khóa, mặc định Ý nghĩa 
+MaHocKy INTEGER Không PK, tự sinh Mã học kỳ 
+TenHocKy VARCHAR(50) Không — Tên học kỳ 
+NgayBatDau DATE Không — Ngày bắt đầu 
+NgayKetThuc DATE Không — Ngày kết thúc 
+NamHoc VARCHAR(20) Không — Năm học 
+C.5 Bảng TUAN_HOC 
+Lưu các tuần thuộc học kỳ. 
+Bảng PL.18: Đặc tả bảng TUAN_HOC 
+Thuộc tính Kiểu dữ liệu NULL Khóa, mặc định Ý nghĩa 
+MaTuanHoc INTEGER Không PK, tự sinh Mã tuần học 
+TenTuanHoc INTEGER Không — Số thứ tự tuần 
+NgayBatDau DATE Không — Ngày bắt đầu tuần 
+NgayKetThuc DATE Không — Ngày kết thúc tuần 
+MaHocKy INTEGER Không FK Học kỳ chứa tuần 
+MaHocKy tham chiếu HOC_KY(MaHocKy) với ON DELETE CASCADE. 
+C.6 Bảng LOP_HOC_PHAN 
+Lưu thông tin lớp học phần gắn với giảng viên, nhóm và học kỳ. 
+Bảng PL.19: Đặc tả bảng LOP_HOC_PHAN 
+=== PDF PAGE 46 ===
+38 
+Thuộc tính Kiểu dữ liệu NULL Khóa, mặc định Ý nghĩa 
+MaLopHocPhan INTEGER Không PK, tự sinh Mã lớp học phần 
+MaHocPhan VARCHAR(50) Không FK Học phần tương ứng 
+MaHocKy INTEGER Không FK Học kỳ tổ chức 
+MaGiangVien INTEGER Không FK Giảng viên phụ trách 
+SiSo INTEGER Có CHECK Sĩ số lớp 
+MaNhom INTEGER Không — Mã nhóm học phần 
+Các ràng buộc: 
+• MaHocPhan tham chiếu HOC_PHAN(MaHocPhan). 
+• MaHocKy tham chiếu HOC_KY(MaHocKy). 
+• MaGiangVien tham chiếu NGUOI_DUNG(MaNguoiDung). 
+• SiSo > 0 khi có giá trị. 
+MaNhom được sử dụng để liên kết với bảng NHOM trong các truy vấn và được kiểm 
+tra khi tạo yêu cầu; cơ sở dữ liệu hiện chưa khai báo khóa ngoại cho cột này. 
+C.7 Bảng THU 
+Lưu danh mục thứ trong tuần. 
+Bảng PL.20: Đặc tả bảng THU 
+Thuộc tính Kiểu dữ liệu NULL Khóa Ý nghĩa 
+MaThu INTEGER Không PK, CHECK Mã thứ 
+Thu TEXT Không UQ Tên thứ 
+MaThu nằm trong khoảng từ 2 đến 8, tương ứng thứ Hai đến Chủ nhật. 
+C.8 Bảng BUOI 
+Lưu danh mục buổi thực hành. 
+Bảng PL.21: Đặc tả bảng BUOI 
+Thuộc tính Kiểu dữ liệu NULL Khóa Ý nghĩa 
+MaBuoi INTEGER Không PK Mã buổi 
+TenBuoi TEXT Không UQ Tên buổi 
+C.9 Bảng TRANG_THAI 
+Lưu danh mục trạng thái phục vụ xử lý dữ liệu. 
+ 
+ 
+=== PDF PAGE 47 ===
+39 
+Bảng PL.22: Đặc tả bảng TRANG_THAI 
+Thuộc tính Kiểu dữ liệu NULL Khóa Ý nghĩa 
+MaTrangThai INTEGER Không PK Mã trạng thái 
+TenTrangThai TEXT Không UQ Tên trạng thái 
+DienGiai TEXT Có — Diễn giải trạng thái 
+D. Nhóm quản lý yêu cầu và lịch thực hành 
+D.1 Bảng LICH_THUC_HANH 
+Lưu từng lần thực hành cùng thông tin yêu cầu, trạng thái xử lý và phòng được bố trí. 
+Bảng PL.23: Đặc tả bảng LICH_THUC_HANH 
+Thuộc tính Kiểu dữ liệu NULL Khóa, mặc định Ý nghĩa 
+MaLichThucHanh INTEGER Không PK, tự sinh Mã bản ghi lịch 
+MaLopHocPhan INTEGER Có FK Lớp học phần liên 
+quan 
+LoaiYeuCau TEXT Không CHECK Loại yêu cầu 
+MaTuanHoc INTEGER Không FK Tuần thực hành 
+MaThu INTEGER Không FK Thứ thực hành 
+MaBuoi INTEGER Không FK Buổi thực hành 
+MaPhong INTEGER Có FK Phòng được bố trí 
+MaTrangThai INTEGER Không FK, mặc định 0 Trạng thái xử lý 
+NgayThucHanh DATE Có — Ngày cụ thể đối 
+với đăng ký theo 
+ngày 
+NgayYeuCau DATE Có Mặc định 
+CURRENT_DATE 
+Ngày gửi yêu cầu 
+GhiChu TEXT Có — Ghi chú của yêu 
+cầu 
+LyDo TEXT Có — Lý do xử lý, sử 
+dụng khi từ chối 
+Các khóa ngoại: 
+• MaLopHocPhan tham chiếu LOP_HOC_PHAN(MaLopHocPhan). 
+• MaTuanHoc tham chiếu TUAN_HOC(MaTuanHoc). 
+• MaThu tham chiếu THU(MaThu). 
+• MaBuoi tham chiếu BUOI(MaBuoi). 
+=== PDF PAGE 48 ===
+40 
+• MaPhong tham chiếu PHONG(MaPhong). 
+• MaTrangThai tham chiếu TRANG_THAI(MaTrangThai). 
+Các ràng buộc bổ sung: 
+• LoaiYeuCau chỉ nhận thuc_hanh hoặc khac. 
+• Khi LoaiYeuCau = 'thuc_hanh', MaLopHocPhan phải có giá trị. 
+• Khi MaTrangThai = 2, MaPhong phải có giá trị. 
+• Chỉ mục duy nhất trên (MaPhong, MaTuanHoc, MaThu, MaBuoi) áp dụng cho 
+bản ghi có MaTrangThai = 2, ngăn trùng lịch phòng đã xếp. 
+Đối với yêu cầu định kỳ, mỗi tổ hợp tuần và thứ được lưu thành một bản ghi riêng. 
+Các bản ghi chưa được bố trí có thể chưa có phòng. 
+E. Nhóm báo cáo và thông báo 
+E.1 Bảng BAO_CAO_TINH_TRANG 
+Lưu nội dung báo cáo về phòng hoặc các máy tính trong phòng. 
+Bảng PL.24: Đặc tả bảng BAO_CAO_TINH_TRANG 
+Thuộc tính Kiểu dữ liệu NULL Khóa, mặc định Ý nghĩa 
+MaBaoCao INTEGER Không PK, tự sinh Mã báo cáo 
+TinhTrangCuThe TEXT Không — Nội dung báo 
+cáo 
+MaPhong INTEGER Không FK Phòng được báo 
+cáo 
+NgayGui DATE Có Mặc định 
+CURRENT_DATE 
+Ngày gửi 
+MaNguoiDung INTEGER Không FK Người gửi báo 
+cáo 
+Các khóa ngoại: 
+• MaPhong tham chiếu PHONG(MaPhong). 
+• MaNguoiDung tham chiếu NGUOI_DUNG(MaNguoiDung). 
+E.2 Bảng TINH_TRANG_MAY_TINH 
+Lưu diễn giải cho từng máy tính thuộc báo cáo. 
+Bảng PL.25: Đặc tả bảng TINH_TRANG_MAY_TINH 
+Thuộc tính Kiểu dữ liệu NULL Khóa Ý nghĩa 
+MaBaoCao INTEGER Không PK, FK Báo cáo liên quan 
+MaMayTinh VARCHAR(50) Không PK, FK Máy tính được báo cáo 
+=== PDF PAGE 49 ===
+41 
+Thuộc tính Kiểu dữ liệu NULL Khóa Ý nghĩa 
+DienGiai TEXT Không — Diễn giải tình trạng máy 
+Các ràng buộc: 
+• Khóa chính ghép: (MaBaoCao, MaMayTinh). 
+• MaBaoCao tham chi ếu BAO_CAO_TINH_TRANG(MaBaoCao) v ới ON 
+DELETE CASCADE. 
+• MaMayTinh tham chiếu MAY_TINH(MaMayTinh). 
+Bảng lưu diễn giải theo từng máy; trạng thái hiện tại của máy được lưu tại 
+MAY_TINH.TinhTrangMay. 
+E.3 Bảng THONG_BAO 
+Lưu thông báo dành cho từng tài khoản. 
+Bảng PL.26: Đặc tả bảng THONG_BAO 
+Thuộc tính Kiểu dữ liệu NULL Khóa, mặc định Ý nghĩa 
+MaThongBao INTEGER Không PK, tự sinh Mã thông báo 
+MaTaiKhoan INTEGER Không FK Tài khoản 
+nhận 
+LoaiThongBao VARCHAR(50) Không — Loại thông 
+báo 
+DaXem BOOLEAN Không Mặc định FALSE Trạng thái đã 
+xem 
+NgayTao TIMESTAMP 
+WITHOUT 
+TIME ZONE 
+Không Mặc định 
+CURRENT_TIMESTAMP 
+Thời điểm 
+tạo 
+MaDoiTuong INTEGER Có — Mã đối tượng 
+liên quan 
+theo loại 
+thông báo 
+MaTaiKhoan tham chiếu TAI_KHOAN_DANG_NHAP(MaTaiKhoan). 
+MaDoiTuong hiện không được khai báo là khóa ngoại. Ứng dụng xác định đối tượng 
+liên quan dựa trên loại thông báo. 
+Bảng có chỉ mục trên (MaTaiKhoan, LoaiThongBao) cho các bản ghi chưa xem, hỗ 
+trợ truy vấn thông báo mới theo tài khoản. 

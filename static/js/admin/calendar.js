@@ -2,6 +2,17 @@ const weeks = JSON.parse(document.getElementById("weeks-data").textContent);
 const scheduledRequests = JSON.parse(
   document.getElementById("scheduled-data").textContent,
 );
+const reportImpact = JSON.parse(document.getElementById("report-impact-data")?.textContent || "null");
+const affectedSchedules = new Map((reportImpact?.schedules || []).map(item => [String(item.scheduleId), item]));
+
+function isReportAffectedSchedule(schedule, weekId, day) {
+  const affected = affectedSchedules.get(String(schedule.requiredId));
+  return Boolean(affected && affected.date > reportImpact.today &&
+    Number(affected.roomId) === Number(schedule.roomId) &&
+    Number(affected.weekId) === Number(weekId) &&
+    Number(affected.day) === Number(day) &&
+    Number(affected.session) === Number(schedule.session));
+}
 
 let temporarySchedules = [];
 let isEditing = false;
@@ -199,6 +210,7 @@ function renderScheduledRequests() {
   // Xóa lịch đang hiển thị trước khi vẽ lại
   document.querySelectorAll(".schedule-cell").forEach((cell) => {
     cell.innerHTML = "";
+    cell.classList.remove("report-impact-cell");
     delete cell.dataset.occupied;
     delete cell.dataset.requiredId;
   });
@@ -355,6 +367,14 @@ function renderScheduledRequests() {
         card.requiredItem = temporaryItem.requiredItem || null;
       }
 
+      if (isReportAffectedSchedule(schedule, currentWeek.id, day)) {
+        cell.classList.add("report-impact-cell");
+        card.classList.add("report-impact-item");
+        const warning = document.createElement("div");
+        warning.className = "schedule-impact-warning";
+        warning.textContent = "⚠️ Phòng hiện tại không còn phù hợp với yêu cầu.";
+        cell.appendChild(warning);
+      }
       cell.appendChild(card);
       cell.dataset.occupied = "true";
       cell.dataset.requiredId = schedule.requiredId;
@@ -447,6 +467,13 @@ currentIndex = findCurrentWeek();
 
 if (currentIndex === -1 && weeks.length > 0) {
   currentIndex = 0;
+}
+
+const reportTarget = reportImpact?.schedules?.[0];
+if (reportTarget) {
+  const targetIndex = weeks.findIndex(week => Number(week.id) === Number(reportTarget.weekId));
+  if (targetIndex >= 0) currentIndex = targetIndex;
+  currentSession = String(reportTarget.session);
 }
 
 // ================= CHỌN BUỔI =================
@@ -638,7 +665,7 @@ function validateScheduleDrop(cell, item, sourceCard = null) {
   if (!checkRoomSuitableJS(cell.closest("tr"), item)) {
     return {
       valid: false,
-      message: "Phòng không đáp ứng tình trạng, số máy hoặc phần mềm yêu cầu.",
+      message: "Phòng không đáp ứng tình trạng, số máy đang hoạt động hoặc phần mềm yêu cầu.",
     };
   }
   if (cell.dataset.occupied === "true") {
@@ -1189,8 +1216,6 @@ document.addEventListener("dragend", () => {
 
 // ================= AUTO SCROLL KHI KÉO =================
 
-const calendarTable = document.querySelector(".calendar-table");
-
 let autoScrollInterval = null;
 
 document.addEventListener("dragover", function (event) {
@@ -1199,16 +1224,15 @@ document.addEventListener("dragover", function (event) {
 
   if (
     !isDraggingCalendarItem ||
-    !calendarTable ||
-    calendarTable.scrollHeight <= calendarTable.clientHeight
+    !document.scrollingElement ||
+    document.scrollingElement.scrollHeight <= window.innerHeight
   ) {
     stopAutoScroll();
     return;
   }
 
-  const rect = calendarTable.getBoundingClientRect();
-  const visibleTop = Math.max(rect.top, 0);
-  const visibleBottom = Math.min(rect.bottom, window.innerHeight);
+  const visibleTop = 0;
+  const visibleBottom = window.innerHeight;
   const mouseY = event.clientY;
 
   const edgeSize = 80; // vung kich hoat ham
@@ -1221,11 +1245,11 @@ document.addEventListener("dragover", function (event) {
   if (
     mouseY > visibleBottom - edgeSize &&
     mouseY < visibleBottom &&
-    event.clientX >= rect.left &&
-    event.clientX <= rect.right
+    event.clientX >= 0 &&
+    event.clientX <= window.innerWidth
   ) {
     autoScrollInterval = setInterval(() => {
-      calendarTable.scrollTop += scrollSpeed;
+      window.scrollBy({ top: scrollSpeed, behavior: "instant" });
     }, 16);
   }
 
@@ -1233,11 +1257,11 @@ document.addEventListener("dragover", function (event) {
   else if (
     mouseY < visibleTop + edgeSize &&
     mouseY > visibleTop &&
-    event.clientX >= rect.left &&
-    event.clientX <= rect.right
+    event.clientX >= 0 &&
+    event.clientX <= window.innerWidth
   ) {
     autoScrollInterval = setInterval(() => {
-      calendarTable.scrollTop -= scrollSpeed;
+      window.scrollBy({ top: -scrollSpeed, behavior: "instant" });
     }, 16);
   }
 });
@@ -1334,3 +1358,9 @@ waitingItems.forEach((item) => {
   item.dataset.requestDate = item.dataset.date || "";
 });
 syncWaitingList();
+
+if (reportTarget) {
+  window.requestAnimationFrame?.(() => {
+    document.querySelector(".schedule-cell.report-impact-cell")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  });
+}

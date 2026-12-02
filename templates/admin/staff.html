@@ -44,7 +44,7 @@
     <!-- navbar -->
     <div class="navbar-container" id="navbarContainer">
       <div class="navbar-user-container">
-        <a href="">
+        <a href="/admin/profile" class="navbar-user">
           <div class="navbar-user-avt">
             <img src="{{avt}}" alt="" />
           </div>
@@ -119,12 +119,6 @@
             <div class="navbar-item-arrow">
               <i class="fa-solid fa-chevron-right"></i>
             </div>
-            {% if has_unread_reports %}
-            <span
-              class="notification-dot"
-              aria-label="Báo cáo mới chưa xem"
-            ></span>
-            {% endif %}
           </a>
         </div>
         <div class="navbar-item">
@@ -138,12 +132,6 @@
             <div class="navbar-item-arrow">
               <i class="fa-solid fa-chevron-right"></i>
             </div>
-            {% if has_unread_requests %}
-            <span
-              class="notification-dot"
-              aria-label="Yêu cầu mới chưa xem"
-            ></span>
-            {% endif %}
           </a>
         </div>
         <div class="navbar-item">
@@ -248,7 +236,7 @@
           <p class="assignment-hint"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Kéo thả cán bộ vào các phòng để phân công. Mỗi cán bộ có thể được phân công ở nhiều phòng. Bạn cũng có thể chọn cán bộ rồi chọn phòng.</p>
           {% if can_assign %}
           <div class="assignment-actions">
-            <button type="button" id="resetBtn"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Đặt lại</button>
+            <button type="button" id="resetBtn" data-confirm-discard><i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Đặt lại</button>
             <button type="submit" id="saveBtn"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Lưu thay đổi</button>
           </div>
           {% endif %}
@@ -279,6 +267,7 @@
       </div>
     </div>
 
+    <script src="/static/js/auth/confirm-discard.js?v=discard-1"></script>
     <script src="/static/js/admin/staff.js?v=room-assignments-1"></script>
     <script src="/static/js/auth/navbar.js?v=outside-close-2"></script>
     <script src="/static/js/auth/ui.js"></script>

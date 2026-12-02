@@ -13,7 +13,9 @@ import re, secrets, string, hashlib, os, hmac
 from datetime import datetime, date, timedelta
 
 from email_service import send_account_email
+from aiosmtplib.errors import SMTPAuthenticationError, SMTPConnectError, SMTPRecipientsRefused
 from database import get_connection
+from report_impact_service import get_report_schedule_impact
 from notification_service import (
     NOTIFICATION_TYPE_SCHEDULE,
     NOTIFICATION_TYPE_SCHEDULE_REQUEST,
@@ -28,7 +30,17 @@ from routers.authorization import has_permission
 
 router = APIRouter()
 
-templates = Jinja2Templates(directory="templates")
+def admin_notification_context(request: Request):
+    if request.session.get("role") != 2:
+        return {}
+    unread = get_unread_notification_types(request.session.get("accountId"))
+    return {
+        "has_unread_reports": NOTIFICATION_TYPE_STATUS_REPORT in unread,
+        "has_unread_requests": NOTIFICATION_TYPE_SCHEDULE_REQUEST in unread,
+    }
+
+
+templates = Jinja2Templates(directory="templates", context_processors=[admin_notification_context])
 
 
 # ====================================Trang chu========================
@@ -65,9 +77,6 @@ def show_admin(request: Request):
 
     user = get_user_by_id(request.session.get("accountId"))
     avt = request.session.get("avt")
-    unread_notifications = get_unread_notification_types(
-        request.session.get("accountId")
-    )
 
     return templates.TemplateResponse(
         request=request,
@@ -75,10 +84,6 @@ def show_admin(request: Request):
         context={
             "user": user,
             "avt": avt,
-            "has_unread_reports": NOTIFICATION_TYPE_STATUS_REPORT
-            in unread_notifications,
-            "has_unread_requests": NOTIFICATION_TYPE_SCHEDULE_REQUEST
-            in unread_notifications,
         },
     )
 
@@ -1401,47 +1406,63 @@ def add_room(
         and has_permission(request, "quan_ly_may_tinh")
     ):
         return RedirectResponse(url="/login", status_code=303)
+
+    room_name = room_name.strip()
+    try:
+        if not re.fullmatch(r"[0-9]+", room_name):
+            raise ValueError
+        room_id = int(room_name)
+        selected_config_id = int(config_id)
+        selected_staff_id = int(staff_id)
+        if not 1 <= room_id <= 2147483647 or min(selected_config_id, selected_staff_id) <= 0:
+            raise ValueError
+    except (TypeError, ValueError):
+        request.session["error"] = "Vui lòng nhập mã phòng là số nguyên dương và chọn đầy đủ cấu hình, cán bộ quản lý."
+        return RedirectResponse(url="/admin/room", status_code=303)
+    if not 1 <= machine_count <= 60:
+        request.session["error"] = "Số lượng máy tính phải từ 1 đến 60!"
+        return RedirectResponse(url="/admin/room", status_code=303)
+
     conn = get_connection()
     cursor = conn.cursor()
-
-    cursor.execute(
-        """
-            INSERT INTO PHONG
-            (TenPhong, MaNguoiQuanLy, MaCauHinh)
-            VALUES (%s, %s, %s)
-            RETURNING MaPhong
-        """,
-        (
-            room_name,
-            staff_id,
-            config_id,
-        ),
-    )
-
-    roomId = cursor.fetchone()[0]
-
-    if machine_count:
+    try:
+        cursor.execute("SELECT 1 FROM PHONG WHERE MaPhong = %s", (room_id,))
+        if cursor.fetchone():
+            conn.rollback()
+            request.session["error"] = f"Mã phòng {room_id} đã tồn tại. Không thể thêm."
+            return RedirectResponse(url="/admin/room", status_code=303)
+        cursor.execute(
+            """
+                INSERT INTO PHONG (MaPhong, TenPhong, MaNguoiQuanLy, MaCauHinh)
+                VALUES (%s, %s, %s, %s)
+                RETURNING MaPhong
+            """,
+            (room_id, room_name, selected_staff_id, selected_config_id),
+        )
+        created_room_id = cursor.fetchone()[0]
         for machine in range(1, machine_count + 1):
-            computerId = f"P{room_name}M{machine}"
-
             cursor.execute(
-                """
-                INSERT INTO MAY_TINH (MaMayTinh, MaPhong, TinhTrangMay)
-                VALUES (%s, %s, %s)
-                """,
-                (computerId, roomId, 0),
+                "INSERT INTO MAY_TINH (MaMayTinh, MaPhong, TinhTrangMay) VALUES (%s, %s, %s)",
+                (f"P{room_name}M{machine}", created_room_id, 1),
             )
-
-    conn.commit()
-    cursor.close()
-    conn.close()
-
-    request.session["success"] = "Thêm phòng thành công!"
-
-    return RedirectResponse(
-        url="room",
-        status_code=303,
-    )
+        conn.commit()
+        request.session["success"] = "Thêm phòng thành công!"
+    except UniqueViolation as exc:
+        conn.rollback()
+        if exc.diag.constraint_name == "phong_pkey":
+            request.session["error"] = f"Mã phòng {room_id} đã tồn tại. Không thể thêm."
+        else:
+            request.session["error"] = "Mã phòng hoặc mã máy tính đã tồn tại. Không thể thêm."
+    except ForeignKeyViolation:
+        conn.rollback()
+        request.session["error"] = "Cấu hình hoặc cán bộ được chọn không còn tồn tại. Vui lòng tải lại trang."
+    except DatabaseError:
+        conn.rollback()
+        request.session["error"] = "Không thể thêm phòng. Vui lòng thử lại."
+    finally:
+        cursor.close()
+        conn.close()
+    return RedirectResponse(url="/admin/room", status_code=303)
 
 
 @router.post("/admin/room/{room_id}/delete")
@@ -1923,6 +1944,10 @@ def get_accounts(per_page, offset, keyword, role, status):
                 ,nd.GioiTinh
                 ,nd.SoDienThoai
                 ,nd.Email
+                ,EXISTS (
+                    SELECT 1 FROM THIET_LAP_TAI_KHOAN tl
+                    WHERE tl.MaTaiKhoan = tk.MaTaiKhoan AND tl.DaSuDung = FALSE
+                ) AS CoTheGuiLaiMail
             FROM TAI_KHOAN_DANG_NHAP tk
             LEFT JOIN NGUOI_DUNG nd ON nd.MaTaiKhoan = tk.MaTaiKhoan
             LEFT JOIN VAI_TRO vt ON vt.MaVaiTro = nd.MaVaiTro
@@ -2037,6 +2062,7 @@ def show_admin_account(
             "error": error,
             "pending_account_id": pending_account_id,
             "account_created": account_created,
+            "can_send_account_email": has_permission(request, "gui_email_thiet_lap_tai_khoan"),
         },
     )
 
@@ -2147,8 +2173,20 @@ async def send_account_setup_email(
     request: Request,
     account_id: int,
 ):
+    return await deliver_account_setup_email(request, account_id, resend_only=False)
+
+
+@router.post("/admin/account/resend-email/{account_id}")
+async def resend_account_setup_email(request: Request, account_id: int):
+    return await deliver_account_setup_email(request, account_id, resend_only=True)
+
+
+async def deliver_account_setup_email(request: Request, account_id: int, *, resend_only: bool):
     if not has_permission(request, "gui_email_thiet_lap_tai_khoan"):
-        return RedirectResponse(url="/login", status_code=303)
+        return JSONResponse(
+            status_code=403,
+            content={"success": False, "message": "Bạn không có quyền gửi email thiết lập tài khoản."},
+        )
     conn = None
     cursor = None
 
@@ -2166,7 +2204,7 @@ async def send_account_setup_email(
             FROM TAI_KHOAN_DANG_NHAP tk
             LEFT JOIN NGUOI_DUNG nd 
                 ON nd.MaTaiKhoan = tk.MaTaiKhoan
-            LEFT JOIN VaiTro vt
+            LEFT JOIN VAI_TRO vt
                 ON vt.MaVaiTro = nd.MaVaiTro
             WHERE tk.MaTaiKhoan = %s
             """,
@@ -2177,13 +2215,19 @@ async def send_account_setup_email(
         if account is None:
             return JSONResponse(
                 {
-                    "error": False,
+                    "success": False,
                     "message": "Không tìm thấy tài khoản.",
                 },
                 status_code=404,
             )
 
         account_id_db, username, role, status, email = account
+        email = (email or "").strip()
+        if not email:
+            return JSONResponse(
+                status_code=400,
+                content={"success": False, "message": "Tài khoản chưa có địa chỉ email."},
+            )
 
         if status != 1:
             return JSONResponse(
@@ -2194,7 +2238,23 @@ async def send_account_setup_email(
                 status_code=400,
             )
 
-        # Tạo token và thời hạn 24 giờ
+        cursor.execute(
+            "SELECT DaSuDung FROM THIET_LAP_TAI_KHOAN WHERE MaTaiKhoan = %s FOR UPDATE",
+            (account_id_db,),
+        )
+        setup = cursor.fetchone()
+        if (resend_only and setup is None) or (setup is not None and setup[0] is not False):
+            conn.rollback()
+            return JSONResponse(
+                status_code=409,
+                content={
+                    "success": False,
+                    "canResend": False,
+                    "message": "Chỉ được gửi lại email khi liên kết thiết lập tài khoản chưa được sử dụng (DaSuDung = FALSE).",
+                },
+            )
+
+        # Gửi lại tạo liên kết mới, kể cả khi liên kết chưa dùng đã hết hạn.
         setup_token = generate_setup_token()
         token_hash = hash_setup_token(setup_token)
         expires_at = datetime.now() + timedelta(hours=24)
@@ -2209,6 +2269,8 @@ async def send_account_setup_email(
                 TokenHash = EXCLUDED.TokenHash,
                 HetHan = EXCLUDED.HetHan,
                 DaSuDung = FALSE
+            WHERE THIET_LAP_TAI_KHOAN.DaSuDung = FALSE
+            RETURNING MaTaiKhoan
             """,
             (
                 account_id_db,
@@ -2216,8 +2278,12 @@ async def send_account_setup_email(
                 expires_at,
             ),
         )
-        conn.commit()
-
+        if cursor.fetchone() is None:
+            conn.rollback()
+            return JSONResponse(
+                status_code=409,
+                content={"success": False, "canResend": False, "message": "Liên kết đã được sử dụng, không thể gửi lại email."},
+            )
         # Tạo liên kết thiết lập mật khẩu
         base_url = os.getenv(
             "APP_BASE_URL",
@@ -2231,6 +2297,7 @@ async def send_account_setup_email(
             username=username,
             setup_link=setup_link,
         )
+        conn.commit()
 
         return JSONResponse(
             {
@@ -2239,7 +2306,7 @@ async def send_account_setup_email(
             }
         )
 
-    except Exception:
+    except Exception as exc:
         if conn:
             conn.rollback()
 
@@ -2248,12 +2315,19 @@ async def send_account_setup_email(
 
         logging.exception("Lỗi gửi email thiết lập tài khoản")
 
+        if isinstance(exc, SMTPAuthenticationError):
+            message = "Máy chủ email từ chối đăng nhập. Vui lòng kiểm tra tài khoản và mật khẩu SMTP."
+        elif isinstance(exc, SMTPRecipientsRefused):
+            message = "Máy chủ email từ chối địa chỉ người nhận. Vui lòng kiểm tra email của tài khoản."
+        elif isinstance(exc, (SMTPConnectError, TimeoutError, OSError)):
+            message = "Không kết nối được máy chủ email. Vui lòng kiểm tra SMTP_HOST, SMTP_PORT và kết nối mạng."
+        else:
+            message = "Không gửi được email. Vui lòng kiểm tra cấu hình SMTP và nhật ký máy chủ."
+
         return JSONResponse(
             {
                 "success": False,
-                "message": (
-                    "Không gửi được email. " "Kiểm tra cấu hình SMTP và Terminal."
-                ),
+                "message": message,
             },
             status_code=500,
         )
@@ -2266,11 +2340,35 @@ async def send_account_setup_email(
 
 
 @router.get("/account/setup")
-def show_setup_password(request: Request, token: str):
+def show_setup_password(request: Request, token: str = ""):
+    token = token.strip()
+    error = None
+    if not token:
+        error = "Liên kết thiết lập mật khẩu không hợp lệ."
+    else:
+        conn = get_connection()
+        cursor = conn.cursor()
+        try:
+            cursor.execute(
+                "SELECT HetHan, DaSuDung FROM THIET_LAP_TAI_KHOAN WHERE TokenHash = %s",
+                (hash_setup_token(token),),
+            )
+            setup = cursor.fetchone()
+            if setup is None:
+                error = "Liên kết không hợp lệ hoặc đã được thay thế. Vui lòng yêu cầu quản trị viên gửi lại email."
+            elif setup[1] is not False:
+                error = "Liên kết này đã được sử dụng để thiết lập mật khẩu. Vui lòng đăng nhập vào tài khoản."
+            elif setup[0] <= datetime.now(setup[0].tzinfo):
+                error = "Liên kết đã hết hạn. Vui lòng yêu cầu quản trị viên gửi lại email."
+        finally:
+            cursor.close()
+            conn.close()
     return templates.TemplateResponse(
         request=request,
         name="admin/setup_password.html",
-        context={"token": token},
+        context={"token": "" if error else token, "error": error},
+        status_code=400 if error else 200,
+        headers={"Cache-Control": "no-store"},
     )
 
 
@@ -2286,36 +2384,8 @@ def setup_password(
             request=request,
             name="admin/setup_password.html",
             context={
-                "token": token,
+                "token": "",
                 "error": "Liên kết thiết lập mật khẩu không hợp lệ.",
-            },
-            status_code=400,
-        )
-
-    if password != confirm_password:
-        return templates.TemplateResponse(
-            request=request,
-            name="admin/setup_password.html",
-            context={
-                "token": token,
-                "error": "Mật khẩu xác nhận không khớp.",
-            },
-            status_code=400,
-        )
-
-    if (
-        len(password) < 8
-        or not re.search(r"[A-Z]", password)
-        or not re.search(r"[a-z]", password)
-        or not re.search(r"[0-9]", password)
-        or not re.search(r"[^A-Za-z0-9]", password)
-    ):
-        return templates.TemplateResponse(
-            request=request,
-            name="admin/setup_password.html",
-            context={
-                "token": token,
-                "error": "Mật khẩu cần có ít nhất 8 ký tự, gồm chữ hoa, chữ thường, chữ số và ký tự đặc biệt.",
             },
             status_code=400,
         )
@@ -2377,6 +2447,36 @@ def setup_password(
                 )
             account_id = setup["mataikhoan"]
 
+            if password != confirm_password:
+                conn.rollback()
+                return templates.TemplateResponse(
+                    request=request,
+                    name="admin/setup_password.html",
+                    context={
+                        "token": token,
+                        "error": "Mật khẩu xác nhận không khớp.",
+                    },
+                    status_code=400,
+                )
+        
+            if (
+                len(password) < 8
+                or not re.search(r"[A-Z]", password)
+                or not re.search(r"[a-z]", password)
+                or not re.search(r"[0-9]", password)
+                or not re.search(r"[^A-Za-z0-9]", password)
+            ):
+                conn.rollback()
+                return templates.TemplateResponse(
+                    request=request,
+                    name="admin/setup_password.html",
+                    context={
+                        "token": token,
+                        "error": "Mật khẩu cần có ít nhất 8 ký tự, gồm chữ hoa, chữ thường, chữ số và ký tự đặc biệt.",
+                    },
+                    status_code=400,
+                )
+        
             password_hashed = hash_password(password)
             cur.execute(
                 """
@@ -2542,7 +2642,8 @@ def account_detail(request: Request, account_id: int):
                     nd.SoDienThoai,
                     nd.Email,
                     hv.TenHocVi,
-                    hh.TenHocHam
+                    hh.TenHocHam,
+                    vt.MaVaiTro
                 FROM TAI_KHOAN_DANG_NHAP tk
                 LEFT JOIN NGUOI_DUNG nd ON nd.MaTaiKhoan = tk.MaTaiKhoan
                 LEFT JOIN VAI_TRO vt ON vt.MaVaiTro = nd.MaVaiTro
@@ -2571,6 +2672,7 @@ def account_detail(request: Request, account_id: int):
             "email": row[8],
             "degree": row[9],
             "title": row[10],
+            "role_id": int(row[11]),
         }
     finally:
         conn.close()
@@ -2743,6 +2845,7 @@ def get_required(
             )
             SELECT
                 gr.MaYeuCau AS "MaYeuCau",
+                gr.MaLopHocPhan AS "MaLopHocPhan",
                 gr.MaHocPhan AS "MaHocPhan",
                 gr.TenHocPhan AS "TenHocPhan",
                 gr.TenNhom AS "NhomHocPhan",
@@ -2779,9 +2882,18 @@ def get_required(
                 EXISTS (
                     SELECT 1
                     FROM THONG_BAO tb
+                    JOIN LICH_THUC_HANH notice_lth
+                      ON notice_lth.MaLichThucHanh = tb.MaDoiTuong
                     WHERE tb.MaTaiKhoan = %s
                       AND tb.LoaiThongBao = %s
-                      AND tb.MaDoiTuong = gr.MaYeuCau
+                      AND notice_lth.MaLopHocPhan = gr.MaLopHocPhan
+                      AND notice_lth.LoaiYeuCau = gr.LoaiYeuCau
+                      AND notice_lth.MaBuoi = gr.MaBuoi
+                      AND notice_lth.NgayYeuCau = gr.NgayYeuCau
+                      AND notice_lth.GhiChu IS NOT DISTINCT FROM gr.GhiChu
+                      AND (CASE WHEN notice_lth.LoaiYeuCau = 'khac'
+                                THEN notice_lth.NgayThucHanh END)
+                          IS NOT DISTINCT FROM gr.NgayThucHanh
                       AND tb.DaXem = FALSE
                 ) AS "ChuaXem"
             FROM grouped_requests gr
@@ -2955,12 +3067,40 @@ def mark_required_as_read(request: Request, required_id: int):
     ):
         return RedirectResponse(url="/login", status_code=303)
 
-    mark_notifications_read(
-        request.session.get("accountId"),
-        NOTIFICATION_TYPE_SCHEDULE_REQUEST,
-        required_id,
-    )
-    return {"success": True}
+    conn = get_connection()
+    cursor = conn.cursor()
+    try:
+        cursor.execute(
+            """
+                WITH target AS (
+                    SELECT MaLopHocPhan, LoaiYeuCau, MaBuoi, NgayYeuCau, GhiChu,
+                           CASE WHEN LoaiYeuCau = 'khac' THEN NgayThucHanh END AS NgayThucHanh
+                    FROM LICH_THUC_HANH WHERE MaLichThucHanh = %s
+                )
+                UPDATE THONG_BAO tb SET DaXem = TRUE
+                FROM LICH_THUC_HANH lth, target t
+                WHERE tb.MaTaiKhoan = %s
+                  AND tb.LoaiThongBao = %s AND tb.DaXem = FALSE
+                  AND tb.MaDoiTuong = lth.MaLichThucHanh
+                  AND lth.MaLopHocPhan = t.MaLopHocPhan
+                  AND lth.LoaiYeuCau = t.LoaiYeuCau
+                  AND lth.MaBuoi = t.MaBuoi
+                  AND lth.NgayYeuCau = t.NgayYeuCau
+                  AND lth.GhiChu IS NOT DISTINCT FROM t.GhiChu
+                  AND (CASE WHEN lth.LoaiYeuCau = 'khac' THEN lth.NgayThucHanh END)
+                      IS NOT DISTINCT FROM t.NgayThucHanh
+            """,
+            (required_id, request.session.get("accountId"), NOTIFICATION_TYPE_SCHEDULE_REQUEST),
+        )
+        conn.commit()
+        unread = get_unread_notification_types(request.session.get("accountId"))
+        return {"success": True, "hasUnreadRequests": NOTIFICATION_TYPE_SCHEDULE_REQUEST in unread}
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        cursor.close()
+        conn.close()
 
 
 @router.post("/admin/accept/{required_id}/accept")
@@ -3130,7 +3270,7 @@ def get_all_room():
             p.MaPhong,
             p.TenPhong,
             p.TinhTrangPhong,
-            COUNT(DISTINCT mt.MaMayTinh) AS TongSoMay,
+            COUNT(DISTINCT mt.MaMayTinh) FILTER (WHERE mt.TinhTrangMay = 1) AS TongSoMay,
             p.MaCauHinh,
             COALESCE(
                 ARRAY_AGG(DISTINCT cpm.MaPhanMem)
@@ -3538,6 +3678,7 @@ def show_calendar(
     created_date_from: str = "",
     created_date_to: str = "",
     status: Optional[str] = Query(None),
+    report_id: Optional[int] = None,
 ):
     if not has_permission(request, "xep_lich_thuc_hanh"):
         return RedirectResponse(url="/login", status_code=303)
@@ -3565,6 +3706,16 @@ def show_calendar(
     if semester_current:
         weeks = get_weeks_by_semester(semester_current[0])
 
+    report_impact = None
+    if report_id is not None:
+        if not has_permission(request, "quan_ly_phong"):
+            raise HTTPException(status_code=403, detail="Bạn không có quyền xem báo cáo.")
+        report_impact = get_report_schedule_impact(report_id)
+        # Include future affected weeks even if they belong to a later semester.
+        all_weeks = {week["id"]: week for week in weeks}
+        all_weeks.update({week["id"]: week for week in report_impact["weeks"]})
+        weeks = sorted(all_weeks.values(), key=lambda week: week["start"])
+
     success = request.session.pop("success", None)
 
     return templates.TemplateResponse(
@@ -3587,6 +3738,7 @@ def show_calendar(
             "all_scheduled": all_scheduled,
             "all_required_waiting": all_required_waiting,
             "calendar_requests": calendar_requests,
+            "report_impact": report_impact,
             "success": success,
         },
     )
@@ -3894,7 +4046,7 @@ def save_calendar_schedule(request: Request, payload: dict = Body(...)):
                     SELECT
                         p.TinhTrangPhong,
                         p.MaCauHinh,
-                        COUNT(DISTINCT mt.MaMayTinh),
+                        COUNT(DISTINCT mt.MaMayTinh) FILTER (WHERE mt.TinhTrangMay = 1),
                         COALESCE(
                             ARRAY_AGG(DISTINCT cpm.MaPhanMem)
                                 FILTER (WHERE cpm.MaPhanMem IS NOT NULL),
@@ -3913,7 +4065,7 @@ def save_calendar_schedule(request: Request, payload: dict = Body(...)):
             if not room or room[0] != 1 or room[1] is None:
                 return reject("Phòng được chọn không khả dụng.")
             if class_size is not None and room[2] < class_size:
-                return reject("Phòng không đủ số máy cho sĩ số lớp học phần.")
+                return reject("Phòng không đủ số máy đang hoạt động cho sĩ số lớp học phần.")
 
             cursor.execute(
                 """
@@ -4130,7 +4282,7 @@ def show_admin_reports(
     if not has_permission(request, "quan_ly_phong"):
         return RedirectResponse(url="/login", status_code=303)
 
-    selected_date = created_date or date.today()
+    selected_date = created_date
     conn = get_connection()
     try:
         cursor = conn.cursor()
@@ -4154,10 +4306,10 @@ def show_admin_reports(
                     ON tb.MaDoiTuong = bc.MaBaoCao
                    AND tb.MaTaiKhoan = %s
                    AND tb.LoaiThongBao = 'BAO_CAO_TINH_TRANG'
-                WHERE bc.NgayGui = %s
+                WHERE (%s::date IS NULL OR bc.NgayGui = %s::date)
                 ORDER BY bc.MaBaoCao DESC
             """,
-            (request.session.get("accountId"), selected_date),
+            (request.session.get("accountId"), selected_date, selected_date),
         )
         reports = cursor.fetchall()
         reports = [list(report) for report in reports]
@@ -4179,9 +4331,20 @@ def show_admin_reports(
             "avt": request.session.get("avt"),
             "reports": reports,
             "created_date": selected_date,
+            "report_impact_enabled": True,
             "success": request.session.pop("success", None),
         },
     )
+
+
+@router.get("/admin/report/{report_id}/impact")
+def show_report_schedule_impact(request: Request, report_id: int):
+    if not has_permission(request, "quan_ly_phong"):
+        raise HTTPException(status_code=403, detail="Bạn không có quyền xem báo cáo.")
+    impact = get_report_schedule_impact(report_id)
+    if not has_permission(request, "xep_lich_thuc_hanh"):
+        impact["calendarUrl"] = None
+    return JSONResponse(content=impact, headers={"Cache-Control": "no-store"})
 
 
 @router.post("/admin/report/{report_id}/read")

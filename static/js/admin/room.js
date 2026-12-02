@@ -82,6 +82,9 @@
       if (!name?.value.trim() || !config?.value || !staff?.value) {
         message = "Vui lòng nhập đầy đủ thông tin!";
         inputError = name;
+      } else if (!/^[0-9]+$/.test(name.value.trim()) || Number(name.value) < 1 || Number(name.value) > 2147483647) {
+        message = "Mã phòng phải là số nguyên dương hợp lệ!";
+        inputError = name;
       } else if (!machines?.value.trim() || !Number.isInteger(Number(machines.value)) ||
                  Number(machines.value) < 1 || Number(machines.value) > 60) {
         message = "Số lượng máy tính phải từ 1 đến 60!";

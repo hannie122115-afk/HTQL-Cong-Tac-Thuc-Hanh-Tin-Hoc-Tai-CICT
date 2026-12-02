@@ -45,7 +45,7 @@
     <!-- navbar -->
     <div class="navbar-container" id="navbarContainer">
       <div class="navbar-user-container">
-        <a href="">
+        <a href="/admin/profile" class="navbar-user">
           <div class="navbar-user-avt">
             <img src="{{avt}}" alt="" />
           </div>
@@ -120,12 +120,6 @@
             <div class="navbar-item-arrow">
               <i class="fa-solid fa-chevron-right"></i>
             </div>
-            {% if has_unread_reports %}
-            <span
-              class="notification-dot"
-              aria-label="Báo cáo mới chưa xem"
-            ></span>
-            {% endif %}
           </a>
         </div>
         <div class="navbar-item">
@@ -139,12 +133,6 @@
             <div class="navbar-item-arrow">
               <i class="fa-solid fa-chevron-right"></i>
             </div>
-            {% if has_unread_requests %}
-            <span
-              class="notification-dot"
-              aria-label="Yêu cầu mới chưa xem"
-            ></span>
-            {% endif %}
           </a>
         </div>
         <div class="navbar-item">
@@ -347,7 +335,7 @@
             </div>
 
             <div class="add-account-btn">
-              <button type="button" id="cancel-add-account-btn">Hủy</button>
+              <button type="button" id="cancel-add-account-btn" data-confirm-discard data-discard-form="#account-add-form">Hủy</button>
               <button type="submit" id="submit-add-account-btn">
                 Cấp tài khoản
               </button>
@@ -375,7 +363,7 @@
               <th>Email</th>
               <th>Vai trò</th>
               <th>Trạng thái</th>
-              <th colspan="2">Thao tác</th>
+              <th colspan="3">Thao tác</th>
             </tr>
           </thead>
 
@@ -407,6 +395,14 @@
               </td>
 
               <td>
+                <button type="button" class="resend-account-email-act"
+                  data-id="{{ account[0] }}"
+                  title="Chỉ gửi lại khi liên kết chưa được sử dụng và tài khoản đang hoạt động."
+                  {% if not can_send_account_email or not account[9] or account[3] != 1 or not account[8] %}disabled{% endif %}>
+                  <i class="fa-solid fa-envelope" aria-hidden="true"></i> Gửi lại mail
+                </button>
+              </td>
+              <td>
                 <button
                   type="button"
                   class="delete-detail-act"
@@ -418,7 +414,7 @@
               </td>
             </tr>
             {% endfor %} {% else %}
-            <td colspan="9" class="empty-account-message">
+            <td colspan="10" class="empty-account-message">
               <i class="fa-solid fa-door-open"></i>
               Không tìm thấy tài khoản nào.
             </td>
@@ -538,7 +534,8 @@
       </div>
     </div>
 
-    <script src="/static/js/admin/account.js"></script>
+    <script src="/static/js/auth/confirm-discard.js?v=discard-1"></script>
+    <script src="/static/js/admin/account.js?v=resend-email-3"></script>
     <script src="/static/js/auth/navbar.js?v=outside-close-2"></script>
     <script src="/static/js/auth/ui.js"></script>
     <script src="/static/js/auth/date-picker.js?v=a511fb0b5f"></script>
