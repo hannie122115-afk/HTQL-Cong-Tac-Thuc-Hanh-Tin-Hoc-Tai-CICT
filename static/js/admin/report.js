@@ -20,7 +20,7 @@ async function loadReportImpact(reportId) {
     const result = await response.json();
     if (version !== impactVersion) return;
     if (!result.requests.length) {
-      impactSection.hidden = true;
+      impactStatus.textContent = "Đã xem xét sửa chữa. Hiện không còn lịch cần điều chỉnh.";
       return;
     }
     impactStatus.textContent = "";

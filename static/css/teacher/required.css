@@ -13,7 +13,7 @@
 .required-type, .required-type-item, .required-add-item-box-item { position: relative; }
 .required-type-title, .required-add-item-box-title { display: block; margin-bottom: 7px; color: var(--muted); font-size: 13px; }
 .required-type-item > input:not([type="hidden"]), .required-add-item-box-input input { width: 100%; }
-.required-type-item > span:last-child, .required-add-item-box-item > span:last-child { color: var(--muted); font-size: 12px; }
+.week-date-hint, .required-type-item > span:last-child, .required-add-item-box-item > span:last-child { color: var(--muted); font-size: 12px; }
 .course-suggestions, .program-suggestions, .week-start-suggestions, .week-end-suggestions { position: absolute; top: 100%; left: 0; right: 0; z-index: 20; max-height: 240px; overflow-y: auto; border-radius: 8px; background: #FFFFFF; box-shadow: 0 8px 24px rgb(7 59 112 / 15%); }
 :is(.course-suggestions, .program-suggestions, .week-start-suggestions, .week-end-suggestions):empty { display: none; }
 .course-suggestion-item, .program-suggestion-item, .week-suggestion-item { padding: 10px 14px; border-bottom: 1px solid var(--border); cursor: pointer; }

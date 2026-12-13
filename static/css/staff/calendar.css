@@ -1,5 +1,5 @@
 /* staff/calendar.css */
-@import url("../shared/calendar.css");
+@import url("../shared/calendar.css?v=room-floors-1");
 .calendar-table table { min-width: 850px; }
 .calendar-table .session-name { width: 100px; vertical-align: middle; }
 .scheduled-item { border-color: #86efac; border-left-color: #337247; background: linear-gradient(135deg, #EAF5EC, #EAF5EC); color: #2F6B43; font-weight: 650; }

@@ -43,13 +43,19 @@ def get_public_scheduled_requests(conn, semester_id):
                     lth.MaBuoi AS "BuoiThucHanh",
                     lth.NgayThucHanh AS "NgayThucHanh",
                     hp.TenHocPhan AS "TenHocPhan",
+                    CONCAT(lhp.MaHocPhan, LPAD(lhp.MaNhom::text, GREATEST(2, LENGTH(lhp.MaNhom::text)), '0')) AS "MaLopHienThi",
                     n.TenNhom AS "NhomHocPhan",
-                    nd.TenNguoiDung AS "TenGiangVien"
+                    CONCAT_WS(' ',
+                    CASE WHEN nd.MaHocHam <> 0 THEN NULLIF(RTRIM(BTRIM(hh.TenVietTat), '.'), '') || '.' END,
+                    CASE WHEN nd.MaHocVi <> 0 THEN NULLIF(RTRIM(BTRIM(hv.TenVietTat), '.'), '') || '.' END,
+                    nd.TenNguoiDung) AS "TenGiangVien"
                 FROM LICH_THUC_HANH lth
                 JOIN LOP_HOC_PHAN lhp ON lhp.MaLopHocPhan = lth.MaLopHocPhan
                 JOIN HOC_PHAN hp ON hp.MaHocPhan = lhp.MaHocPhan
                 JOIN NHOM n ON n.MaNhom = lhp.MaNhom
                 JOIN NGUOI_DUNG nd ON nd.MaNguoiDung = lhp.MaGiangVien
+                LEFT JOIN HOC_HAM hh ON hh.MaHocHam = nd.MaHocHam
+                LEFT JOIN HOC_VI hv ON hv.MaHocVi = nd.MaHocVi
                 JOIN TUAN_HOC th ON th.MaTuanHoc = lth.MaTuanHoc
                 WHERE lhp.MaHocKy = %s
                   AND th.MaHocKy = lhp.MaHocKy

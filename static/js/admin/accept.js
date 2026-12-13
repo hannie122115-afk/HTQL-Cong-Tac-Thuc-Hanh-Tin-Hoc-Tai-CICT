@@ -2,11 +2,16 @@ const detailContainer = document.getElementById("required-detail-container");
 const closeDetailBtn = document.getElementById("close-detail-btn");
 const acceptDetailBtn = document.getElementById("accept-detail-btn");
 const refuseDetailBtn = document.getElementById("refuse-detail-btn");
+let currentRequestProgress = { scheduled: 0, total: 0 };
 
 document.querySelectorAll(".see-detail-act").forEach(function (button) {
   button.addEventListener("click", async function () {
     const data = button.dataset;
     currentRequiredId = data.id;
+    currentRequestProgress = {
+      scheduled: Number(data.scheduledSessions) || 0,
+      total: Number(data.totalSessions) || 0,
+    };
 
     document.getElementById("detail-id").textContent = `YC${data.id}`;
     document.getElementById("detail-course").textContent =
@@ -182,6 +187,10 @@ const refuseRequiredCancel = document.getElementById("refuse-required-cancel");
 refuseDetailBtn.addEventListener("click", function () {
   refuseRequiredForm.reset();
   messageError.textContent = "";
+  const { scheduled, total } = currentRequestProgress;
+  document.getElementById("refuse-required-description").textContent = scheduled > 0
+    ? `Yêu cầu này đã được xếp ${scheduled}/${total} buổi. Khi từ chối, các buổi đã xếp vẫn được giữ nguyên. Vui lòng nhập lý do từ chối các buổi chưa được xếp.`
+    : "Vui lòng nhập lý do từ chối yêu cầu này.";
   popupRefuse.classList.add("show");
 });
 

@@ -73,6 +73,7 @@ function renderAssignments() {
 
     const card = document.createElement("div");
     card.className = "scheduled-item";
+    card.dataset.roomFloor = String(Math.floor(Number(assignment.TenPhong) / 100));
     card.textContent = `Phòng ${assignment.TenPhong}`;
     cell.appendChild(card);
   });

@@ -1,74 +1,352 @@
 /* Popup thông báo, xác nhận, biểu mẫu và báo cáo dùng chung. */
-:is(.popup-error, .popup-success, .popup-confirm, .popup-confirm-error, .popup-success-account,
-    .account-add-container, .config-add-container, .program-add-container, .room-add-container,
-    .required-detail-container, .room-detail-update-computer, .computer-report) {
-  display: none; position: fixed; inset: 0; z-index: 2000;
-  align-items: center; justify-content: center; padding: 24px;
-  overflow-y: auto; background: transparent; backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+:is(
+  .popup-error,
+  .popup-success,
+  .popup-confirm,
+  .popup-confirm-error,
+  .popup-success-account,
+  .account-add-container,
+  .config-add-container,
+  .program-add-container,
+  .room-add-container,
+  .required-detail-container,
+  .room-detail-update-computer,
+  .computer-report
+) {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow-y: auto;
+  background: transparent;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
 }
-:is(.popup-error, .popup-success, .popup-confirm, .popup-confirm-error, .popup-success-account,
-    .account-add-container, .config-add-container, .program-add-container, .room-add-container,
-    .required-detail-container, .room-detail-update-computer, .computer-report).show { display: flex; }
+:is(
+  .popup-error,
+  .popup-success,
+  .popup-confirm,
+  .popup-confirm-error,
+  .popup-success-account,
+  .account-add-container,
+  .config-add-container,
+  .program-add-container,
+  .room-add-container,
+  .required-detail-container,
+  .room-detail-update-computer,
+  .computer-report
+).show {
+  display: flex;
+}
 /* Thông báo và xác nhận luôn nằm trên biểu mẫu đang mở. */
-:is(.popup-error, .popup-success, .popup-confirm, .popup-confirm-error, .popup-success-account) { z-index: 2200; }
-:is(.popup, .account-popup-content, .popup-delete-account-content, .popup-delete-config-content,
-    .popup-delete-room-content, .popup-delete-program-content, .required-detail-info-container,
-    .computer-report-panel),
-:is(.config-add-container, .program-add-container, .room-add-container, .room-detail-update-computer) > form,
+:is(
+  .popup-error,
+  .popup-success,
+  .popup-confirm,
+  .popup-confirm-error,
+  .popup-success-account
+) {
+  z-index: 2200;
+}
+:is(
+  .popup,
+  .account-popup-content,
+  .popup-delete-account-content,
+  .popup-delete-config-content,
+  .popup-delete-room-content,
+  .popup-delete-program-content,
+  .required-detail-info-container,
+  .computer-report-panel
+),
+:is(
+    .config-add-container,
+    .program-add-container,
+    .room-add-container,
+    .room-detail-update-computer
+  )
+  > form,
 .popup-confirm > form {
-  width: 100%; max-width: 560px; max-height: calc(100dvh - 48px); overflow-y: auto;
-  margin: auto; padding: 28px; border: 1px solid #DCE5EE; border-radius: 18px;
-  background: #FFFFFF; color: #17324D; box-shadow: 0 24px 70px rgb(7 59 112 / 22%);
-  animation: popup-appear .16s ease-out;
+  width: 100%;
+  max-width: 560px;
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+  margin: auto;
+  padding: 28px;
+  border: 1px solid #dce5ee;
+  border-radius: 18px;
+  background: #ffffff;
+  color: #17324d;
+  box-shadow: 0 24px 70px rgb(7 59 112 / 22%);
+  animation: popup-appear 0.16s ease-out;
 }
-.popup { max-width: 400px; padding: 22px; text-align: center; font-size: 14px; }
-.popup-confirm > .popup-message { max-width: 400px; padding: 22px; border-radius: 14px; background: #FFFFFF; }
-.popup-icon { display: grid; place-items: center; width: 46px; height: 46px; margin: 0 auto 14px; border-radius: 50%; background: #E8F1FA; color: #1762B2; font-size: 22px; }
-.popup-error .popup-icon, .popup-confirm-error .popup-icon { background: #fef2f2; color: #dc2626; }
-.popup-success .popup-icon, .popup-success-account .popup-icon { background: #EAF5EC; color: #337247; }
-.popup-confirm .popup-icon { background: #FFF5DC; color: #d97706; }
-[class^="popup-"][class$="-message"], .popup-message { margin-bottom: 14px; font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
-.popup > button { margin-top: 12px; }
-.popup h3, .account-popup-content h3, .computer-report-title, .room-detail-update-computer h3 { margin: 0 0 16px; color: #17324D; font-size: 17px; font-weight: 700; }
-.popup-actions, .computer-report-actions, .btn-box, [class^="add-"][class$="-btn"] {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px;
-  margin-top: 24px; padding-top: 18px; border-top: 1px solid #DCE5EE;
+.popup {
+  max-width: 400px;
+  padding: 22px;
+  text-align: center;
+  font-size: 14px;
 }
-.popup-actions form { margin: 0; }
-.popup:not(.modal-panel) > div:last-child:has(> button) { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
-.popup-actions button, .popup button { white-space: normal; }
-.popup button, .popup-actions button { min-height: 38px; padding: 8px 14px; font-size: 13px; }
-:is(.account-add-item, .config-add-item, .program-add-item, .room-add-item, .computer-report-item) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 18px; }
-:is(.account-add-title, .config-add-title, .program-add-title, .room-add-title, .computer-report-item-title) { display: block; flex-basis: 100%; color: #35516B; font-weight: 600; }
-:is(.account-add-item, .config-add-item, .program-add-item, .room-add-item) > :is(input:not([type="radio"]):not([type="checkbox"]), select) { width: 100%; }
-.computer-report-item-value { width: 100%; overflow-wrap: anywhere; }
-.computer-report-item-value > :is(textarea, select) { width: 100%; }
-.reason-input-refuse { display: grid; gap: 8px; margin-top: 16px; text-align: left; }
-.required-detail-info-container { max-width: 680px; }
-.required-detail-info-item, .required-detail-send-item { display: flex; justify-content: space-between; gap: 20px; padding: 12px 0; border-bottom: 1px solid #F5F7FA; }
-.required-detail-info-title, .required-detail-send-title { flex: 0 0 150px; color: #63788D; }
-.required-detail-info-describe, .required-detail-send-describe { min-width: 0; text-align: right; font-weight: 500; overflow-wrap: anywhere; }
-.required-detail-note-container, .required-detail-send-container { margin-top: 18px; }
-.required-detail-note-title { margin-bottom: 8px; color: #63788D; }
-.required-detail-note-describe { padding: 12px; border-radius: 8px; background: #F5F7FA; white-space: pre-wrap; overflow-wrap: anywhere; }
-.required-detail-status { margin-bottom: 16px; }
-.delete-program-warning { padding: 12px; background: #FFF5DC; color: #92400e; border-radius: 8px; }
-.delete-program-table-wrapper { max-height: 240px; margin: 16px 0; overflow: auto; }
-.room-detail-update-computer > form { max-width: 440px; }
-.room-detail-update-computer select { display: block; width: 100%; margin-top: 10px; }
-@keyframes popup-appear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.popup-confirm > .popup-message {
+  max-width: 400px;
+  padding: 22px;
+  border-radius: 14px;
+  background: #ffffff;
+}
+.popup-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: #e8f1fa;
+  color: #1762b2;
+  font-size: 22px;
+}
+.popup-error .popup-icon,
+.popup-confirm-error .popup-icon {
+  background: #fef2f2;
+  color: #dc2626;
+}
+.popup-success .popup-icon,
+.popup-success-account .popup-icon {
+  background: #eaf5ec;
+  color: #337247;
+}
+.popup-confirm .popup-icon {
+  background: #fff5dc;
+  color: #d97706;
+}
+[class^="popup-"][class$="-message"],
+.popup-message {
+  margin-bottom: 14px;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.popup > button {
+  margin-top: 12px;
+}
+.popup h3,
+.account-popup-content h3,
+.computer-report-title,
+.room-detail-update-computer h3 {
+  margin: 0 0 16px;
+  color: #17324d;
+  font-size: 17px;
+  font-weight: 700;
+}
+.popup-actions,
+.computer-report-actions,
+.btn-box,
+[class^="add-"][class$="-btn"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid #dce5ee;
+}
+.popup-actions form {
+  margin: 0;
+}
+.popup:not(.modal-panel) > div:last-child:has(> button) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+.popup-actions button,
+.popup button {
+  white-space: normal;
+}
+.popup button,
+.popup-actions button {
+  min-height: 38px;
+  padding: 8px 14px;
+  font-size: 13px;
+}
+:is(
+  .account-add-item,
+  .config-add-item,
+  .program-add-item,
+  .room-add-item,
+  .computer-report-item
+) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-bottom: 18px;
+}
+:is(
+  .account-add-title,
+  .config-add-title,
+  .program-add-title,
+  .room-add-title,
+  .computer-report-item-title
+) {
+  display: block;
+  flex-basis: 100%;
+  color: #35516b;
+  font-weight: 600;
+}
+:is(.account-add-item, .config-add-item, .program-add-item, .room-add-item)
+  > :is(input:not([type="radio"]):not([type="checkbox"]), select) {
+  width: 100%;
+}
+.computer-report-item-value {
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+.computer-report-item-value > :is(textarea, select) {
+  width: 100%;
+}
+.reason-input-refuse {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+  text-align: left;
+}
+.required-detail-info-container {
+  max-width: 680px;
+}
+.required-detail-info-item,
+.required-detail-send-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 12px;
+  border-bottom: 1px solid #f5f7fa;
+}
+.required-detail-info-title,
+.required-detail-send-title {
+  flex: 0 0 150px;
+  color: #63788d;
+}
+.required-detail-info-describe,
+.required-detail-send-describe {
+  min-width: 0;
+  text-align: right;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.required-detail-note-container,
+.required-detail-send-container {
+  margin-top: 18px;
+}
+.required-detail-note-title {
+  margin-bottom: 8px;
+  color: #63788d;
+}
+.required-detail-note-describe {
+  padding: 12px;
+  border-radius: 8px;
+  background: #f5f7fa;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.required-detail-status {
+  margin-bottom: 16px;
+}
+.delete-program-warning {
+  padding: 12px;
+  background: #fff5dc;
+  color: #92400e;
+  border-radius: 8px;
+}
+.delete-program-table-wrapper {
+  max-height: 240px;
+  margin: 16px 0;
+  overflow: auto;
+}
+.room-detail-update-computer > form {
+  max-width: 440px;
+}
+.room-detail-update-computer select {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+}
+@keyframes popup-appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 @media (max-width: 600px) {
-  :is(.popup-error, .popup-success, .popup-confirm, .popup-confirm-error, .popup-success-account,
-      .account-add-container, .config-add-container, .program-add-container, .room-add-container,
-      .required-detail-container, .room-detail-update-computer, .computer-report) { padding: 12px; }
-  :is(.popup, .account-popup-content, .popup-delete-account-content, .popup-delete-config-content,
-      .popup-delete-room-content, .popup-delete-program-content, .required-detail-info-container, .computer-report-panel),
-  :is(.config-add-container, .program-add-container, .room-add-container, .room-detail-update-computer) > form,
-  .popup-confirm > form { padding: 20px; max-height: calc(100dvh - 24px); }
-  .required-detail-info-item, .required-detail-send-item { flex-direction: column; gap: 4px; }
-  .required-detail-info-title, .required-detail-send-title { flex-basis: auto; }
-  .required-detail-info-describe, .required-detail-send-describe { text-align: left; }
+  :is(
+    .popup-error,
+    .popup-success,
+    .popup-confirm,
+    .popup-confirm-error,
+    .popup-success-account,
+    .account-add-container,
+    .config-add-container,
+    .program-add-container,
+    .room-add-container,
+    .required-detail-container,
+    .room-detail-update-computer,
+    .computer-report
+  ) {
+    padding: 12px;
+  }
+  :is(
+    .popup,
+    .account-popup-content,
+    .popup-delete-account-content,
+    .popup-delete-config-content,
+    .popup-delete-room-content,
+    .popup-delete-program-content,
+    .required-detail-info-container,
+    .computer-report-panel
+  ),
+  :is(
+      .config-add-container,
+      .program-add-container,
+      .room-add-container,
+      .room-detail-update-computer
+    )
+    > form,
+  .popup-confirm > form {
+    padding: 20px;
+    max-height: calc(100dvh - 24px);
+  }
+  .required-detail-info-item,
+  .required-detail-send-item {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .required-detail-info-title,
+  .required-detail-send-title {
+    flex-basis: auto;
+  }
+  .required-detail-info-describe,
+  .required-detail-send-describe {
+    text-align: left;
+  }
 }
 
-.request-rejection { margin: 0 0 16px; padding: 12px 14px; border: 1px solid #fecaca; border-radius: 8px; background: #fff5f5; color: #991b1b; font-size: 14px; }
-.request-rejection p { margin: 6px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.request-rejection {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: #fff5f5;
+  color: #991b1b;
+  font-size: 14px;
+}
+.request-rejection p {
+  margin: 6px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

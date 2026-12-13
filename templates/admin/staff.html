@@ -12,7 +12,7 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     />
     <link rel="stylesheet" href="/static/css/auth/popup.css?v=rejection-details-2" />
-    <link rel="stylesheet" href="/static/css/admin/staff.css?v=room-assignments-1" />
+    <link rel="stylesheet" href="/static/css/admin/staff.css?v=room-floors-2" />
     <link rel="stylesheet" href="/static/css/shared/ui.css?v=3a6450f69d" />
     <link rel="stylesheet" href="/static/css/shared/theme.css?v=compact-popups-1" />
   </head>
@@ -219,8 +219,16 @@
           <div class="room-legend"><span><i class="legend-dot assigned"></i> Đã được phân công</span><span><i class="legend-dot"></i> Chưa phân công</span></div>
         </div>
         <div class="room-grid" id="room-grid">
+          {% set floor_group = namespace(previous=none) %}
           {% for room in rooms %}
-          <article class="assignment-room" data-room-id="{{ room.MaPhong }}" data-staff-id="{{ room.MaNguoiQuanLy or '' }}">
+          {% set floor = (room.TenPhong | int) // 100 %}
+          {% if floor != floor_group.previous %}
+          <h3 class="room-floor-heading" data-room-floor="{{ floor }}">
+            {% if floor == 1 %}Tầng trệt{% elif floor == 2 %}Lầu 1{% else %}Nhóm phòng {{ floor }}xx{% endif %}
+          </h3>
+          {% set floor_group.previous = floor %}
+          {% endif %}
+          <article class="assignment-room" data-room-floor="{{ floor }}" data-room-id="{{ room.MaPhong }}" data-staff-id="{{ room.MaNguoiQuanLy or '' }}">
             <button type="button" class="room-select" aria-label="Phân công {{ room.TenPhong }}" {% if not can_assign %}disabled{% endif %}>
               <span class="assignment-room-name">{{ room.TenPhong }}</span>
               <span class="assignment-room-capacity">({{ room.SoLuongMay }} máy)</span>

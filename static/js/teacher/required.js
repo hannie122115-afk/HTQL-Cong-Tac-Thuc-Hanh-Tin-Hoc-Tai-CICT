@@ -1,6 +1,6 @@
 let searchTimeout;
 
-function updateMinPracticeDate() {
+function updatePracticeDateRange() {
   const practiceDayInput = document.querySelector(
     'input[name="required_practice_day"]',
   );
@@ -13,10 +13,29 @@ function updateMinPracticeDate() {
   const month = String(minDate.getMonth() + 1).padStart(2, "0");
   const day = String(minDate.getDate()).padStart(2, "0");
 
-  practiceDayInput.min = `${year}-${month}-${day}`;
+  const earliestDate = `${year}-${month}-${day}`;
+  const semester = document.getElementById("required-semester")?.selectedOptions[0];
+  const start = semester?.dataset.start || "";
+  const end = semester?.dataset.end || "";
+  practiceDayInput.min = start > earliestDate ? start : earliestDate;
+  practiceDayInput.max = end;
+  practiceDayInput.disabled = !start || !end || practiceDayInput.min > end;
+  if (practiceDayInput.value &&
+      (practiceDayInput.disabled || practiceDayInput.value < practiceDayInput.min ||
+       practiceDayInput.value > end)) {
+    practiceDayInput.value = "";
+    practiceDayInput.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+  const hint = document.getElementById("practice-day-range");
+  if (hint) {
+    const format = value => value.split("-").reverse().join("/");
+    hint.textContent = practiceDayInput.disabled
+      ? "Học kỳ đã chọn không còn ngày đáp ứng thời gian báo trước ít nhất 3 ngày."
+      : `Chọn từ ${format(practiceDayInput.min)} đến ${format(end)} trong học kỳ đã chọn; cách ngày hiện tại ít nhất 3 ngày.`;
+  }
 }
 
-updateMinPracticeDate();
+updatePracticeDateRange();
 
 // ==========================add required=================
 
@@ -28,6 +47,7 @@ const requiredForm = document.getElementById("required-form");
 const semesterSelect = document.getElementById("required-semester");
 const groupSelect = document.getElementById("required_group_id");
 const courseSoftware = document.getElementById("required-course-software");
+requiredForm.addEventListener("reset", () => setTimeout(updatePracticeDateRange, 0));
 
 addBtn.addEventListener("click", function () {
   if (
@@ -36,6 +56,7 @@ addBtn.addEventListener("click", function () {
   ) {
     cancelBtn.click();
   } else {
+    updatePracticeDateRange();
     addContainer.classList.add("active");
     addContainer.style.display = "block";
     const firstInput = document.getElementById("required_course_name");
@@ -123,6 +144,7 @@ async function loadCourseDetails(courseId) {
 }
 
 semesterSelect.addEventListener("change", function () {
+  updatePracticeDateRange();
   courseInput.value = "";
   courseIdInput.value = "";
   suggestionCourseBox.replaceChildren();
@@ -336,6 +358,7 @@ requiredTypeRadios.forEach((radio) => {
       weekDayField.hidden = false;
       practiceDayField.hidden = true;
     } else {
+      updatePracticeDateRange();
       weekStartField.hidden = true;
       weekEndField.hidden = true;
       weekDayField.hidden = true;
@@ -475,10 +498,16 @@ requiredForm.addEventListener("submit", function (e) {
       return;
     }
   } else if (selectedType === "khac") {
+    updatePracticeDateRange();
     const practiceDayInput = document.querySelector(
       'input[name="required_practice_day"]',
     );
 
+    if (practiceDayInput?.disabled) {
+      e.preventDefault();
+      showRequiredError("Học kỳ đã chọn không còn ngày thực hành đáp ứng thời gian báo trước ít nhất 3 ngày.", semesterSelect);
+      return;
+    }
     if (!practiceDayInput || !practiceDayInput.value.trim()) {
       e.preventDefault();
       showRequiredError("Vui lòng chọn Ngày thực hành!", practiceDayInput);

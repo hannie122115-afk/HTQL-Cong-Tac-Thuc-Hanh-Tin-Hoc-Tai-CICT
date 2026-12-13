@@ -1,5 +1,6 @@
 /* teacher/calendar.css */
-@import url("../shared/calendar.css");
+@import url("../shared/calendar.css?v=room-floors-1");
+#calendar-page .calendar-table { max-height: none; overflow-x: auto; }
 #calendar-page .scheduled-item { cursor: default; }
 #calendar-page .calendar-info { padding: 12px 16px; border-radius: 8px; background: var(--primary-soft); color: #073B70; }
 #calendar-page .calendar-empty { height: 120px; vertical-align: middle; }

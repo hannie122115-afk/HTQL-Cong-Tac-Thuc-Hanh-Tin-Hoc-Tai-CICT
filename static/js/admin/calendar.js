@@ -23,6 +23,7 @@ const calendarRequests = JSON.parse(
 );
 const requestByRow = new Map();
 const waitingItems = new Map();
+let selectedSemesterId = document.getElementById("accept-page").dataset.selectedSemester;
 calendarRequests.forEach((request) =>
   request.occurrences.forEach((slot) => {
     requestByRow.set(String(slot.requiredId), request);
@@ -32,6 +33,19 @@ document.querySelectorAll(".required-item").forEach((item) => {
   const request = requestByRow.get(item.dataset.requiredId);
   if (request) waitingItems.set(String(request.id), item);
 });
+function isSelectedSemesterRequest(item) {
+  const request = requestByRow.get(String(item.dataset.requiredId));
+  return Boolean(selectedSemesterId && request &&
+    String(request.semesterId) === selectedSemesterId);
+}
+function updateRequestSemesterState(item) {
+  const request = requestByRow.get(String(item.dataset.requiredId));
+  const locked = !isSelectedSemesterRequest(item);
+  item.classList.toggle("other-semester", locked);
+  item.dataset.semesterLabel = request?.semesterLabel || "Không thuộc học kỳ đang chọn";
+  item.setAttribute("aria-disabled", String(locked));
+  item.draggable = isEditing && !locked;
+}
 function sameRequest(firstId, secondId) {
   const first = requestByRow.get(String(firstId));
   const second = requestByRow.get(String(secondId));
@@ -101,7 +115,7 @@ function syncWaitingList() {
             " - Tuần " +
             request.occurrences[request.occurrences.length - 1].weekName);
     }
-    item.draggable = isEditing;
+    updateRequestSemesterState(item);
     if (getPendingOccurrences(item.dataset.requiredId).length) {
       if (item.parentElement !== list) list.appendChild(item);
     } else item.remove();
@@ -206,7 +220,15 @@ const savedSession = sessionStorage.getItem("adminCalendarSession");
 let currentSession = ["1", "2", "3"].includes(savedSession)
   ? savedSession
   : "1";
+function clearCalendarDragHighlights() {
+  document.querySelectorAll(".schedule-cell").forEach((cell) => {
+    cell.classList.remove("invalid-cell", "drag-over");
+    delete cell.dataset.invalid;
+  });
+}
+
 function renderScheduledRequests() {
+  clearCalendarDragHighlights();
   // Xóa lịch đang hiển thị trước khi vẽ lại
   document.querySelectorAll(".schedule-cell").forEach((cell) => {
     cell.innerHTML = "";
@@ -323,6 +345,7 @@ function renderScheduledRequests() {
 
       const course = item.TenHocPhan || item.course || "";
       const group = item.NhomHocPhan || item.group || "";
+      const classCode = item.MaLopHienThi || item.classCode || "";
       const teacher = item.TenGiangVien || item.teacher || "";
 
       const courseElement = document.createElement("div");
@@ -330,10 +353,10 @@ function renderScheduledRequests() {
       courseElement.textContent = course;
       card.appendChild(courseElement);
 
-      if (group) {
+      if (classCode) {
         const groupElement = document.createElement("div");
         groupElement.className = "scheduled-item-group";
-        groupElement.textContent = `Nhóm: ${group}`;
+        groupElement.textContent = classCode;
         card.appendChild(groupElement);
       }
 
@@ -349,6 +372,7 @@ function renderScheduledRequests() {
       card.dataset.weekId = schedule.weekId || "";
       card.dataset.course = course;
       card.dataset.group = group;
+      card.dataset.classCode = classCode;
       card.dataset.teacher = teacher;
       card.dataset.session = schedule.session;
       card.dataset.machines = item.SoLuongMay || item.machines || "";
@@ -392,6 +416,7 @@ const weekSpace = document.getElementById("week-space");
 
 function renderCalendarWeek() {
   if (weeks.length === 0 || currentIndex < 0) {
+    weekSpace.textContent = "";
     weekName.textContent = "Chưa có dữ liệu tuần học";
     previousWeek.disabled = true;
     nextWeek.disabled = true;
@@ -548,30 +573,27 @@ function checkRequestDate(item, day, weekId, targetDate) {
 
 // ================= KIỂM TRA PHÒNG =================
 
-function checkRoomSuitableJS(room, item) {
+function getRoomUnsuitableReason(room, item) {
   const roomStatus = Number(room.dataset.roomStatus);
   const machineCount = Number(room.dataset.machineCount);
   const configId = room.dataset.configId;
 
-  const softwareList = JSON.parse(room.dataset.software || "[]");
+  const softwareList = JSON.parse(room.dataset.software || "[]").map(Number);
   const requiredSoftware = JSON.parse(item.dataset.software || "[]");
 
-  if (roomStatus !== 1) return false;
-  if (!configId) return false;
+  const reasons = [];
+  if (roomStatus !== 1) reasons.push(roomStatus === 0 ? "Phòng đang bảo trì." : "Phòng không hoạt động.");
+  if (!configId) reasons.push("Phòng chưa được thiết lập cấu hình máy.");
 
   if (machineCount < Number(item.dataset.machines)) {
-    return false;
+    const required = Number(item.dataset.machines);
+    reasons.push(`Thiếu ${required - machineCount} máy: phòng có ${machineCount} máy hoạt động, yêu cầu ${required} máy.`);
   }
 
-  if (
-    !requiredSoftware.every((programId) =>
-      softwareList.includes(Number(programId)),
-    )
-  ) {
-    return false;
-  }
+  const missingSoftware = requiredSoftware.filter(id => !softwareList.includes(Number(id)));
+  if (missingSoftware.length) reasons.push(`Thiếu ${missingSoftware.length} phần mềm theo yêu cầu của học phần.`);
 
-  return true;
+  return reasons.join("\n");
 }
 
 // ================= KIỂM TRA XUNG ĐỘT =================
@@ -638,6 +660,9 @@ function checkConflictJS(roomId, session, day, weekId, targetDate) {
 }
 
 function validateScheduleDrop(cell, item, sourceCard = null) {
+  if (item.classList.contains("required-item") && !isSelectedSemesterRequest(item)) {
+    return { valid: false, message: "Yêu cầu không thuộc học kỳ đang chọn." };
+  }
   const week = weeks[currentIndex];
   if (!week) {
     return { valid: false, message: "Không xác định được tuần đang xếp lịch." };
@@ -662,14 +687,15 @@ function validateScheduleDrop(cell, item, sourceCard = null) {
   if (!checkRequestDate(item, day, weekId, dateString)) {
     return { valid: false, message: "Ngày hoặc thứ này không thuộc yêu cầu." };
   }
-  if (!checkRoomSuitableJS(cell.closest("tr"), item)) {
+  const roomReason = getRoomUnsuitableReason(cell.closest("tr"), item);
+  if (roomReason) {
     return {
       valid: false,
-      message: "Phòng không đáp ứng tình trạng, số máy đang hoạt động hoặc phần mềm yêu cầu.",
+      message: roomReason,
     };
   }
   if (cell.dataset.occupied === "true") {
-    return { valid: false, message: "Ô lịch này đã có yêu cầu khác." };
+    return { valid: false, message: "Trùng lịch: ô này đã có yêu cầu khác trong cùng phòng, ngày và buổi." };
   }
   if (
     !sourceCard &&
@@ -698,7 +724,6 @@ function validateScheduleDrop(cell, item, sourceCard = null) {
 // ================= LÀM MỜ CÁC Ô LỊCH KHÔNG HỢP LỆ =================
 
 const scheduleCells = document.querySelectorAll(".schedule-cell");
-
 function highlightInvalidCells(item) {
   const week = weeks[currentIndex];
 
@@ -740,6 +765,7 @@ function restoreRequiredItem(card) {
   item.dataset.weekId = card.dataset.weekId || "";
   item.dataset.course = card.dataset.course;
   item.dataset.group = card.dataset.group || "";
+  item.dataset.classCode = card.dataset.classCode || "";
   item.dataset.teacher = card.dataset.teacher;
   item.dataset.session = card.dataset.session;
   item.dataset.machines = card.dataset.machines;
@@ -790,10 +816,10 @@ function restoreRequiredItem(card) {
   courseElement.className = "required-item-course";
   courseElement.textContent = card.dataset.course || "";
 
-  if (card.dataset.group) {
+  if (card.dataset.classCode) {
     const groupElement = document.createElement("div");
     groupElement.className = "required-item-group";
-    groupElement.textContent = `Nhóm: ${card.dataset.group}`;
+    groupElement.textContent = card.dataset.classCode;
     item.appendChild(groupElement);
   }
 
@@ -810,7 +836,7 @@ function restoreRequiredItem(card) {
 
   // Gắn sự kiện kéo thả cho phần tử được khôi phục
   item.addEventListener("dragstart", (event) => {
-    if (!isEditing) {
+    if (!isEditing || !isSelectedSemesterRequest(item)) {
       event.preventDefault();
       return;
     }
@@ -823,17 +849,9 @@ function restoreRequiredItem(card) {
     highlightInvalidCells(item);
   });
 
-  item.addEventListener("dragend", () => {
-    item.classList.remove("dragging");
+  item.addEventListener("dragend", resetCalendarDrag);
 
-    document.querySelectorAll(".schedule-cell").forEach((cell) => {
-      cell.classList.remove("invalid-cell", "drag-over");
-      delete cell.dataset.invalid;
-    });
-
-    draggedItem = null;
-  });
-
+  updateRequestSemesterState(item);
   return item;
 }
 
@@ -843,7 +861,7 @@ const requiredItems = document.querySelectorAll(".required-item");
 
 requiredItems.forEach((item) => {
   item.addEventListener("dragstart", (event) => {
-    if (!isEditing) {
+    if (!isEditing || !isSelectedSemesterRequest(item)) {
       event.preventDefault();
       return;
     }
@@ -856,16 +874,7 @@ requiredItems.forEach((item) => {
     highlightInvalidCells(item);
   });
 
-  item.addEventListener("dragend", () => {
-    item.classList.remove("dragging");
-
-    document.querySelectorAll(".schedule-cell").forEach((cell) => {
-      cell.classList.remove("invalid-cell", "drag-over");
-      delete cell.dataset.invalid;
-    });
-
-    draggedItem = null;
-  });
+  item.addEventListener("dragend", resetCalendarDrag);
 });
 
 // ================= KÉO YÊU CẦU VÀO LỊCH =================
@@ -941,6 +950,7 @@ function placeRequestOnCalendar(cell, item, day, weekId, currentWeekOnly) {
       existingSchedule: true,
       course: item.dataset.course,
       group: item.dataset.group || "",
+      classCode: item.dataset.classCode || "",
       teacher: item.dataset.teacher,
       machines: Number(item.dataset.machines),
       software: JSON.parse(item.dataset.software || "[]"),
@@ -1003,7 +1013,7 @@ scheduleCells.forEach((cell) => {
           : "copy";
     }
 
-    cell.classList.add("drag-over");
+    cell.classList.toggle("drag-over", validation.valid);
   });
 
   cell.addEventListener("dragleave", () => {
@@ -1202,17 +1212,19 @@ document.addEventListener("dragstart", (event) => {
   highlightInvalidCells(card);
 });
 
-document.addEventListener("dragend", () => {
-  if (draggedScheduleCard) {
-    draggedItem = null;
-    document.querySelectorAll(".schedule-cell").forEach((cell) => {
-      cell.classList.remove("invalid-cell", "drag-over");
-      delete cell.dataset.invalid;
-    });
-  }
+function resetCalendarDrag() {
+  draggedItem?.classList.remove("dragging");
+  clearCalendarDragHighlights();
+  draggedItem = null;
   draggedScheduleCard = null;
   draggedScheduleDay = null;
-});
+  stopAutoScroll();
+}
+
+// Drop cleans up even when rendering removed the original dragged card,
+// so its dragend event can no longer bubble from that card to document.
+document.addEventListener("drop", resetCalendarDrag);
+document.addEventListener("dragend", resetCalendarDrag, true);
 
 // ================= AUTO SCROLL KHI KÉO =================
 
@@ -1266,8 +1278,6 @@ document.addEventListener("dragover", function (event) {
   }
 });
 
-document.addEventListener("dragend", stopAutoScroll);
-document.addEventListener("drop", stopAutoScroll);
 
 function stopAutoScroll() {
   clearInterval(autoScrollInterval);
@@ -1289,7 +1299,7 @@ function setEditingMode(editing) {
   requiredList.setAttribute("aria-disabled", String(!editing));
 
   requiredList.querySelectorAll(".required-item").forEach((item) => {
-    item.draggable = editing;
+    updateRequestSemesterState(item);
   });
   document.querySelectorAll(".scheduled-item").forEach((item) => {
     item.draggable = editing;
@@ -1364,3 +1374,32 @@ if (reportTarget) {
     document.querySelector(".schedule-cell.report-impact-cell")?.scrollIntoView({ block: "nearest", inline: "nearest" });
   });
 }
+
+// Chuyển kỳ trong trang để giữ các thay đổi lịch chưa lưu.
+const calendarSemesters = JSON.parse(document.getElementById("calendar-semesters-data").textContent);
+const semesterFilter = document.getElementById("calendar-semester");
+const yearFilter = document.getElementById("calendar-year");
+document.getElementById("calendar-filters").addEventListener("submit", event => event.preventDefault());
+
+function changeCalendarSemester() {
+  const semester = calendarSemesters.find(item => String(item.id) === semesterFilter.value);
+  resetCalendarDrag();
+  selectedSemesterId = semester ? String(semester.id) : "";
+  weeks.splice(0, weeks.length, ...(semester?.weeks || []));
+  currentIndex = findCurrentWeek();
+  if (currentIndex < 0 && weeks.length) currentIndex = 0;
+  renderCalendarWeek();
+  renderScheduledRequests();
+  syncWaitingList();
+}
+
+semesterFilter.addEventListener("change", changeCalendarSemester);
+yearFilter.addEventListener("change", () => {
+  const previous = calendarSemesters.find(item => String(item.id) === semesterFilter.value);
+  const semesters = calendarSemesters.filter(item => item.year === yearFilter.value);
+  semesterFilter.replaceChildren(...semesters.map(item => new Option(item.name, String(item.id))));
+  const matching = semesters.find(item => item.name === previous?.name);
+  if (matching) semesterFilter.value = String(matching.id);
+  semesterFilter.disabled = !semesters.length;
+  changeCalendarSemester();
+});

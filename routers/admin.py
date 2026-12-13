@@ -2895,8 +2895,25 @@ def get_required(
                                 THEN notice_lth.NgayThucHanh END)
                           IS NOT DISTINCT FROM gr.NgayThucHanh
                       AND tb.DaXem = FALSE
-                ) AS "ChuaXem"
+                ) AS "ChuaXem",
+                request_counts.total AS "TongSoBuoi",
+                request_counts.scheduled AS "SoBuoiDaXep"
             FROM grouped_requests gr
+            CROSS JOIN LATERAL (
+                SELECT COUNT(*) AS total,
+                       COUNT(*) FILTER (
+                           WHERE slots.MaTrangThai = 2 AND slots.MaPhong IS NOT NULL
+                       ) AS scheduled
+                FROM LICH_THUC_HANH slots
+                WHERE slots.MaLopHocPhan = gr.MaLopHocPhan
+                  AND slots.LoaiYeuCau = gr.LoaiYeuCau
+                  AND slots.MaBuoi = gr.MaBuoi
+                  AND slots.NgayYeuCau = gr.NgayYeuCau
+                  AND slots.GhiChu IS NOT DISTINCT FROM gr.GhiChu
+                  AND (CASE WHEN slots.LoaiYeuCau = 'khac'
+                            THEN slots.NgayThucHanh END)
+                      IS NOT DISTINCT FROM gr.NgayThucHanh
+            ) request_counts
             ORDER BY gr.NgayYeuCau DESC, gr.MaYeuCau DESC
             LIMIT %s OFFSET %s
         """,
@@ -3245,6 +3262,32 @@ def refuse_required(
 # ================================XEP LICH THUC HANH =================
 
 
+def get_calendar_semesters():
+    conn = get_connection()
+    try:
+        cursor = conn.cursor()
+        cursor.execute("""
+            SELECT hk.MaHocKy, hk.TenHocKy, hk.NamHoc,
+                   th.MaTuanHoc, th.TenTuanHoc, th.NgayBatDau, th.NgayKetThuc
+            FROM HOC_KY hk
+            LEFT JOIN TUAN_HOC th ON th.MaHocKy = hk.MaHocKy
+            ORDER BY hk.NgayBatDau, th.NgayBatDau
+        """)
+        semesters = {}
+        for semester_id, name, year, week_id, week_name, start, end in cursor.fetchall():
+            semester = semesters.setdefault(semester_id, {
+                "id": semester_id, "name": name, "year": year, "weeks": [],
+            })
+            if week_id is not None:
+                semester["weeks"].append({
+                    "id": week_id, "name": week_name,
+                    "start": start.isoformat(), "end": end.isoformat(),
+                })
+        return list(semesters.values())
+    finally:
+        conn.close()
+
+
 def get_all_year():
     conn = get_connection()
     cursor = conn.cursor()
@@ -3371,7 +3414,10 @@ def get_required_for_waiting():
                 lhp.MaGiangVien,
                 lhp.SiSo,
                 hp.TenHocPhan,
-                nd.TenNguoiDung AS TenGiangVien,
+                CONCAT_WS(' ',
+                    CASE WHEN nd.MaHocHam <> 0 THEN NULLIF(RTRIM(BTRIM(hh.TenVietTat), '.'), '') || '.' END,
+                    CASE WHEN nd.MaHocVi <> 0 THEN NULLIF(RTRIM(BTRIM(hv.TenVietTat), '.'), '') || '.' END,
+                    nd.TenNguoiDung) AS TenGiangVien,
                 hk.TenHocKy,
                 b.TenBuoi,
                 tt.TenTrangThai,
@@ -3382,6 +3428,8 @@ def get_required_for_waiting():
                 ON lhp.MaLopHocPhan = lth.MaLopHocPhan
             JOIN HOC_PHAN hp ON hp.MaHocPhan = lhp.MaHocPhan
             JOIN NGUOI_DUNG nd ON nd.MaNguoiDung = lhp.MaGiangVien
+                LEFT JOIN HOC_HAM hh ON hh.MaHocHam = nd.MaHocHam
+                LEFT JOIN HOC_VI hv ON hv.MaHocVi = nd.MaHocVi
             JOIN HOC_KY hk ON hk.MaHocKy = lhp.MaHocKy
             JOIN BUOI b ON b.MaBuoi = lth.MaBuoi
             JOIN TRANG_THAI tt ON tt.MaTrangThai = lth.MaTrangThai
@@ -3448,6 +3496,7 @@ def get_required_for_waiting():
             gr.MaYeuCau AS "MaYeuCau",
             gr.MaHocPhan AS "MaHocPhan",
             gr.TenHocPhan AS "TenHocPhan",
+            CONCAT(display_class.MaHocPhan, LPAD(display_class.MaNhom::text, GREATEST(2, LENGTH(display_class.MaNhom::text)), '0')) AS "MaLopHienThi",
             gr.TenNhom AS "NhomHocPhan",
             gr.SiSo AS "SoLuongMay",
             (
@@ -3480,6 +3529,7 @@ def get_required_for_waiting():
             TO_CHAR(gr.NgayYeuCau, 'DD/MM/YYYY') AS "NgayYeuCau",
             gr.TenGiangVien AS "TenGiangVien"
         FROM grouped_requests gr
+        JOIN LOP_HOC_PHAN display_class ON display_class.MaLopHocPhan = gr.MaLopHocPhan
         ORDER BY gr.NgayYeuCau DESC, gr.MaYeuCau DESC
     """)
 
@@ -3513,7 +3563,10 @@ def get_scheduled_requests():
                 lhp.MaGiangVien,
                 lhp.SiSo,
                 hp.TenHocPhan,
-                nd.TenNguoiDung AS TenGiangVien,
+                CONCAT_WS(' ',
+                    CASE WHEN nd.MaHocHam <> 0 THEN NULLIF(RTRIM(BTRIM(hh.TenVietTat), '.'), '') || '.' END,
+                    CASE WHEN nd.MaHocVi <> 0 THEN NULLIF(RTRIM(BTRIM(hv.TenVietTat), '.'), '') || '.' END,
+                    nd.TenNguoiDung) AS TenGiangVien,
                 hk.TenHocKy,
                 b.TenBuoi,
                 tt.TenTrangThai,
@@ -3525,6 +3578,8 @@ def get_scheduled_requests():
                 ON lhp.MaLopHocPhan = lth.MaLopHocPhan
             JOIN HOC_PHAN hp ON hp.MaHocPhan = lhp.MaHocPhan
             JOIN NGUOI_DUNG nd ON nd.MaNguoiDung = lhp.MaGiangVien
+                LEFT JOIN HOC_HAM hh ON hh.MaHocHam = nd.MaHocHam
+                LEFT JOIN HOC_VI hv ON hv.MaHocVi = nd.MaHocVi
             JOIN HOC_KY hk ON hk.MaHocKy = lhp.MaHocKy
             JOIN BUOI b ON b.MaBuoi = lth.MaBuoi
             JOIN TRANG_THAI tt ON tt.MaTrangThai = lth.MaTrangThai
@@ -3573,6 +3628,7 @@ def get_scheduled_requests():
             fs.TenNhom AS "NhomHocPhan",
             fs.SiSo AS "SoLuongMay",
             fs.TenHocPhan AS "TenHocPhan",
+            CONCAT(display_class.MaHocPhan, LPAD(display_class.MaNhom::text, GREATEST(2, LENGTH(display_class.MaNhom::text)), '0')) AS "MaLopHienThi",
             (
                 SELECT STRING_AGG(pm.TenPhanMem, ', ' ORDER BY pm.TenPhanMem)
                 FROM HOC_PHAN_PHAN_MEM hppm
@@ -3603,6 +3659,7 @@ def get_scheduled_requests():
             TO_CHAR(fs.NgayYeuCau, 'DD/MM/YYYY') AS "NgayYeuCau",
             fs.TenGiangVien AS "TenGiangVien"
         FROM filtered_schedule fs
+        JOIN LOP_HOC_PHAN display_class ON display_class.MaLopHocPhan = fs.MaLopHocPhan
         JOIN request_bounds rb
           ON rb.MaLopHocPhan = fs.MaLopHocPhan
          AND rb.LoaiYeuCau = fs.LoaiYeuCau
@@ -3632,8 +3689,12 @@ def get_calendar_request_occurrences():
                    lth.NgayYeuCau AS "created", lth.GhiChu AS "note",
                    lth.NgayThucHanh AS "date", lth.MaThu AS "weekday",
                    lth.MaTuanHoc AS "weekId", lth.MaPhong AS "roomId",
-                   th.TenTuanHoc AS "weekName", th.NgayBatDau AS "weekStart"
+                   th.TenTuanHoc AS "weekName", th.NgayBatDau AS "weekStart",
+                   lhp.MaHocKy AS "semesterId",
+                   hk.TenHocKy AS "semesterName", hk.NamHoc AS "schoolYear"
             FROM LICH_THUC_HANH lth
+            JOIN LOP_HOC_PHAN lhp ON lhp.MaLopHocPhan = lth.MaLopHocPhan
+            JOIN HOC_KY hk ON hk.MaHocKy = lhp.MaHocKy
             LEFT JOIN TUAN_HOC th ON th.MaTuanHoc = lth.MaTuanHoc
             WHERE lth.MaTrangThai IN (1, 2)
             ORDER BY th.NgayBatDau, lth.MaThu, lth.MaLichThucHanh
@@ -3652,7 +3713,11 @@ def get_calendar_request_occurrences():
             row["note"],
             row["date"] if row["type"] == "khac" else None,
         )
-        group = groups.setdefault(key, {"id": row["id"], "occurrences": []})
+        group = groups.setdefault(key, {
+            "id": row["id"], "occurrences": [],
+            "semesterId": row["semesterId"],
+            "semesterLabel": f"{row['semesterName']} {row['schoolYear']}",
+        })
         group["id"] = min(group["id"], row["id"])
         day = (
             row["weekday"] - 2
@@ -3696,15 +3761,21 @@ def show_calendar(
         per_page, offset, created_date_from, created_date_to, status_int
     )
     semester_current = get_semester_current()
-    all_year = get_all_year()
+    calendar_semesters = get_calendar_semesters()
+    selected_semester = next(
+        (item for item in calendar_semesters
+         if semester_current and item["id"] == semester_current[0]),
+        calendar_semesters[0] if calendar_semesters else None,
+    )
+    all_year = list(dict.fromkeys(item["year"] for item in calendar_semesters))
     all_room = get_all_room()
     all_scheduled = get_scheduled_requests()
     all_required_waiting = get_required_for_waiting()
     calendar_requests = get_calendar_request_occurrences()
 
     weeks = []
-    if semester_current:
-        weeks = get_weeks_by_semester(semester_current[0])
+    if selected_semester:
+        weeks = list(selected_semester["weeks"])
 
     report_impact = None
     if report_id is not None:
@@ -3732,6 +3803,8 @@ def show_calendar(
             "created_date_to": created_date_to,
             "status": status,
             "semester_current": semester_current,
+            "selected_semester": selected_semester,
+            "calendar_semesters": calendar_semesters,
             "all_year": all_year,
             "all_room": all_room,
             "weeks": weeks,

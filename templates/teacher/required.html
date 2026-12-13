@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="/static/css/auth/popup.css?v=rejection-details-2" />
     <link
       rel="stylesheet"
-      href="/static/css/teacher/required.css?v=4cd5d641bc"
+      href="/static/css/teacher/required.css?v=week-date-hints-1"
     />
     <link rel="stylesheet" href="/static/css/shared/ui.css?v=3a6450f69d" />
     <link
@@ -95,7 +95,7 @@
         </div>
 
         <div class="navbar-item">
-          <a href="/teacher/user">
+          <a href="/teacher/profile">
             <div class="navbar-item-name">
               <div class="navbar-item-icon">
                 <i class="fa-solid fa-user"></i>
@@ -207,7 +207,9 @@
               {% for item in semesters %}
               <option
                 value="{{ item[0] }}"
-                  {% if item[0] == "selected_semester_id"%}
+                data-start="{{ item[3].isoformat() }}"
+                data-end="{{ item[4].isoformat() }}"
+                {% if item[0] == selected_semester_id %}
                 selected
                 {% endif %}
               >
@@ -358,7 +360,7 @@
                     class="week-start-suggestions"
                   ></div>
                 </div>
-                <span id="week-start-date"></span>
+                <span id="week-start-date" class="week-date-hint"></span>
               </div>
 
               <div class="required-type" id="week-end-field" hidden>
@@ -380,7 +382,7 @@
                     class="week-end-suggestions"
                   ></div>
                 </div>
-                <span id="week-end-date"></span>
+                <span id="week-end-date" class="week-date-hint"></span>
               </div>
               <div
                 class="required-add-item-box-item"
@@ -395,9 +397,10 @@
                     type="date"
                     name="required_practice_day"
                     id="required_practice_day"
+                    aria-describedby="practice-day-range"
                   />
                 </div>
-                <span
+                <span id="practice-day-range"
                   >Yêu cầu ngày cụ thể cần cách ngày hiện tại ít nhất 3
                   ngày.</span
                 >
@@ -759,7 +762,7 @@
     </div>
 
     <script src="/static/js/auth/confirm-discard.js?v=discard-1"></script>
-    <script src="/static/js/teacher/required.js?v=confirm-cancel-6"></script>
+    <script src="/static/js/teacher/required.js?v=semester-date-range-1"></script>
     <script src="/static/js/auth/navbar.js?v=outside-close-2"></script>
     <script src="/static/js/auth/ui.js"></script>
     <script src="/static/js/auth/date-picker.js?v=a511fb0b5f"></script>

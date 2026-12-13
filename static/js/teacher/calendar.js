@@ -110,12 +110,17 @@ function renderScheduledRequests() {
       course.textContent = schedule.TenHocPhan || "Lịch thực hành";
       card.appendChild(course);
 
-      if (schedule.NhomHocPhan) {
+      if (schedule.MaLopHienThi) {
         const group = document.createElement("div");
         group.className = "scheduled-item-group";
-        group.textContent = `Nhóm: ${schedule.NhomHocPhan}`;
+        group.textContent = schedule.MaLopHienThi;
         card.appendChild(group);
       }
+
+      const teacher = document.createElement("div");
+      teacher.className = "scheduled-item-teacher";
+      teacher.textContent = schedule.TenGiangVien || "Chưa cập nhật";
+      card.appendChild(teacher);
 
       card.title = `Mã yêu cầu: ${schedule.MaYeuCau}`;
       cell.appendChild(card);

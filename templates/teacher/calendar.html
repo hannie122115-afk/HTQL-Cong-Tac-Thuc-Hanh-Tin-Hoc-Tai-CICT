@@ -12,7 +12,7 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     />
     <link rel="stylesheet" href="/static/css/auth/popup.css?v=rejection-details-2" />
-    <link rel="stylesheet" href="/static/css/teacher/calendar.css?v=ba8ea20f7b" />
+    <link rel="stylesheet" href="/static/css/teacher/calendar.css?v=page-scroll-2" />
     <link rel="stylesheet" href="/static/css/shared/ui.css?v=3a6450f69d" />
     <link rel="stylesheet" href="/static/css/shared/theme.css?v=compact-popups-1" />
   </head>
@@ -84,7 +84,7 @@
         </div>
 
         <div class="navbar-item">
-          <a href="/teacher/user">
+          <a href="/teacher/profile">
             <div class="navbar-item-name">
               <div class="navbar-item-icon">
                 <i class="fa-solid fa-user"></i>
@@ -185,6 +185,7 @@
               {% for room in all_room %}
               <tr
                 data-room="{{ room[0] }}"
+                data-room-floor="{{ (room[1] | int) // 100 }}"
                 data-machine-count="{{ room[3] }}"
                 data-config-id="{{ room[4] or '' }}"
                 data-room-status="{{ room[2] }}"
@@ -274,7 +275,7 @@
     <script id="scheduled-data" type="application/json">
       {{ all_scheduled | tojson }}
     </script>
-    <script src="/static/js/teacher/calendar.js?v=session-rooms-2"></script>
+    <script src="/static/js/teacher/calendar.js?v=teacher-titles-10"></script>
     <script src="/static/js/auth/navbar.js?v=outside-close-2"></script>
     <script src="/static/js/auth/ui.js"></script>
   </body>

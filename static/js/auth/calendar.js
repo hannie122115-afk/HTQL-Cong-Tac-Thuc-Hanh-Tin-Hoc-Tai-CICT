@@ -144,14 +144,14 @@ if (previousWeek && nextWeek && weekName && weekSpace) {
 
         const group = document.createElement("div");
         group.className = "scheduled-item-group";
-        if (schedule.NhomHocPhan) {
-          group.textContent = `Nhóm: ${schedule.NhomHocPhan}`;
+        if (schedule.MaLopHienThi) {
+          group.textContent = schedule.MaLopHienThi;
         }
         card.appendChild(group);
 
         const teacher = document.createElement("div");
         teacher.className = "scheduled-item-teacher";
-        teacher.textContent = `Giảng viên: ${schedule.TenGiangVien || "Chưa cập nhật"}`;
+        teacher.textContent = schedule.TenGiangVien || "Chưa cập nhật";
         card.appendChild(teacher);
 
         cell.appendChild(card);

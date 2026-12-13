@@ -31,6 +31,23 @@
 .scheduled-item-course, .required-item-course { font-weight: 650; }
 .scheduled-item-group, .required-item-group { margin: 3px 0; font-size: 11px; }
 .scheduled-item-teacher { margin-top: 5px; color: #35516B; }
+.calendar-floor-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 14px; color: #35516B; font-size: 12px; }
+.calendar-floor-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.floor-swatch { width: 14px; height: 14px; border: 1px solid; border-radius: 4px; }
+.floor-ground { background: #E8F1FA; border-color: #1762B2; }
+.floor-upstairs { background: #F3ECFC; border-color: #8054B3; }
+[data-room-floor="1"] { --floor-soft: #E8F1FA; --floor-cell: #F7FAFE; --floor-border: #BFD5EA; --floor-accent: #1762B2; --floor-text: #073B70; }
+[data-room-floor="2"] { --floor-soft: #F3ECFC; --floor-cell: #FCF9FF; --floor-border: #D9C6EF; --floor-accent: #8054B3; --floor-text: #533079; }
+.calendar-table tr[data-room-floor="1"] > .room-name,
+.calendar-table tr[data-room-floor="2"] > .room-name { background: var(--floor-soft); color: var(--floor-text); border-left: 5px solid var(--floor-accent); }
+.calendar-table tr[data-room-floor="1"] > .schedule-cell,
+.calendar-table tr[data-room-floor="2"] > .schedule-cell { background-color: var(--floor-cell); }
+.calendar-table [data-room-floor="1"] .scheduled-item,
+.calendar-table [data-room-floor="2"] .scheduled-item,
+.calendar-table .scheduled-item[data-room-floor="1"],
+.calendar-table .scheduled-item[data-room-floor="2"] { background: var(--floor-soft); color: var(--floor-text); border-color: var(--floor-border); border-left-color: var(--floor-accent); }
+.calendar-table [data-room-floor] .scheduled-item-group { color: inherit; }
+.calendar-table tr[data-room-floor] > .schedule-cell.drag-over { background: #E8F1FA; }
 .calendar-empty { padding: 24px; text-align: center; color: var(--muted); }
 .accept-container:has(> .required-container) { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 24px; align-items: start; }
 .accept-container:has(> .required-container) > .direction { grid-column: 1 / -1; margin-bottom: 0; }

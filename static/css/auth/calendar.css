@@ -1,4 +1,4 @@
-@import url("../shared/calendar.css");
+@import url("../shared/calendar.css?v=room-floors-1");
 #calendar-page { max-width: 1480px; }
 #calendar-page .calendar-table { max-height: none; overflow-x: auto; }
 #calendar-page .calendar-info { padding: 12px 16px; border-radius: 8px; background: #E8F1FA; color: #073B70; }

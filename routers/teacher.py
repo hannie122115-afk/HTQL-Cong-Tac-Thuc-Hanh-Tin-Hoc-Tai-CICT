@@ -654,13 +654,16 @@ def add_required(
                 """
                     SELECT th.MaTuanHoc, thu.MaThu
                     FROM TUAN_HOC th
+                    JOIN HOC_KY hk ON hk.MaHocKy = th.MaHocKy
                     JOIN THU thu ON thu.MaThu = %s
                     WHERE th.MaHocKy = %s
                     AND (%s::date BETWEEN th.NgayBatDau AND th.NgayKetThuc)
+                    AND (%s::date BETWEEN hk.NgayBatDau AND hk.NgayKetThuc)
                 """,
                 (
                     required_practice_day.isoweekday() + 1,
                     required_semester_id,
+                    required_practice_day,
                     required_practice_day,
                 ),
             )
@@ -833,11 +836,19 @@ def get_scheduled_requests_for_teacher(teacher_id, semester_id):
                     lth.MaThu AS "Thu",
                     lth.MaBuoi AS "BuoiThucHanh",
                     lth.NgayThucHanh AS "NgayThucHanh",
+                    CONCAT_WS(' ',
+                    CASE WHEN nd.MaHocHam <> 0 THEN NULLIF(RTRIM(BTRIM(hh.TenVietTat), '.'), '') || '.' END,
+                    CASE WHEN nd.MaHocVi <> 0 THEN NULLIF(RTRIM(BTRIM(hv.TenVietTat), '.'), '') || '.' END,
+                    nd.TenNguoiDung) AS "TenGiangVien",
                     hp.TenHocPhan AS "TenHocPhan",
+                    CONCAT(lhp.MaHocPhan, LPAD(lhp.MaNhom::text, GREATEST(2, LENGTH(lhp.MaNhom::text)), '0')) AS "MaLopHienThi",
                     n.TenNhom AS "NhomHocPhan"
                 FROM LICH_THUC_HANH lth
                 JOIN LOP_HOC_PHAN lhp ON lhp.MaLopHocPhan = lth.MaLopHocPhan
                 JOIN HOC_PHAN hp ON hp.MaHocPhan = lhp.MaHocPhan
+                JOIN NGUOI_DUNG nd ON nd.MaNguoiDung = lhp.MaGiangVien
+                LEFT JOIN HOC_HAM hh ON hh.MaHocHam = nd.MaHocHam
+                LEFT JOIN HOC_VI hv ON hv.MaHocVi = nd.MaHocVi
                 JOIN NHOM n ON n.MaNhom = lhp.MaNhom
                 JOIN TUAN_HOC th ON th.MaTuanHoc = lth.MaTuanHoc
                 WHERE lhp.MaGiangVien = %s
